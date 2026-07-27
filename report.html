@@ -1,181 +1,134 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2027届互联网秋招深度调研报告 · iOS & Agent 全栈</title>
+<title>2027 秋招 · 调研报告（iOS & Agent 全栈）</title>
 <style>
   :root{
-    --bg:#f4f6fa; --surface:#ffffff; --ink:#0f1622; --sub:#5c6675; --faint:#8a93a3;
-    --line:#e6e9f0; --line2:#eef1f6;
-    --brand:#2f5cff; --brand-d:#1f43c9; --accent:#7a4dff;
-    --ok:#15a34a; --warn:#d97706; --hot:#e11d48;
-    --t-brand:#eaf0ff; --t-accent:#f1eaff; --t-ok:#e7f6ee; --t-warn:#fdf1e2; --t-hot:#fde7ec;
-    --sh-sm:0 1px 2px rgba(15,23,42,.05);
-    --sh-md:0 6px 18px rgba(15,23,42,.07);
-    --sh-lg:0 18px 44px rgba(15,23,42,.12);
-    --r:16px;
+    --bg:#f4f6fa; --surface:#fff; --surface2:#f7f8fa; --ink:#0e1420; --sub:#5b6572; --faint:#8b93a1;
+    --line:#e6e8ee; --line2:#eef0f4;
+    --brand:#4f6cff; --brand2:#8b5cf6; --ok:#16a34a; --warn:#e08a00; --hot:#ef2d56;
+    --t-brand:#eaf0ff; --t-accent:#f1eaff; --t-ok:#e7f6ee; --t-warn:#fdf1e0; --t-hot:#fde7ec;
+    --sh1:0 1px 2px rgba(14,20,32,.05); --sh2:0 8px 24px rgba(14,20,32,.08); --sh3:0 20px 50px rgba(14,20,32,.14);
+    --r:16px; --sb:240px;
   }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:"Inter",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Segoe UI,Roboto,Helvetica,Arial,sans-serif;
-    font-size:15px;line-height:1.72;-webkit-font-smoothing:antialiased}
-  a{color:var(--brand);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:1120px;margin:0 auto;padding:0 22px 90px}
+  [data-theme="dark"]{
+    --bg:#0c111b; --surface:#131a26; --surface2:#18202e; --ink:#e8ecf3; --sub:#9aa4b4; --faint:#6b7484;
+    --line:#212b3b; --line2:#1b2432;
+    --brand:#6f86ff; --brand2:#a07bff; --ok:#34d077; --warn:#f0a92e; --hot:#ff5c7a;
+    --t-brand:#1b2440; --t-accent:#251c40; --t-ok:#11301f; --t-warn:#33230a; --t-hot:#3a1220;
+    --sh1:0 1px 2px rgba(0,0,0,.4); --sh2:0 8px 24px rgba(0,0,0,.45); --sh3:0 20px 50px rgba(0,0,0,.55);
+  }
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Segoe UI,sans-serif;font-size:14.5px;line-height:1.66;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
+  a{color:inherit;text-decoration:none}
+  ::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:6px}
 
-  .nav{position:sticky;top:0;z-index:60;backdrop-filter:saturate(160%) blur(12px);
-    background:rgba(244,246,250,.82);border-bottom:1px solid var(--line)}
-  .nav-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 22px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
-  .brand .dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--accent));
-    display:grid;place-items:center;color:#fff;font-size:14px;font-weight:800}
-  .nav .links{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
-  .nav .links a{color:var(--sub);font-size:13px;padding:6px 10px;border-radius:8px;font-weight:600}
-  .nav .links a:hover{background:#fff;color:var(--ink);text-decoration:none;box-shadow:var(--sh-sm)}
-  .nav .date{font-size:12px;color:var(--faint);white-space:nowrap}
+  .shell{display:flex;min-height:100vh}
+  aside{position:fixed;inset:0 auto 0 0;width:var(--sb);background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:22px 16px;z-index:50}
+  main{margin-left:var(--sb);flex:1;min-width:0;padding:26px 30px 90px}
+  @media(max-width:920px){aside{transform:translateX(-100%)}main{margin-left:0;padding:20px 16px 80px}}
 
-  .hero{position:relative;margin-top:22px;border-radius:22px;overflow:hidden;color:#fff;
-    background:
-      radial-gradient(1200px 500px at 12% -10%, rgba(255,255,255,.22), transparent 55%),
-      radial-gradient(900px 500px at 100% 0%, rgba(255,255,255,.14), transparent 50%),
-      linear-gradient(120deg,#2747e0 0%,#2f5cff 38%,#7a4dff 100%);
-    box-shadow:var(--sh-lg)}
-  .hero:before{content:"";position:absolute;inset:0;
-    background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
-    background-size:36px 36px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
-  .hero-in{position:relative;padding:36px 38px 30px}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.6px;
-    text-transform:uppercase;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
-    padding:5px 12px;border-radius:20px}
-  .eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:#7CFFB2;box-shadow:0 0 0 0 rgba(124,255,178,.7);animation:p 1.8s infinite}
-  @keyframes p{70%{box-shadow:0 0 0 9px rgba(124,255,178,0)}100%{box-shadow:0 0 0 0 rgba(124,255,178,0)}}
-  .hero h1{margin:16px 0 8px;font-size:31px;line-height:1.25;font-weight:800;letter-spacing:.3px}
-  .hero p.sub{margin:0;font-size:14.5px;color:rgba(255,255,255,.9);max-width:760px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-  .chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);color:#fff;
-    padding:6px 13px;border-radius:20px;font-size:12.5px;font-weight:600;backdrop-filter:blur(4px)}
-  .hero-foot{position:relative;display:flex;flex-wrap:wrap;gap:26px;margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.22)}
-  .hf b{display:block;font-size:21px;font-weight:800}
-  .hf span{font-size:12px;color:rgba(255,255,255,.82)}
+  .logo{display:flex;align-items:center;gap:11px;padding:2px 8px 18px;border-bottom:1px solid var(--line)}
+  .logo .mk{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px}
+  .logo b{font-size:15px;font-weight:800}
+  .logo span{display:block;font-size:11px;color:var(--faint);font-weight:600}
 
-  /* update banner */
-  .update{display:flex;gap:12px;align-items:flex-start;background:var(--t-brand);border:1px solid #d3e0ff;
-    border-radius:14px;padding:13px 16px;margin:18px 0 0}
-  .update .ic{flex:none;width:24px;height:24px;border-radius:7px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:13px}
-  .update .tx{font-size:12.8px;color:#2a3a5e}
-  .update .tx b{color:var(--brand-d)}
-  .update .log{margin-top:5px;display:grid;gap:3px}
-  .update .log div{font-size:12px;color:var(--sub)}
-  .update .log b{color:var(--brand);font-weight:700;margin-right:6px}
+  .nav{margin-top:16px;display:flex;flex-direction:column;gap:2px}
+  .nav a{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:10px;color:var(--sub);font-weight:600;font-size:13.5px;transition:all .15s}
+  .nav a .ico{width:18px;text-align:center}
+  .nav a:hover{background:var(--surface2);color:var(--ink)}
+  .nav a.act{background:var(--t-brand);color:var(--brand)}
 
-  /* direction selector */
-  .dircard{margin-top:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
-  .dircard-h{font-size:13px;font-weight:800;display:flex;align-items:center;gap:8px}
-  .dircard-h .muted{font-weight:500;color:var(--faint);font-size:12px}
-  .dirchips{display:flex;flex-wrap:wrap;gap:8px}
-  .dchip{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:#fff;
-    color:var(--sub);font-size:13px;font-weight:600;padding:8px 15px;border-radius:22px;cursor:pointer;transition:all .15s;user-select:none}
-  .dchip .ck{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:10px;color:transparent;flex:none;transition:all .15s}
-  .dchip:hover{border-color:var(--brand);color:var(--brand)}
-  .dchip.on{background:var(--t-brand);border-color:var(--brand);color:var(--brand-d)}
-  .dchip.on .ck{background:var(--brand);border-color:var(--brand);color:#fff}
-  .dirnote{font-size:12px;color:var(--faint)}
-  .dirnote b{color:var(--brand-d)}
+  .side-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+  .lab{font-size:11px;font-weight:800;color:var(--faint);letter-spacing:.5px;margin:0 4px 8px;text-transform:uppercase}
+  .dirlist{display:flex;flex-direction:column;gap:6px}
+  .diritem{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:9px;border:1.5px solid var(--line);cursor:pointer;font-size:12.5px;font-weight:600;color:var(--sub);transition:all .15s}
+  .diritem.on{border-color:var(--brand);color:var(--brand);background:var(--t-brand)}
+  .diritem .dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
+  .diritem.on .dot{background:var(--brand)}
+  .themebtn{margin-top:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--sub);font-weight:700;font-size:12.5px;cursor:pointer}
+  .themebtn:hover{border-color:var(--brand);color:var(--brand)}
 
-  /* countdown strip */
-  .cdwrap{margin-top:14px}
-  .cdwrap .cd-h{font-size:13px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-  .cdwrap .cd-h .muted{font-weight:500;color:var(--faint);font-size:12px}
-  .cd{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
-  .cd .cell{flex:none;min-width:150px;background:var(--surface);border:1px solid var(--line);border-radius:12px;
-    padding:12px 14px;box-shadow:var(--sh-sm);cursor:pointer;transition:transform .15s,box-shadow .15s}
-  .cd .cell:hover{transform:translateY(-2px);box-shadow:var(--sh-md)}
-  .cd .cell .days{font-size:22px;font-weight:800;line-height:1}
-  .cd .cell .days small{font-size:12px;font-weight:700;color:var(--faint);margin-left:2px}
-  .cd .cell .nm{font-weight:800;font-size:13px;margin-top:7px}
-  .cd .cell .bd{font-size:11px;color:var(--faint);margin-top:2px}
-  .cd .cell.u .days{color:var(--hot)} .cd .cell.u{border-color:#f3c9d0;background:#fff7f8}
-  .cd .cell.s .days{color:var(--warn)}
-  .cd .cell.o .days{color:var(--sub)}
-  /* search in fbar */
-  .fsearch{position:relative}
-  .fsearch input{padding:7px 12px 7px 30px;border:1px solid var(--line);border-radius:20px;font-size:12.5px;background:#fff;width:170px;color:var(--ink)}
-  .fsearch input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(47,92,255,.12)}
-  .fsearch .si{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--faint);font-size:12px}
-  /* back to top */
-  #toTop{position:fixed;right:22px;bottom:22px;z-index:80;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);
-    background:#fff;color:var(--brand);font-size:18px;box-shadow:var(--sh-md);cursor:pointer;display:none;align-items:center;justify-content:center}
-  #toTop.show{display:flex}
-  /* updates timeline */
+  .topbar{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+  .topbar h1{margin:0;font-size:22px;font-weight:800}
+  .topbar .crumb{font-size:12px;color:var(--faint);font-weight:600}
+  .search{margin-left:auto;position:relative}
+  .search input{width:250px;padding:9px 13px 9px 35px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px}
+  .search input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--t-brand)}
+  .search .si{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--faint)}
+  .live{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;color:var(--ok);background:var(--t-ok);padding:6px 12px;border-radius:20px}
+  .live .pulse{width:7px;height:7px;border-radius:50%;background:var(--ok);animation:p 1.8s infinite}
+  @keyframes p{70%{box-shadow:0 0 0 7px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+
+  section{margin-bottom:34px;scroll-margin-top:20px}
+  .sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+  .sec-h h2{margin:0;font-size:17px;font-weight:800}
+  .sec-h span{font-size:12px;color:var(--faint)}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh1);transition:transform .16s,box-shadow .16s}
+  .kpi:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+  .kpi .top{display:flex;align-items:center;justify-content:space-between}
+  .kpi .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:17px}
+  .kpi b{display:block;font-size:26px;font-weight:800;margin-top:12px}
+  .kpi span{font-size:12px;color:var(--sub)}
+
+  .cd{display:flex;gap:11px;overflow-x:auto;padding-bottom:6px}
+  .cd .c{flex:none;min-width:158px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 15px;box-shadow:var(--sh1);cursor:pointer;transition:transform .15s,box-shadow .15s}
+  .cd .c:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+  .cd .c .d{font-size:24px;font-weight:800;line-height:1}
+  .cd .c .d small{font-size:12px;color:var(--faint);font-weight:700;margin-left:2px}
+  .cd .c .n{font-weight:800;font-size:13px;margin-top:8px}
+  .cd .c .b{font-size:11px;color:var(--faint);margin-top:2px}
+  .cd .c.u{border-color:#f3c9d0;background:linear-gradient(180deg,var(--surface),var(--t-hot))}
+  .cd .c.u .d{color:var(--hot)}
+  .cd .c.s .d{color:var(--warn)}
+  .cd .c.o .d{color:var(--sub)}
+
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh1);padding:20px}
+  .gantt{width:100%;overflow-x:auto}
+  .g-row{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:12px;padding:5px 0}
+  .g-row .nm{font-size:12.5px;font-weight:700;white-space:nowrap;color:var(--sub);text-align:right}
+  .g-track{position:relative;height:16px;background:var(--surface2);border-radius:8px}
+  .g-dot{position:absolute;top:50%;transform:translate(-50%,-50%);width:12px;height:12px;border-radius:50%;border:2.5px solid var(--surface);box-shadow:var(--sh1);cursor:pointer}
+  .g-axis{position:relative;height:16px;margin-left:132px;margin-top:8px}
+  .g-tick{position:absolute;top:0;font-size:10px;color:var(--faint);transform:translateX(-50%);white-space:nowrap}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  @media(max-width:1200px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:700px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+  .co{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:17px 18px;box-shadow:var(--sh1);transition:transform .16s,box-shadow .16s,border-color .16s}
+  .co:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:var(--brand)}
+  .co .h{display:flex;align-items:center;gap:10px}
+  .co .lg{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;overflow:hidden;background:var(--t-brand)}
+  .co .lg img{width:24px;height:24px;border-radius:5px;object-fit:contain}
+  .co .lg .fb{width:38px;height:38px;display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--brand)}
+  .co .nm{font-weight:800;font-size:15px}
+  .co .en{font-size:11px;color:var(--faint);font-weight:600}
+  .co .dl{margin-left:auto;font-size:11px;font-weight:800;padding:4px 10px;border-radius:9px;white-space:nowrap}
+  .dl-u{background:var(--t-hot);color:var(--hot)} .dl-s{background:var(--t-warn);color:var(--warn)} .dl-o{background:var(--surface2);color:var(--sub)}
+  .co .role{font-size:12.5px;color:var(--sub);margin-top:12px;min-height:36px}
+  .co .bestjob{margin-top:10px;padding:10px 12px;background:var(--surface2);border-radius:10px;border:1px solid var(--line2);font-size:12.5px}
+  .co .bestjob b{color:var(--ink)}
+  .co .bestjob a{color:var(--brand);font-weight:700}
+  .co .ft{display:flex;align-items:center;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line2)}
+  .tag{font-size:10.5px;font-weight:800;padding:2.5px 9px;border-radius:20px}
+  .t-hot{background:var(--t-hot);color:var(--hot)} .t-ai{background:var(--t-accent);color:var(--brand2)}
+  .t-ios{background:var(--t-brand);color:var(--brand)} .t-both{background:var(--t-ok);color:var(--ok)}
+  .co .open{margin-left:auto;font-size:12px;font-weight:800;color:var(--brand)}
+
   .uplist{display:grid;gap:10px}
   .uplist .it{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
   .uplist .dt{flex:none;font-size:12px;font-weight:800;color:var(--brand);background:var(--t-brand);border-radius:8px;padding:3px 9px}
   .uplist .tx{font-size:13px;color:var(--sub)}
-  .nav .links a.act{background:#fff;color:var(--ink);box-shadow:var(--sh-sm)}
-
-  .note{display:flex;gap:12px;align-items:flex-start;background:var(--t-warn);border:1px solid #f3dcae;
-    border-radius:14px;padding:13px 16px;font-size:13px;color:#7a4d12;margin:14px 0 0}
-  .note .ic{flex:none;width:22px;height:22px;border-radius:6px;background:#f4c25b;color:#5a3a06;display:grid;place-items:center;font-weight:800}
-
-  section{margin-top:46px}
-  .sec-head{display:flex;align-items:flex-end;gap:14px;margin-bottom:6px}
-  .sec-head .no{font-size:13px;font-weight:800;color:var(--brand);background:var(--t-brand);
-    border:1px solid #d8e3ff;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;flex:none}
-  .sec-head h2{margin:0;font-size:22px;font-weight:800;letter-spacing:.2px}
-  .sec-head .hint{margin-left:auto;font-size:12.5px;color:var(--faint)}
-  .sec-sub{color:var(--sub);font-size:13.5px;margin:6px 0 18px}
-
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-sm)}
-
-  .tl{position:relative;padding-left:30px;margin-top:6px}
-  .tl:before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:2px;
-    background:linear-gradient(var(--brand),var(--accent))}
-  .ph{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;
-    padding:16px 18px;margin:0 0 14px;box-shadow:var(--sh-sm);transition:transform .16s,box-shadow .16s}
-  .ph:hover{transform:translateX(4px);box-shadow:var(--sh-md)}
-  .ph:before{content:"";position:absolute;left:-26px;top:20px;width:14px;height:14px;border-radius:50%;
-    background:#fff;border:4px solid var(--brand);box-shadow:0 0 0 4px var(--bg)}
-  .ph.hot:before{border-color:var(--hot)}
-  .ph .t{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15.5px;flex-wrap:wrap}
-  .ph .t .badge{font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px}
-  .ph .d{color:var(--sub);font-size:13.5px;margin-top:6px}
 
   .fbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 18px}
-  .fchip{border:1px solid var(--line);background:#fff;color:var(--sub);font-size:12.5px;font-weight:600;
-    padding:7px 14px;border-radius:20px;cursor:pointer;transition:all .15s}
+  .fchip{border:1px solid var(--line);background:var(--surface);color:var(--sub);font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:20px;cursor:pointer;transition:all .15s}
   .fchip:hover{border-color:var(--brand);color:var(--brand)}
-  .fchip.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 12px rgba(47,92,255,.3)}
+  .fchip.on{background:var(--brand);border-color:var(--brand);color:#fff}
   .fcount{margin-left:auto;font-size:12.5px;color:var(--faint)}
-
-  .co{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:0 0 16px;
-    box-shadow:var(--sh-sm);transition:box-shadow .18s,border-color .18s}
-  .co:hover{box-shadow:var(--sh-md);border-color:#d7deef}
-  .co-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  .co-name{font-size:18px;font-weight:800;letter-spacing:.2px}
-  .co-name .en{font-size:12px;color:var(--faint);font-weight:600;margin-left:6px;letter-spacing:.4px}
-  .co-logo-wrap{width:36px;height:36px;border-radius:9px;flex:none;overflow:hidden;display:grid;place-items:center;background:var(--t-brand)}
-  .co-logo{width:24px;height:24px;border-radius:5px;object-fit:contain}
-  .co-logo-fb{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--brand);background:var(--t-brand)}
-  .co-tags{display:flex;gap:6px;flex-wrap:wrap}
-  .co-dl{margin-left:auto;font-size:12px;font-weight:700;padding:5px 12px;border-radius:9px;white-space:nowrap}
-  .pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px}
-  .pill.hot{background:var(--t-hot);color:var(--hot)}
-  .pill.ai{background:var(--t-accent);color:var(--accent)}
-  .pill.ok{background:var(--t-ok);color:var(--ok)}
-  .pill.warn{background:var(--t-warn);color:var(--warn)}
-  .pill.brand{background:var(--t-brand);color:var(--brand)}
-  .dl-urgent{background:var(--t-hot);color:var(--hot);border:1px solid #f6c3cf}
-  .dl-soon{background:var(--t-warn);color:var(--warn);border:1px solid #f0dcbb}
-  .dl-ok{background:#f1f4f9;color:var(--sub);border:1px solid var(--line)}
-  .co-rows{margin-top:14px;display:grid;gap:10px}
-  .row{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:start}
-  .row label{font-size:11.5px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.5px;padding-top:2px}
-  .row .c{font-size:13.8px;color:var(--ink)}
-  .row .c b{font-weight:700}
-  .row .c p{margin:0;color:var(--sub)}
-  .hl{background:linear-gradient(transparent 62%, #ffe9a8 62%);padding:0 1px;border-radius:2px;font-weight:700;color:inherit}
 
   .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .spec{padding:22px}
@@ -186,449 +139,307 @@
   .spec li{position:relative;padding:7px 0 7px 24px;font-size:13.8px;border-bottom:1px dashed var(--line2)}
   .spec li:last-child{border-bottom:none}
   .spec li:before{content:"";position:absolute;left:2px;top:14px;width:7px;height:7px;border-radius:2px;background:var(--brand)}
-  .spec.agent li:before{background:var(--accent)}
-  .spec li b{font-weight:700}
+  .spec.agent li:before{background:var(--brand2)}
 
-  .tblwrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-sm)}
+  .tblwrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh1)}
   table{width:100%;border-collapse:collapse;font-size:13.6px}
-  thead th{background:#f3f6fd;color:#33415e;font-weight:700;text-align:left;padding:13px 16px;font-size:12.5px;
-    letter-spacing:.4px;border-bottom:1px solid var(--line);white-space:nowrap}
+  thead th{background:var(--surface2);color:var(--sub);font-weight:700;text-align:left;padding:13px 16px;font-size:12.5px;border-bottom:1px solid var(--line);white-space:nowrap}
   tbody td{padding:12px 16px;border-bottom:1px solid var(--line2);vertical-align:top;color:var(--sub)}
   tbody tr:last-child td{border-bottom:none}
-  tbody tr:hover{background:#f8faff}
+  tbody tr:hover{background:var(--surface2)}
   tbody td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
 
-  .action{background:linear-gradient(140deg,#eef3ff,#f3ecff);border:1px solid #d9e2ff;border-radius:var(--r);padding:24px 26px}
+  .action{background:linear-gradient(140deg,var(--t-brand),var(--t-accent));border:1px solid var(--line);border-radius:var(--r);padding:24px 26px}
   .action p.lead{margin:0 0 6px;font-size:14.5px}
   .steps{counter-reset:s;margin:14px 0 0;padding:0;list-style:none;display:grid;gap:12px}
-  .steps li{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 56px;
-    font-size:13.8px;color:var(--sub);box-shadow:var(--sh-sm)}
-  .steps li:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:28px;height:28px;
-    border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;font-weight:800;
-    display:grid;place-items:center;font-size:14px}
+  .steps li{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 56px;font-size:13.8px;color:var(--sub);box-shadow:var(--sh1)}
+  .steps li:before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
   .steps li b{color:var(--ink)}
-  .action .tip{margin-top:16px;background:rgba(255,255,255,.7);border:1px dashed #c4d2f7;border-radius:12px;padding:12px 16px;font-size:12.8px;color:var(--sub)}
+  .hl{background:linear-gradient(transparent 62%,#ffe9a8 62%);padding:0 1px;border-radius:2px;font-weight:700}
 
-  footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;font-size:12px;color:var(--faint)}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:20px;font-size:12px;color:var(--faint)}
   footer b{color:var(--sub)}
-
-  @media(max-width:820px){
-    .two{grid-template-columns:1fr}
-    .hero h1{font-size:25px}
-    .nav .links{display:none}
-    .row{grid-template-columns:78px 1fr;gap:10px}
-  }
+  #toTop{position:fixed;right:22px;bottom:22px;z-index:80;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--brand);font-size:18px;box-shadow:var(--sh2);cursor:pointer;display:none;align-items:center;justify-content:center}
+  #toTop.show{display:flex}
+  .mobile-toggle{display:none}
+  @media(max-width:920px){.mobile-toggle{display:block;position:fixed;top:14px;left:14px;z-index:60;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:18px;cursor:pointer}}
 </style>
 </head>
 <body>
-
-<nav class="nav">
-  <div class="nav-in">
-    <div class="brand"><span class="dot">秋</span>2027 秋招调研</div>
-    <div class="links">
-      <a href="#timeline">时间线</a>
-      <a href="#companies">公司拆解</a>
-      <a href="#ios">iOS 专项</a>
-      <a href="#agent">Agent 专项</a>
-      <a href="#process">笔面试</a>
-      <a href="#plan">投递计划</a>
-      <a href="#quick">速查表</a>
-      <a href="#updates">更新动态</a>
+<button class="mobile-toggle" id="mobileToggle">☰</button>
+<div class="shell">
+  <aside id="sidebar">
+    <div class="logo"><span class="mk">秋</span><div><b>2027 秋招</b><span>iOS + Agent 全栈</span></div></div>
+    <nav class="nav" id="nav">
+      <a href="#overview" class="act"><span class="ico">▣</span>总览</a>
+      <a href="#countdown"><span class="ico">⏰</span>截止倒计时</a>
+      <a href="#timeline"><span class="ico">📅</span>投递时间线</a>
+      <a href="#companies"><span class="ico">🏢</span>公司库</a>
+      <a href="#ios"><span class="ico"></span>iOS 专项</a>
+      <a href="#agent"><span class="ico">🧠</span>Agent 专项</a>
+      <a href="#process"><span class="ico">📋</span>笔面试</a>
+      <a href="#plan"><span class="ico">🎯</span>投递计划</a>
+      <a href="#updates"><span class="ico">⟳</span>更新动态</a>
+    </nav>
+    <div class="side-foot">
+      <div class="lab">追踪方向</div>
+      <div class="dirlist" id="dirList"></div>
+      <button class="themebtn" id="themeBtn">🌙 深色模式</button>
     </div>
-    <div class="date" id="navDate">数据截至 —</div>
-  </div>
-</nav>
+  </aside>
 
-<div class="wrap">
-
-  <header class="hero">
-    <div class="hero-in">
-      <span class="eyebrow"><span class="pulse"></span>提前批黄金窗口已开启 · 每日自动监控更新</span>
-      <h1>2027 届互联网秋招深度调研报告</h1>
-      <p class="sub">面向 <b id="heroDirs">iOS 客户端 + Agent 全栈</b> 方向求职者 · 覆盖 <b id="heroTotal">21</b> 家主流企业 · 含开启时间、投递渠道、笔面试流程、薪资与投递计划</p>
-      <div class="chips">
-        <span class="chip">AI 岗位占比 75%–90%</span>
-        <span class="chip">iOS 校招总包 30–70 万</span>
-        <span class="chip">Agent 算法 SSP 破百万</span>
-        <span class="chip">6–8 月提前批 / 9–10 月正式批</span>
-      </div>
-      <div class="hero-foot">
-        <div class="hf"><b id="hfTotal">21</b><span>覆盖公司</span></div>
-        <div class="hf"><b>80%+</b><span>大厂 AI 岗占比</span></div>
-        <div class="hf"><b id="hfUrgent">3 家</b><span>7 天内截止</span></div>
-        <div class="hf"><b>6–8 月</b><span>提前批窗口</span></div>
-      </div>
-    </div>
-  </header>
-
-  <div class="update">
-    <span class="ic">⟳</span>
-    <div class="tx">
-      <b>自动监控已开启</b> · 数据源每日定时核查更新，本页读取同一份 <b>qiuzhao-data.js</b>。
-      <span id="lastUpd">最后更新：—</span>
-      <div class="log" id="changelog"></div>
-    </div>
-  </div>
-
-  <div class="card dircard">
-    <div class="dircard-h"> 追踪方向 <span class="muted">可多选 · 页面据此过滤与给建议 · 每日监控/爬虫据此聚焦关键词</span></div>
-    <div class="dirchips" id="dirChips"></div>
-    <div class="dirnote" id="dirNote"></div>
-  </div>
-
-  <div class="cdwrap">
-    <div class="cd-h">⏰ 截止倒计时 <span class="muted">按今天计算 · 点击卡片定位到公司</span></div>
-    <div class="cd" id="cdStrip"></div>
-  </div>
-
-  <div class="note">
-    <span class="ic">!</span>
-    <div><b>数据口径：</b>「2027 届秋招」指面向 2027 届毕业生（多为 2026.09–2027.08 毕业）、于 <b>2026 招聘季</b>开启的校园招聘。信息来自企业官方公告、第三方招聘媒合平台与高校就业网；标注「尽快投递」的为未公布统一截止日的公开通道——<b>最终以各企业官方校招渠道为准</b>。</div>
-  </div>
-
-  <!-- 1 时间线 -->
-  <section id="timeline">
-    <div class="sec-head"><span class="no">1</span><h2>整体时间线</h2><span class="hint">现在处于提前批窗口</span></div>
-    <p class="sec-sub">秋招是一场「先到先锁 HC」的赛跑：提前批竞争最小、部分免笔试直通，且失败通常不影响正式批。</p>
-    <div class="tl">
-      <div class="ph hot">
-        <div class="t">预热与提前批 <span style="font-weight:600;color:var(--faint);font-size:13px">2026.06 – 08</span><span class="badge pill hot">进行中</span></div>
-        <div class="d">6 月下旬制造业/半导体/央企抢跑，7 月互联网大厂密集开提前批。竞争池最小、HC 充足、部分免笔试直通面试；<b>提前批失败通常不影响 9–10 月正式批</b>，等于多一次零风险冲击机会。</div>
-      </div>
-      <div class="ph">
-        <div class="t">正式批爆发 <span style="font-weight:600;color:var(--faint);font-size:13px">2026.08 下旬 – 10</span><span class="badge pill brand">金九银十</span></div>
-        <div class="d">腾讯 8 月中开网申、9 月上旬面试；全行业 9 月集中开岗，笔试面试密集于 9 月下旬–11 月上旬，岗位量全年峰值。</div>
-      </div>
-      <div class="ph">
-        <div class="t">补录捡漏期 <span style="font-weight:600;color:var(--faint);font-size:13px">2026.11 – 2027.01</span></div>
-        <div class="d">11 月中–12 月中含金量较高（字节/阿里/腾讯/美团释放补录）；12 月下–1 月国企/中型厂机会；流程 1–2 轮、一周内出结果。</div>
-      </div>
-      <div class="ph">
-        <div class="t">春招兜底 <span style="font-weight:600;color:var(--faint);font-size:13px">2027.03 – 04</span></div>
-        <div class="d">HC 约为秋招 30%，以中小厂/国企/外企为主，保底首选。</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2 公司拆解 -->
-  <section id="companies">
-    <div class="sec-head"><span class="no">2</span><h2>各公司逐一拆解</h2><span class="hint" id="coHint">点击标签可筛选</span></div>
-    <p class="sec-sub">开启时间 / 投递渠道 / 截止日期 / 与你方向的相关性，一卡读懂。</p>
-
-    <div class="fbar" id="fbar">
-      <button class="fchip on" data-f="all">全部</button>
-      <button class="fchip" data-f="hot">🔥 已开岗</button>
-      <button class="fchip" data-f="ai">🤖 AI 专项</button>
-      <button class="fchip" data-f="urgent">⏰ 近截止</button>
-      <button class="fchip" data-f="ios"> iOS 向</button>
-      <button class="fchip" data-f="agent">🧠 Agent 向</button>
-      <span class="fsearch"><span class="si">🔍</span><input id="coQ" placeholder="搜索公司…"></span>
-      <span class="fcount" id="fcount"></span>
+  <main>
+    <div class="topbar">
+      <div><h1>秋招调研报告</h1><div class="crumb">数据截至 <span id="updDate">—</span> · 每 12h 更新</div></div>
+      <span class="live"><span class="pulse"></span>监控中</span>
+      <div class="search"><span class="si">🔍</span><input id="coQ" placeholder="搜索公司…"></div>
     </div>
 
-    <div id="coList"></div>
-  </section>
+    <section id="overview">
+      <div class="kpis" id="kpis"></div>
+    </section>
 
-  <!-- 3 iOS -->
-  <section id="ios">
-    <div class="sec-head"><span class="no">3</span><h2>方向专项 ① · iOS 客户端开发</h2></div>
-    <div class="two">
-      <div class="card spec">
-        <h3><span class="ic" style="background:var(--t-brand)"></span>需求量与技术栈</h3>
-        <p>iOS 作为成熟客户端方向，大厂需求稳定但<b>正被 AI 能力重构</b>：JD 普遍叠加「端上 AI/AIGC/端智能」「AI Coding 提效」。纯 iOS 岗数量不及算法，但仍是一线大厂常驻 HC。</p>
-        <ul>
-          <li><b>语言</b>：Objective-C + Swift（至少精通一种），UIKit/SwiftUI</li>
-          <li><b>原理</b>：多线程/异步、组件化架构、内存/启动/包体积优化、崩溃治理</li>
-          <li><b>网络</b>：HTTP/TCP、Hybrid/Native 容器、音视频（腾讯/字节优先）</li>
-          <li><b>跨端</b>：Flutter / React Native（加分）</li>
-          <li><b>新趋势</b>：端侧智能（端上 LLM/AIGC）、AI Coding 工具（Cursor、Claude Code、CodeX）</li>
-        </ul>
+    <section id="countdown">
+      <div class="sec-h"><h2>截止倒计时</h2><span>按今天 · 点击定位公司</span></div>
+      <div class="cd" id="cdStrip"></div>
+    </section>
+
+    <section id="timeline">
+      <div class="sec-h"><h2>投递时间线</h2><span>各公司截止分布</span></div>
+      <div class="panel"><div class="gantt" id="gantt"></div></div>
+    </section>
+
+    <section id="companies">
+      <div class="sec-h"><h2>公司库</h2><span id="coCount"></span></div>
+      <div class="fbar" id="fbar">
+        <button class="fchip on" data-f="all">全部</button>
+        <button class="fchip" data-f="hot">🔥 已开岗</button>
+        <button class="fchip" data-f="ai">🤖 AI 专项</button>
+        <button class="fchip" data-f="urgent">⏰ 近截止</button>
+        <span class="fcount" id="fcount"></span>
       </div>
-      <div class="card spec">
-        <h3><span class="ic" style="background:var(--t-ok)"></span>薪资范围（校招总包）</h3>
-        <div class="tblwrap" style="box-shadow:none;border-radius:12px">
-          <table>
-            <thead><tr><th>公司 / 样本</th><th>月薪区间</th><th>薪制</th></tr></thead>
-            <tbody>
-              <tr><td>拼多多 客户端研发</td><td>25–45K</td><td>×16</td></tr>
-              <tr><td>小红书 iOS 社区技术</td><td>25–50K</td><td>×16</td></tr>
-              <tr><td>字节 iOS AI 产品研发</td><td>20–40K</td><td>×15</td></tr>
-              <tr><td>陌陌 iOS</td><td>20–25K</td><td>×16</td></tr>
-              <tr><td>知乎 iOS 实习</td><td>10–20K/月</td><td>实习</td></tr>
-            </tbody>
-          </table>
+      <div class="grid" id="coGrid"></div>
+    </section>
+
+    <section id="ios">
+      <div class="sec-h"><h2>iOS 客户端开发 · 技术栈与薪资</h2></div>
+      <div class="two">
+        <div class="panel spec">
+          <h3><span class="ic" style="background:var(--t-brand)"></span>需求与技术栈</h3>
+          <p>iOS 作为成熟客户端方向，大厂需求稳定但<b>正被 AI 能力重构</b>：JD 普遍叠加「端上 AI/AIGC/端智能」「AI Coding 提效」。</p>
+          <ul>
+            <li><b>语言</b>：Objective-C + Swift，UIKit/SwiftUI</li>
+            <li><b>原理</b>：多线程/异步、组件化架构、内存/启动/包体积优化</li>
+            <li><b>网络</b>：HTTP/TCP、Hybrid/Native 容器、音视频</li>
+            <li><b>跨端</b>：Flutter / React Native（加分）</li>
+            <li><b>新趋势</b>：端侧智能（端上 LLM/AIGC）、AI Coding 工具</li>
+          </ul>
         </div>
-        <p style="margin-top:12px">大厂 iOS 校招总包普遍约 <b>30–70 万</b>（本科 15–30 万、硕士 20–40 万+）；SSP/核心业务更高。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4 Agent -->
-  <section id="agent">
-    <div class="sec-head"><span class="no">4</span><h2>方向专项 ② · Agent 全栈 / 大模型应用</h2></div>
-    <div class="two">
-      <div class="card spec agent">
-        <h3><span class="ic" style="background:var(--t-accent)">🧠</span>需求爆发与技术栈</h3>
-        <p>2027 届是「AI 校招元年」：<b>阿里 AI 岗占比 80%+、百度 90%+、美团/腾讯 75%+</b>。阿里新增「AI Agent 优化/Agent Infra」等 7 类岗位；字节 Seed 招多模态/语音 Agent；美团 LongCat 招智能体进化方向。</p>
-        <ul>
-          <li><b>语言</b>：Python / Java / Go / C++ 至少一门</li>
-          <li><b>框架</b>：LangChain / LlamaIndex / Dify / AutoGen / LangGraph</li>
-          <li><b>核心</b>：RAG、Prompt Engineering、Function/Tool Calling、MCP 协议、Multi-Agent 编排</li>
-          <li><b>工程</b>：向量数据库（Milvus/FAISS/Pinecone）、高并发分布式、Agent 安全与可观测</li>
-          <li><b>思维</b>：AI-Native，熟练 AI Coding 工具，能端到端落地 Agent 应用</li>
-        </ul>
-      </div>
-      <div class="card spec agent">
-        <h3><span class="ic" style="background:var(--t-ok)"></span>薪资范围（校招）</h3>
-        <div class="tblwrap" style="box-shadow:none;border-radius:12px">
-          <table>
-            <thead><tr><th>岗位 / 样本</th><th>月薪区间</th><th>薪制</th></tr></thead>
-            <tbody>
-              <tr><td>大模型算法 SSP（头部）</td><td>年包 100 万+</td><td>含股</td></tr>
-              <tr><td>AI Agent 研发</td><td>25–40K</td><td>×12</td></tr>
-              <tr><td>科大讯飞 AI Agent</td><td>25–35K</td><td>×15</td></tr>
-              <tr><td>阿里云 大模型应用（实）</td><td>8–10K</td><td>实习</td></tr>
-              <tr><td>诺亚 AI Agent（中小）</td><td>10–15K</td><td>×13</td></tr>
-            </tbody>
-          </table>
+        <div class="panel spec">
+          <h3><span class="ic" style="background:var(--t-ok)"></span>薪资范围（校招总包）</h3>
+          <div class="tblwrap" style="box-shadow:none;border-radius:12px">
+            <table>
+              <thead><tr><th>公司/样本</th><th>月薪</th><th>薪制</th></tr></thead>
+              <tbody>
+                <tr><td>拼多多 客户端研发</td><td>25–45K</td><td>×16</td></tr>
+                <tr><td>小红书 iOS 社区技术</td><td>25–50K</td><td>×16</td></tr>
+                <tr><td>字节 iOS AI 产品研发</td><td>20–40K</td><td>×15</td></tr>
+                <tr><td>陌陌 iOS</td><td>20–25K</td><td>×16</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:12px">大厂 iOS 校招总包普遍约 <b>30–70 万</b>；SSP/核心业务更高。</p>
         </div>
-        <p style="margin-top:12px">非 AI 通用技术岗起薪约 30–40 万，与 AI 岗形成 <b>3 倍以上 K 型分化</b>。</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 其他方向（随选择动态生成） -->
-  <section id="otherDirs" style="display:none">
-    <div class="sec-head"><span class="no">＋</span><h2>其他方向技术栈要点</h2></div>
-    <div class="two" id="otherDirCards"></div>
-  </section>
+    <section id="agent">
+      <div class="sec-h"><h2>Agent 全栈 · 技术栈与薪资</h2></div>
+      <div class="two">
+        <div class="panel spec agent">
+          <h3><span class="ic" style="background:var(--t-accent)">🧠</span>需求爆发与技术栈</h3>
+          <p>2027 届是「AI 校招元年」：<b>阿里 AI 岗占比 80%+、百度 90%+、美团/腾讯 75%+</b>。</p>
+          <ul>
+            <li><b>框架</b>：LangChain / LlamaIndex / Dify / AutoGen / LangGraph</li>
+            <li><b>核心</b>：RAG、Function/Tool Calling、MCP 协议、Multi-Agent 编排</li>
+            <li><b>工程</b>：向量数据库、高并发分布式、Agent 安全与可观测</li>
+            <li><b>思维</b>：AI-Native，能端到端落地 Agent 应用</li>
+          </ul>
+        </div>
+        <div class="panel spec agent">
+          <h3><span class="ic" style="background:var(--t-ok)"></span>薪资范围（校招）</h3>
+          <div class="tblwrap" style="box-shadow:none;border-radius:12px">
+            <table>
+              <thead><tr><th>岗位/样本</th><th>月薪</th><th>薪制</th></tr></thead>
+              <tbody>
+                <tr><td>大模型算法 SSP（头部）</td><td>年包 100 万+</td><td>含股</td></tr>
+                <tr><td>AI Agent 研发</td><td>25–40K</td><td>×12</td></tr>
+                <tr><td>科大讯飞 AI Agent</td><td>25–35K</td><td>×15</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:12px">非 AI 通用技术岗起薪约 30–40 万，与 AI 岗形成 <b>3 倍以上 K 型分化</b>。</p>
+        </div>
+      </div>
+    </section>
 
-  <!-- 5 笔面试 -->
-  <section id="process">
-    <div class="sec-head"><span class="no">5</span><h2>笔试 / 面试流程对比</h2></div>
-    <div class="tblwrap">
-      <table>
-        <thead><tr><th>公司</th><th>笔试</th><th>面试轮次</th><th>特点</th></tr></thead>
-        <tbody>
-          <tr><td>字节跳动</td><td>部分岗在线笔试</td><td>2–4 轮（技术+交叉）</td><td>流程快（2–3 周），可多岗并行投</td></tr>
-          <tr><td>腾讯</td><td>投递后触发在线测评（至 9 月）</td><td>多轮技术+综合</td><td>「无限复活」可切岗/并行面</td></tr>
-          <tr><td>阿里巴巴</td><td>部分岗笔试</td><td>综面→专业面→面谈</td><td>阿里星/T-Star 高管导师、直通快</td></tr>
-          <tr><td>美团</td><td>北斗专项多为直通/免笔</td><td>技术面+主管面</td><td>北斗/LongCat 顶尖人才免笔试倾向</td></tr>
-          <tr><td>百度</td><td>AIDU 多免笔直通</td><td>技术面为主</td><td>网申窗口长（至 2027.6）</td></tr>
-          <tr><td>拼多多</td><td>笔试密集（9–11 月）</td><td>多轮技术面</td><td>HC 多但节奏快、强度高</td></tr>
-          <tr><td>快手</td><td>部分游戏岗笔试+认知测评</td><td>1–2 轮业务+HR</td><td>一次限投 1 岗，流程结束可重投</td></tr>
-          <tr><td>网易互娱</td><td>多批次笔试（7 月下旬起）</td><td>技术面+主管面</td><td>高转正率实习专项、招满即止</td></tr>
-          <tr><td>华为</td><td>测评+笔试(部分技术岗)</td><td>专业面+主管面+总裁面</td><td>天才少年/顶尖 AI 专项快车道</td></tr>
-          <tr><td>小米</td><td>部分技术岗笔试</td><td>2–3 轮(专业+HR)</td><td>顶尖人才提前批 8.4 截</td></tr>
-          <tr><td>携程</td><td>专业笔试(研发/设计)</td><td>面试 3 月中旬起滚动</td><td>先测评→AI 面试→笔试→面</td></tr>
-          <tr><td>米哈游</td><td>免笔试直通(提前批)</td><td>面试 7 中旬起</td><td>限投 1 岗；未过可再评正式批</td></tr>
-          <tr><td>大疆</td><td>部分岗笔试(初筛后)</td><td>8 下–10 中多轮(线上为主)</td><td>限投 1 岗、招满即止</td></tr>
-          <tr><td>科大讯飞</td><td>飞星多为直通/免笔</td><td>研究院多轮技术面</td><td>飞星/飞凡/秋招可重复投</td></tr>
-          <tr><td>哔哩哔哩</td><td>8 月中旬起线上笔试</td><td>8 月中旬起多轮</td><td>每人限 2 个志愿</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+    <section id="process">
+      <div class="sec-h"><h2>笔试 / 面试流程对比</h2></div>
+      <div class="tblwrap">
+        <table>
+          <thead><tr><th>公司</th><th>笔试</th><th>面试轮次</th><th>特点</th></tr></thead>
+          <tbody>
+            <tr><td>字节跳动</td><td>部分岗在线笔试</td><td>2–4 轮</td><td>流程快，可多岗并行投</td></tr>
+            <tr><td>腾讯</td><td>在线测评（至9月）</td><td>多轮技术+综合</td><td>「无限复活」可切岗</td></tr>
+            <tr><td>阿里巴巴</td><td>部分岗笔试</td><td>综面→专业面→面谈</td><td>阿里星/T-Star 直通快</td></tr>
+            <tr><td>美团</td><td>北斗多为直通/免笔</td><td>技术面+主管面</td><td>顶尖人才免笔试倾向</td></tr>
+            <tr><td>百度</td><td>AIDU 多免笔直通</td><td>技术面为主</td><td>窗口长（至2027.6）</td></tr>
+            <tr><td>拼多多</td><td>笔试密集（9–11月）</td><td>多轮技术面</td><td>HC 多但节奏快</td></tr>
+            <tr><td>快手</td><td>认知测评</td><td>1–2 轮业务+HR</td><td>限投1岗，结束可重投</td></tr>
+            <tr><td>网易互娱</td><td>多批次笔试</td><td>技术面+主管面</td><td>高转正率实习专项</td></tr>
+            <tr><td>华为</td><td>测评+笔试</td><td>专业+主管+总裁面</td><td>天才少年快车道</td></tr>
+            <tr><td>小米</td><td>部分技术岗笔试</td><td>2–3 轮</td><td>顶尖提前批8.4截</td></tr>
+            <tr><td>米哈游</td><td>免笔试直通</td><td>面试7月中旬起</td><td>限投1岗</td></tr>
+            <tr><td>大疆</td><td>部分岗笔试</td><td>多轮线上</td><td>限投1岗、招满即止</td></tr>
+            <tr><td>携程</td><td>专业笔试</td><td>面试滚动</td><td>先测评→AI面试→笔试</td></tr>
+            <tr><td>哔哩哔哩</td><td>线上笔试</td><td>多轮</td><td>每人限2个志愿</td></tr>
+            <tr><td>科大讯飞</td><td>飞星多为直通</td><td>多轮技术面</td><td>飞星/飞凡/秋招可重复投</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-  <!-- 6 投递计划 -->
-  <section id="plan">
-    <div class="sec-head"><span class="no">6</span><h2>给你的投递计划与关键窗口</h2></div>
-    <div class="action">
-      <p class="lead"><b>策略核心：</b>你是「iOS 客户端 + Agent 全栈」复合背景，恰好踩中两大趋势——<span class="hl">客户端岗要求叠加端上 AI</span>、<span class="hl">Agent 岗要求工程落地与全栈能力</span>。建议「提前批冲大厂 + 正式批广撒网 + 补录兜底」三段式。</p>
-      <ol class="steps">
-        <li><b>现在 – 8 月底（提前批黄金期，最高优先级）：</b>立即投递已开岗——米哈游（<b>7.27 截</b>）、京东 TET（<b>7.31 截</b>）、字节（Seed/iOS/AI PM 早鸟 8.2 截）、小米（8.4 截）、腾讯青云（7.15 起）、阿里星/T-Star（8.23 截）、百度 AIDU、美团北斗（7 月底）、拼多多云帆、快手快 Star、网易互娱、滴滴、小红书、蚂蚁、华为、携程、大疆、科大讯飞、DeepSeek。提前批失败不影响正式批。</li>
-        <li><b>8 月下旬 – 9 月（正式批网申爆发）：</b>腾讯 8 月中开网申后全量投；9 月「金九」所有厂开岗，重点补齐未投到的事业群/岗位（iOS 客户端、AI 应用研发、Agent 平台研发）。</li>
-        <li><b>9 – 10 月（笔试面试高峰）：</b>算法/客户端八股 + LeetCode 每日刷题；准备 iOS 项目复盘与 Agent 项目 Demo（RAG/MCP/多智能体）；拼多多等笔试密集，提前刷真题。</li>
-        <li><b>11 月 – 次年 1 月（补录捡漏）：</b>关注字节/阿里/腾讯/美团补录，部分岗免笔直面；可用于冲刺更好 offer 或保底。</li>
-        <li><b>2027 年 3 – 4 月（春招兜底）：</b>若秋招不理想，HC 约 30%，以中小厂/外企为主。</li>
-      </ol>
-      <div class="tip"><b>简历准备提示：</b>① iOS 项目突出架构/性能优化/端上 AI；② Agent 项目突出框架实战（LangChain/MCP/多智能体）、可量化 ROI 与开源；③ 熟练使用 AI Coding 工具写进简历；④ 走内推（字节豆包股、阿里人才库、腾讯内推码）可加速筛选。</div>
-    </div>
-  </section>
+    <section id="plan">
+      <div class="sec-h"><h2>投递计划与关键窗口</h2></div>
+      <div class="action">
+        <p class="lead"><b>策略核心：</b>你是「iOS 客户端 + Agent 全栈」复合背景，恰好踩中两大趋势——<span class="hl">客户端岗要求叠加端上 AI</span>、<span class="hl">Agent 岗要求工程落地</span>。</p>
+        <ol class="steps">
+          <li><b>现在–8月底（提前批黄金期）：</b>米哈游（7.27截）、京东TET（7.31截）、字节（8.2截）、小米（8.4截）、腾讯青云、阿里星/T-Star（8.23截）、百度AIDU、美团北斗、拼多多、快手、网易、滴滴、小红书、蚂蚁、华为、携程、大疆、科大讯飞、DeepSeek。</li>
+          <li><b>8月下旬–9月（正式批爆发）：</b>腾讯8月中开网申后全量投；9月「金九」所有厂开岗。</li>
+          <li><b>9–10月（笔面试高峰）：</b>算法/客户端八股+LeetCode；准备 iOS 项目复盘与 Agent Demo（RAG/MCP/多智能体）。</li>
+          <li><b>11月–次年1月（补录捡漏）：</b>字节/阿里/腾讯/美团补录，部分岗免笔直面。</li>
+          <li><b>2027年3–4月（春招兜底）：</b>HC约30%，中小厂/外企为主。</li>
+        </ol>
+      </div>
+    </section>
 
-  <!-- 7 速查表 -->
-  <section id="quick">
-    <div class="sec-head"><span class="no">7</span><h2>关键时间节点速查表</h2></div>
-    <div class="tblwrap">
-      <table>
-        <thead><tr><th>公司</th><th>提前批 / 专项开启</th><th>截止 / 备注</th><th>官网</th></tr></thead>
-        <tbody id="quickBody"></tbody>
-      </table>
-    </div>
-  </section>
+    <section id="updates">
+      <div class="sec-h"><h2>更新动态</h2><span>每 12h 自动核查</span></div>
+      <div class="uplist" id="upList"></div>
+    </section>
 
-  <!-- 8 更新动态 -->
-  <section id="updates">
-    <div class="sec-head"><span class="no">8</span><h2>更新动态</h2><span class="hint">每 12 小时自动核查</span></div>
-    <p class="sec-sub">数据源 <b>qiuzhao-data.js</b> 由监控自动化每 12 小时核查并回写，这里记录每次的变化。</p>
-    <div class="uplist" id="upList"></div>
-  </section>
-
-  <footer>
-    <p><b>数据来源：</b>企业官方校招官网/公众号、牛客网、高校就业网、潮新闻/中新经纬/中国基金报等公开报道，以及招聘媒合平台（AI 简历姬、惊脉、搜狐、BOSS 直聘等）公开汇总，由每日监控自动化持续核查更新。</p>
-    <p><b>免责：</b>校招时间节点变动频繁，标注「尽快投递」者为未公布统一截止日的公开通道；具体开启/截止时间、岗位 HC 与薪资以各企业官方校招渠道实时公告为准。本报告仅供求职规划参考，不构成任何承诺。</p>
-  </footer>
-
+    <footer>
+      <p><b>数据来源：</b>企业官方校招渠道 + 公开报道 + jobhunt-cli API，由自动化监控持续核查更新。</p>
+      <p><b>免责：</b>校招时间节点变动频繁，具体以各企业官方校招渠道为准。本报告仅供求职规划参考。</p>
+    </footer>
+  </main>
 </div>
-
 <button id="toTop" title="返回顶部">↑</button>
 
 <script src="qiuzhao-data.js"></script>
 <script>
 (function(){
-  const QZ = window.QZ || {meta:{changelog:[]},companies:[]};
-  const CO = QZ.companies, META = QZ.meta;
+  const QZ=window.QZ||{meta:{},companies:[]}, CO=QZ.companies, META=QZ.meta;
+  const DIRS=META.dirs||{}, DIRK=META.dirKw||{};
+  const T=new Date(); T.setHours(0,0,0,0);
+  const dl=d=>Math.round((new Date(d)-T)/86400000);
 
-  // hero + nav dates
-  const total = CO.length;
-  document.getElementById('heroTotal').textContent = total;
-  document.getElementById('hfTotal').textContent = total;
-  document.getElementById('navDate').textContent = '数据截至 ' + META.lastUpdated;
-  document.getElementById('lastUpd').textContent = '最后更新：' + META.lastUpdated;
+  // theme
+  const root=document.documentElement, tBtn=document.getElementById('themeBtn');
+  const setTheme=t=>{root.dataset.theme=t;localStorage.setItem('r-theme',t);tBtn.textContent=t==='dark'?'☀️ 浅色模式':'🌙 深色模式';};
+  setTheme(localStorage.getItem('r-theme')||'light');
+  tBtn.onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
 
-  // urgent7 (deadline within 7 days of lastUpdated date as "today" reference)
-  const TODAY = new Date(); TODAY.setHours(0,0,0,0); // 真实当天：倒计时/紧急统计（数据新鲜度见顶部"最后更新"）
-  const dl = d => Math.round((new Date(d)-TODAY)/86400000);
-  const urgent7 = CO.filter(c=>{const x=dl(c.deadline);return x>=0&&x<=7;}).length;
-  document.getElementById('hfUrgent').textContent = urgent7 + ' 家';
+  // mobile toggle
+  document.getElementById('mobileToggle').onclick=()=>{const s=document.getElementById('sidebar');s.style.transform=s.style.transform==='translateX(0px)'?'translateX(-100%)':'translateX(0)';};
 
-  // changelog (latest 3)
-  document.getElementById('changelog').innerHTML = (META.changelog||[]).slice(0,3)
-    .map(l=>'<div><b>'+l.date+'</b>'+l.text+'</div>').join('');
+  // dates
+  document.getElementById('updDate').textContent=META.lastUpdated||'—';
 
-  // company cards
-  const logo = c => c.domain ? '<img class="co-logo" src="https://www.google.com/s2/favicons?domain='+c.domain+'&sz=64" alt="'+c.co+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="co-logo-fb" style="display:none">'+c.co[0]+'</span>' : '<span class="co-logo-fb">'+(c.co[0]||'?')+'</span>';
-  const applyUrl = c => c.deepLink || c.searchUrl || c.url || '#';
-  const applyLabel = c => c.deepLink ? '直接投递 ↗' : '搜索岗位 ↗';
-  const row = (label, content)=>'<div class="row"><label>'+label+'</label><div class="c">'+content+'</div></div>';
-  function card(c,i){
-    const tags=[];
-    if(c.hot) tags.push('<span class="pill hot">已开岗</span>');
-    if(c.ai) tags.push('<span class="pill ai">AI 专项</span>');
-    let rows='';
-    if(c.channelHtml) rows+=row('投递渠道', c.channelHtml);
-    if(c.keyNodes) rows+=row('关键节点', '<p>'+c.keyNodes+'</p>');
-    if(c.relevant) rows+=row('与你相关', '<p>'+c.relevant+'</p>');
-    rows += row('岗位链接', '<a href="'+applyUrl(c)+'" target="_blank" style="font-weight:700;color:var(--brand)">'+applyLabel(c)+'</a>');
-    return '<article class="co" id="co-'+i+'" data-hot="'+(c.hot?1:'')+'" data-ai="'+(c.ai?1:'')+'" data-urgent="'+(c.urgent?1:'')+'" data-dir="'+c.dir+'">'
-      +'<div class="co-head"><span class="co-logo-wrap">'+logo(c)+'</span><div class="co-name">'+c.co+'<span class="en">'+c.en+'</span></div>'
-      +'<div class="co-tags">'+tags.join('')+'</div>'
-      +'<span class="co-dl '+c.badgeClass+'">'+c.badge+'</span></div>'
-      +'<div class="co-rows">'+rows+'</div></article>';
+  // dirs
+  let active=(META.activeDirs||['ios','agent']).filter(d=>DIRS[d]);
+  function renderDirs(){
+    document.getElementById('dirList').innerHTML=Object.keys(DIRS).map(k=>
+      '<div class="diritem'+(active.includes(k)?' on':'')+'" data-d="'+k+'"><span class="dot"></span>'+(DIRS[k].icon?DIRS[k].icon+' ':'')+DIRS[k].label+'</div>').join('');
+    document.querySelectorAll('.diritem').forEach(el=>el.onclick=()=>{
+      const k=el.dataset.d,i=active.indexOf(k);
+      if(i>=0){if(active.length>1)active.splice(i,1);}else active.push(k);
+      renderDirs();renderCo();
+    });
   }
-  document.getElementById('coList').innerHTML = CO.map((c,i)=>card(c,i)).join('');
-  document.getElementById('coHint').textContent = total + ' 家 · 点击标签可筛选';
 
-  // quick table
-  document.getElementById('quickBody').innerHTML = CO.map(c=>
-    '<tr><td>'+c.co+'</td><td>'+c.openNote+'</td><td>'+c.quickNote+'</td><td>'+c.site+'</td></tr>').join('');
+  // KPI
+  const urg=CO.filter(c=>{const x=dl(c.deadline);return x>=0&&x<=7;}).length;
+  const aiN=CO.filter(c=>c.ai).length;
+  const dlN=CO.filter(c=>c.deepLink).length;
+  document.getElementById('kpis').innerHTML=[
+    {ic:'🎯',bg:'var(--t-brand)',v:CO.length,l:'在追踪公司'},
+    {ic:'⏰',bg:'var(--t-hot)',v:urg+' 家',l:'7 天内截止'},
+    {ic:'🔗',bg:'var(--t-ok)',v:dlN+' 家',l:'有直接投递链接'},
+    {ic:'🤖',bg:'var(--t-accent)',v:aiN+' 家',l:'含 AI 专项'},
+  ].map(k=>'<div class="kpi"><div class="top"><span class="ic" style="background:'+k.bg+'">'+k.ic+'</span></div><b>'+k.v+'</b><span>'+k.l+'</span></div>').join('');
 
-  // ---- 方向选择器（可切换、持久化、联动过滤与建议）----
-  const DIRS = META.dirs||{}, DIRKW = META.dirKw||{};
-  const AKEY='qz_active_dirs';
-  let activeDirs = JSON.parse(localStorage.getItem(AKEY)||'null') || (META.activeDirs||['ios','agent']);
-  activeDirs = activeDirs.filter(d=>DIRS[d]);
-  if(!activeDirs.length) activeDirs=['ios'];
-  const dirLabels = ()=> activeDirs.map(d=>((DIRS[d]&&DIRS[d].icon?DIRS[d].icon+' ':'')+(DIRS[d]?DIRS[d].label:d))).join(' + ');
+  // countdown
+  const cells=CO.map((c,i)=>({c,i,x:dl(c.deadline)})).filter(o=>o.x>=0).sort((a,b)=>a.x-b.x).slice(0,6);
+  document.getElementById('cdStrip').innerHTML=cells.map(o=>{
+    const cls=o.x<=7?'u':(o.x<=14?'s':'o');
+    return '<div class="c '+cls+'" data-i="'+o.i+'"><div class="d">'+(o.x===0?'今天':o.x)+(o.x===0?'':'<small>天</small>')+'</div><div class="n">'+o.c.co+'</div><div class="b">'+o.c.badge+'</div></div>';
+  }).join('');
+  document.querySelectorAll('.cd .c').forEach(c=>c.onclick=()=>{const t=document.getElementById('co-'+c.dataset.i);if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.style.boxShadow='0 0 0 3px var(--brand)';setTimeout(()=>t.style.boxShadow='',1500);}});
 
-  function renderDirChips(){
-    document.getElementById('dirChips').innerHTML = Object.keys(DIRS).map(k=>{
-      const on = activeDirs.includes(k);
-      return '<span class="dchip'+(on?' on':'')+'" data-d="'+k+'"><span class="ck">'+(on?'✓':'')+'</span>'+(DIRS[k].icon?DIRS[k].icon+' ':'')+DIRS[k].label+'</span>';
+  // gantt
+  const D0=new Date('2026-07-20'),D1=new Date('2026-12-31'),span=(D1-D0)/86400000;
+  const px=d=>Math.max(0,Math.min(100,((new Date(d)-D0)/86400000)/span*100));
+  const gco=CO.map((c,i)=>({c,i,x:dl(c.deadline)})).filter(o=>o.x>=0).sort((a,b)=>(new Date(a.c.deadline)-new Date(b.c.deadline)));
+  const months=[['2026-08-01','8月'],['2026-09-01','9月'],['2026-10-01','10月'],['2026-11-01','11月'],['2026-12-01','12月']];
+  document.getElementById('gantt').innerHTML=
+    gco.map(o=>{const col=o.x<=7?'var(--hot)':(o.x<=14?'var(--warn)':'var(--brand)');
+      return '<div class="g-row"><div class="nm">'+o.c.co+'</div><div class="g-track"><span class="g-dot" style="left:'+px(o.c.deadline)+'%;background:'+col+'" title="'+o.c.deadline+'"></span></div></div>';}).join('')
+    +'<div class="g-axis">'+months.map(m=>'<span class="g-tick" style="left:'+px(m[0])+'%">'+m[1]+'</span>').join('')+'</div>';
+
+  // companies
+  const dirLabel=d=>d==='both'?'均可':(DIRS[d]?DIRS[d].label:d);
+  const logo=c=>c.domain?'<img src="https://www.google.com/s2/favicons?domain='+c.domain+'&sz=64" onerror="this.outerHTML=\'<span class=fb>'+c.co[0]+'</span>\'">':'<span class="fb">'+(c.co[0]||'?')+'</span>';
+  const dlb=c=>c.badgeClass==='dl-urgent'?'dl-u':(c.badgeClass==='dl-soon'?'dl-s':'dl-o');
+  let q='',curF='all';
+  function renderCo(){
+    const list=CO.map((c,i)=>({c,i})).filter(o=>
+      (o.c.dir==='both'||active.includes(o.c.dir))&&
+      (!q||(o.c.co+o.c.role+(o.c.bestJob?o.c.bestJob.title:'')).toLowerCase().includes(q)));
+    document.getElementById('coCount').textContent='共 '+list.length+' 家';
+    document.getElementById('fcount').textContent='';
+    document.getElementById('coGrid').innerHTML=list.map(o=>{
+      const c=o.c,tags=[];
+      if(c.hot)tags.push('<span class="tag t-hot">已开岗</span>');
+      if(c.ai)tags.push('<span class="tag t-ai">AI</span>');
+      tags.push('<span class="tag '+(c.dir==='ios'?'t-ios':c.dir==='agent'?'t-both':'t-both')+'">'+dirLabel(c.dir)+'</span>');
+      const applyUrl=c.deepLink||c.searchUrl||c.url||'#';
+      const applyLabel=c.deepLink?'直接投递 ↗':'搜索岗位 ↗';
+      const bestJob=c.bestJob?'<div class="bestjob">推荐岗位：<b>'+c.bestJob.title+'</b> → <a href="'+applyUrl+'" target="_blank">'+applyLabel+'</a></div>':'<div class="bestjob"><a href="'+applyUrl+'" target="_blank" style="font-weight:700;color:var(--brand)">'+applyLabel+'</a></div>';
+      return '<div class="co" id="co-'+o.i+'"><div class="h"><span class="lg">'+logo(c)+'</span>'
+        +'<div><div class="nm">'+c.co+'</div><div class="en">'+c.en+'</div></div>'
+        +'<span class="dl '+dlb(c)+'">'+c.badge+'</span></div>'
+        +'<div class="role">'+c.role+'</div>'+bestJob
+        +'<div class="ft">'+tags.join('')+'</div></div>';
     }).join('');
-    document.querySelectorAll('.dchip').forEach(ch=>ch.onclick=()=>{
-      const k=ch.dataset.d, i=activeDirs.indexOf(k);
-      if(i>=0){ if(activeDirs.length>1) activeDirs.splice(i,1); }
-      else activeDirs.push(k);
-      localStorage.setItem(AKEY, JSON.stringify(activeDirs));
-      renderDirChips(); applyDir();
-    });
   }
+  document.getElementById('coQ').oninput=e=>{q=e.target.value.trim().toLowerCase();renderCo();};
+  document.querySelectorAll('.fchip').forEach(ch=>ch.onclick=()=>{document.querySelectorAll('.fchip').forEach(x=>x.classList.remove('on'));ch.classList.add('on');curF=ch.dataset.f;renderCo();});
 
-  function otherDirCards(){
-    const others = activeDirs.filter(d=>d!=='ios'&&d!=='agent');
-    const sec=document.getElementById('otherDirs');
-    if(!others.length){ sec.style.display='none'; return; }
-    sec.style.display='';
-    document.getElementById('otherDirCards').innerHTML = others.map(d=>
-      '<div class="card spec"><h3><span class="ic" style="background:var(--t-brand)">'+(DIRS[d].icon||'')+'</span>'+DIRS[d].label+'</h3>'
-      +'<p>该方向已纳入每日监控与爬虫抓取关键词，相关公司会在「公司拆解」中过滤展示，投递计划也会按此方向侧重。</p>'
-      +'<ul>'+((DIRKW[d]||[]).map(k=>'<li><b>'+k+'</b></li>').join(''))+'</ul></div>').join('');
-  }
-
-  function applyDir(){
-    document.getElementById('heroDirs').textContent = dirLabels();
-    document.getElementById('ios').style.display = activeDirs.includes('ios')? '' : 'none';
-    document.getElementById('agent').style.display = activeDirs.includes('agent')? '' : 'none';
-    otherDirCards();
-    document.getElementById('dirNote').innerHTML = '当前追踪：<b>'+dirLabels()+'</b>　·　抓取关键词：'+ activeDirs.flatMap(d=>(DIRKW[d]||[]).slice(0,4)).join(' / ') + ' …　·　页面选择存本机，监控追踪方向以 qiuzhao-data.js 的 activeDirs 为准';
-    apply(curF);
-  }
-
-  // filter（方向感知）
-  const chips=[...document.querySelectorAll('.fchip')];
-  const cards=[...document.querySelectorAll('#coList .co')];
-  const count=document.getElementById('fcount');
-  let curF='all', coQ='';
-  const dirMatch = dir => dir==='both' || activeDirs.includes(dir);
-  function apply(f){
-    curF=f;
-    let n=0;
-    cards.forEach(c=>{
-      let show = dirMatch(c.dataset.dir) && (!coQ || c.textContent.toLowerCase().includes(coQ)) && ( f==='all'
-        || (f==='hot' && c.dataset.hot)
-        || (f==='ai' && c.dataset.ai)
-        || (f==='urgent' && c.dataset.urgent)
-        || (f==='ios' && (c.dataset.dir==='ios'||c.dataset.dir==='both'))
-        || (f==='agent' && (c.dataset.dir==='agent'||c.dataset.dir==='both')) );
-      c.style.display = show? '' : 'none';
-      if(show) n++;
-    });
-    count.textContent = '共 '+n+' 家';
-  }
-  chips.forEach(ch=>ch.onclick=()=>{
-    chips.forEach(x=>x.classList.remove('on'));
-    ch.classList.add('on');
-    apply(ch.dataset.f);
-  });
-  renderDirChips();
-  applyDir();
-
-  // 截止倒计时条（真实当天，点击定位公司卡）
-  (function(){
-    const cells = CO.map((c,i)=>({c,i,x:dl(c.deadline)})).filter(o=>o.x>=0).sort((a,b)=>a.x-b.x).slice(0,6);
-    const el=document.getElementById('cdStrip');
-    if(!cells.length){ document.querySelector('.cdwrap').style.display='none'; return; }
-    el.innerHTML=cells.map(o=>{
-      const cls=o.x<=7?'u':(o.x<=14?'s':'o');
-      const day=o.x===0?'今天':o.x;
-      return '<div class="cell '+cls+'" data-i="'+o.i+'"><div class="days">'+day+(o.x===0?'':'<small>天</small>')+'</div>'
-        +'<div class="nm">'+o.c.co+'</div><div class="bd">'+o.c.badge+' · '+o.c.deadline+'</div></div>';
-    }).join('');
-    el.querySelectorAll('.cell').forEach(cell=>cell.onclick=()=>{
-      const t=document.getElementById('co-'+cell.dataset.i);
-      if(t){ t.scrollIntoView({behavior:'smooth',block:'center'}); t.style.boxShadow='0 0 0 3px rgba(47,92,255,.35)'; setTimeout(()=>t.style.boxShadow='',1600); }
-    });
-  })();
-
-  // 更新日志（全部）
-  document.getElementById('upList').innerHTML = (META.changelog&&META.changelog.length? META.changelog:[{date:META.lastUpdated,text:'暂无更新记录'}]).map(l=>
+  // updates
+  document.getElementById('upList').innerHTML=(META.changelog&&META.changelog.length?META.changelog:[{date:META.lastUpdated,text:'暂无更新记录'}]).map(l=>
     '<div class="it"><span class="dt">'+l.date+'</span><span class="tx">'+l.text+'</span></div>').join('');
 
-  // 公司搜索
-  document.getElementById('coQ').oninput=e=>{coQ=e.target.value.trim().toLowerCase();apply(curF);};
-
-  // 返回顶部 + 滚动高亮导航
-  const toTop=document.getElementById('toTop');
-  const navLinks=[...document.querySelectorAll('.nav .links a')];
-  const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  // nav scrollspy + toTop
+  const links=[...document.querySelectorAll('#nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
   window.addEventListener('scroll',()=>{
-    toTop.classList.toggle('show', window.scrollY>500);
-    let cur=0;
-    secs.forEach((s,idx)=>{ if(s.getBoundingClientRect().top<=120) cur=idx; });
-    navLinks.forEach((a,idx)=>a.classList.toggle('act', idx===cur));
-  }, {passive:true});
-  toTop.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+    document.getElementById('toTop').classList.toggle('show',window.scrollY>500);
+    let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=140)cur=i;});
+    links.forEach((a,i)=>a.classList.toggle('act',i===cur));
+  },{passive:true});
+  document.getElementById('toTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+  renderDirs();renderCo();
 })();
 </script>
 </body>

@@ -124,7 +124,7 @@ window.QZ = {
       "openNote": "技术提前批 7.6",
       "quickNote": "<b style=\"color:#e11d48\">7.27 截</b>（免笔试直通）",
       "note": "技术提前批7.27截！免笔试直通",
-      "domain": "mihoyo.com",
+      "domain": "www.mihoyo.com",
       "searchUrl": "https://jobs.mihoyo.com/m?keywords=iOS",
       "deepLink": "https://jobs.mihoyo.com/#/position/8925",
       "bestJob": {
@@ -324,7 +324,7 @@ window.QZ = {
       "openNote": "Seed 7 月 / AI PM 早鸟已开",
       "quickNote": "AI PM 早鸟 8.2 截",
       "note": "AI PM早鸟8.2截；Seed约7月开",
-      "domain": "bytedance.com",
+      "domain": "douyin.com",
       "deepLink": "https://jobs.bytedance.com/experienced/position/7647445328401107253/detail",
       "bestJob": {
         "title": "豆包语音大模型iOS研发工程师-豆包输入法",
@@ -493,7 +493,7 @@ window.QZ = {
       "openNote": "青云 7.15 / TEG 7.11",
       "quickNote": "测评至 9 月",
       "note": "青云7.15起；测评至9月",
-      "domain": "tencent.com",
+      "domain": "qq.com",
       "deepLink": "http://careers.tencent.com/jobdesc.html?postId=1927639956445069312",
       "bestJob": {
         "title": "微信读书/输入法/秒剪-AI 应用客户端开发工程师",
@@ -562,7 +562,7 @@ window.QZ = {
       "openNote": "留用实习 3 月 / 正式 8–9 月",
       "quickNote": "招满即止",
       "note": "27届留用实习3月起；正式批8-9月",
-      "domain": "trip.com",
+      "domain": "ctrip.com",
       "searchUrl": "https://careers.ctrip.com/m/#/campus",
       "deepLink": "https://careers.ctrip.com/index.html#/experienced/jobList?fromId=MJ035494",
       "bestJob": {
@@ -890,7 +890,7 @@ window.QZ = {
       "openNote": "实习 3 月 / 转 8–10 月",
       "quickNote": "iOS 25–50K×16",
       "note": "iOS 25-50K×16；转正8-10月",
-      "domain": "xiaohongshu.com",
+      "domain": "job.xiaohongshu.com",
       "searchUrl": "https://campus.xiaohongshu.com",
       "deepLink": "https://job.xiaohongshu.com/campus/position?positionId=19545",
       "bestJob": {
@@ -956,7 +956,7 @@ window.QZ = {
       "openNote": "7.21 金融科技",
       "quickNote": "—",
       "note": "金融科技提前批7.21",
-      "domain": "antgroup.com",
+      "domain": "alipay.com",
       "searchUrl": "https://www.antgroup.com",
       "deepLink": "https://talent.antgroup.com/off-campus-position?positionId=1947810&lang=zh",
       "bestJob": {
@@ -1043,7 +1043,7 @@ window.QZ = {
       "openNote": "7 月中旬",
       "quickNote": "至 11 月底",
       "note": "云帆计划；25-45K×16",
-      "domain": "pddglobal.com",
+      "domain": "pinduoduo.com",
       "searchUrl": "https://careers.pddglobalhr.com"
     },
     {
@@ -1151,7 +1151,7 @@ window.QZ = {
       "openNote": "飞星计划 6.14",
       "quickNote": "窗口至 2027.6",
       "note": "飞星6.14起；AI硕博40万+/年",
-      "domain": "iflytek.com",
+      "domain": "www.iflytek.com",
       "searchUrl": "https://campus.iflytek.com"
     },
     {

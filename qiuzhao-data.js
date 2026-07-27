@@ -4,7 +4,7 @@
  * ============================================================ */
 window.QZ = {
   "meta": {
-    "lastUpdated": "2026-07-26",
+    "lastUpdated": "2026-07-27",
     "season": "2027届（2026招聘季）",
     "activeDirs": [
       "ios",
@@ -94,6 +94,10 @@ window.QZ = {
     },
     "changelog": [
       {
+        "date": "2026-07-27",
+        "text": "岗位级直链升级：17/18 家公司通过 jobhunt-cli 获取到 127 个 iOS/Agent 岗位+直接投递链接，页面点击直达岗位 JD。"
+      },
+      {
         "date": "2026-07-26",
         "text": "初版：收录 21 家公司，覆盖互联网大厂 + 硬科技 + 游戏 + AI + 跨境；新增可切换方向体系。"
       }
@@ -121,7 +125,48 @@ window.QZ = {
       "quickNote": "<b style=\"color:#e11d48\">7.27 截</b>（免笔试直通）",
       "note": "技术提前批7.27截！免笔试直通",
       "domain": "mihoyo.com",
-      "searchUrl": "https://jobs.mihoyo.com/m?keywords=iOS"
+      "searchUrl": "https://jobs.mihoyo.com/m?keywords=iOS",
+      "deepLink": "https://jobs.mihoyo.com/#/position/8925",
+      "bestJob": {
+        "title": "【提前批-基础研究】游戏AI研发工程师（Agent方向）",
+        "url": "https://jobs.mihoyo.com/#/position/8925",
+        "dirs": [
+          "agent"
+        ]
+      },
+      "matchedJobs": [
+        {
+          "title": "【提前批-游戏研发】游戏引擎开发",
+          "url": "https://jobs.mihoyo.com/#/position/8959",
+          "dirs": []
+        },
+        {
+          "title": "【提前批-游戏研发】游戏测试开发",
+          "url": "https://jobs.mihoyo.com/#/position/8949",
+          "dirs": []
+        },
+        {
+          "title": "【提前批-基础研究】游戏AI研发工程师（Agent方向）",
+          "url": "https://jobs.mihoyo.com/#/position/8925",
+          "dirs": [
+            "agent"
+          ]
+        },
+        {
+          "title": "【提前批-基础研究】Agent 算法研究员",
+          "url": "https://jobs.mihoyo.com/#/position/8919",
+          "dirs": [
+            "agent"
+          ]
+        },
+        {
+          "title": "【提前批-基础研究】AIGC算法研发工程师（AIGC Agent / 多模态 / 视觉 / 3D / 动作 / AI工具方向）",
+          "url": "https://jobs.mihoyo.com/#/position/8924",
+          "dirs": [
+            "agent"
+          ]
+        }
+      ]
     },
     {
       "co": "京东",
@@ -144,7 +189,52 @@ window.QZ = {
       "quickNote": "<b style=\"color:#e11d48\">7.31 截</b>",
       "note": "7.31截，最紧急；内推加速",
       "domain": "jd.com",
-      "searchUrl": "https://campus.jd.com"
+      "searchUrl": "https://campus.jd.com",
+      "deepLink": "https://zhaopin.jd.com/web/job/job_info_list/3",
+      "bestJob": {
+        "title": "IOS开发工程师",
+        "url": "https://zhaopin.jd.com/web/job/job_info_list/3",
+        "dirs": [
+          "ios"
+        ]
+      },
+      "matchedJobs": [
+        {
+          "title": "IOS开发工程师",
+          "url": "https://zhaopin.jd.com/web/job/job_info_list/3",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "大模型应用算法/开发专家（agent方向）",
+          "url": "https://zhaopin.jd.com/web/job/job_info_list/3",
+          "dirs": [
+            "agent"
+          ]
+        },
+        {
+          "title": "智能客服（Agent）产品运营",
+          "url": "https://zhaopin.jd.com/web/job/job_info_list/3",
+          "dirs": [
+            "agent"
+          ]
+        },
+        {
+          "title": "Agent开发岗",
+          "url": "https://zhaopin.jd.com/web/job/job_info_list/3",
+          "dirs": [
+            "agent"
+          ]
+        },
+        {
+          "title": "Agent架构开发",
+          "url": "https://zhaopin.jd.com/web/job/job_info_list/3",
+          "dirs": [
+            "agent"
+          ]
+        }
+      ]
     },
     {
       "co": "美团",
@@ -167,7 +257,52 @@ window.QZ = {
       "quickNote": "<b style=\"color:#e11d48\">技术专项 7 月底</b>",
       "note": "北斗6.3-7.3；技术专项7月底",
       "domain": "meituan.com",
-      "searchUrl": "https://zhaopin.meituan.com"
+      "searchUrl": "https://zhaopin.meituan.com",
+      "deepLink": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4531268543&jobType=1",
+      "bestJob": {
+        "title": "【北斗】Agent构建算法研究员",
+        "url": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4531268543&jobType=1",
+        "dirs": [
+          "agent"
+        ]
+      },
+      "matchedJobs": [
+        {
+          "title": "【北斗】Agent构建算法研究员",
+          "url": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4531268543&jobType=1",
+          "dirs": [
+            "agent"
+          ]
+        },
+        {
+          "title": "【北斗】AI Agent工程师（大模型方向）",
+          "url": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4533842729&jobType=1",
+          "dirs": [
+            "agent"
+          ]
+        },
+        {
+          "title": "【北斗】数字人直播-Agent算法研究员",
+          "url": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4531751053&jobType=1",
+          "dirs": [
+            "agent"
+          ]
+        },
+        {
+          "title": "【北斗】复杂Agent应用技术研究员",
+          "url": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4533738738&jobType=1",
+          "dirs": [
+            "agent"
+          ]
+        },
+        {
+          "title": "【北斗】大模型算法研究员（Agent/RL/推理）",
+          "url": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4531292015&jobType=1",
+          "dirs": [
+            "agent"
+          ]
+        }
+      ]
     },
     {
       "co": "字节跳动",
@@ -190,7 +325,53 @@ window.QZ = {
       "quickNote": "AI PM 早鸟 8.2 截",
       "note": "AI PM早鸟8.2截；Seed约7月开",
       "domain": "bytedance.com",
-      "deepLink": "https://jobs.bytedance.com/campus/position/7592132082135943477/detail"
+      "deepLink": "https://jobs.bytedance.com/experienced/position/7647445328401107253/detail",
+      "bestJob": {
+        "title": "豆包语音大模型iOS研发工程师-豆包输入法",
+        "url": "https://jobs.bytedance.com/experienced/position/7647445328401107253/detail",
+        "dirs": [
+          "ios",
+          "agent"
+        ]
+      },
+      "matchedJobs": [
+        {
+          "title": "豆包语音大模型iOS研发工程师-豆包输入法",
+          "url": "https://jobs.bytedance.com/experienced/position/7647445328401107253/detail",
+          "dirs": [
+            "ios",
+            "agent"
+          ]
+        },
+        {
+          "title": "iOS资深研发工程师-TikTok搜索",
+          "url": "https://jobs.bytedance.com/experienced/position/7218048603998177591/detail",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "高级Android/iOS/跨端开发工程师-番茄小说/红果短剧/番茄畅听（北京）",
+          "url": "https://jobs.bytedance.com/experienced/position/7486392430570244360/detail",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "iOS开发（高级）工程师 - 音乐（北京）",
+          "url": "https://jobs.bytedance.com/experienced/position/6999863757632358669/detail",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "iOS客户端研发工程师（AI娱乐方向）-Flow",
+          "url": "https://jobs.bytedance.com/experienced/position/7351049105093609765/detail",
+          "dirs": [
+            "ios"
+          ]
+        }
+      ]
     },
     {
       "co": "小米",
@@ -213,7 +394,44 @@ window.QZ = {
       "quickNote": "8.4 截",
       "note": "顶尖人才提前批8.4截；雷军官宣",
       "domain": "xiaomi.com",
-      "searchUrl": "https://www.mi.com"
+      "searchUrl": "https://www.mi.com",
+      "deepLink": "https://xiaomi.jobs.f.mioffice.cn/index/position/7647077083319077129/detail",
+      "bestJob": {
+        "title": "高级客户端研发工程师-MiMo",
+        "url": "https://xiaomi.jobs.f.mioffice.cn/index/position/7647077083319077129/detail",
+        "dirs": [
+          "ios"
+        ]
+      },
+      "matchedJobs": [
+        {
+          "title": "高级客户端研发工程师-MiMo",
+          "url": "https://xiaomi.jobs.f.mioffice.cn/index/position/7647077083319077129/detail",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "SOC系统能效优化专家",
+          "url": "https://xiaomi.jobs.f.mioffice.cn/index/position/7199458842131054700/detail",
+          "dirs": []
+        },
+        {
+          "title": "数字钥匙软件开发工程师",
+          "url": "https://xiaomi.jobs.f.mioffice.cn/index/position/7641530911430822185/detail",
+          "dirs": []
+        },
+        {
+          "title": "高级/资深操作系统架构专家",
+          "url": "https://xiaomi.jobs.f.mioffice.cn/index/position/7538348275386187884/detail",
+          "dirs": []
+        },
+        {
+          "title": "（高招通道）AI技术部-技术专家/技术总监",
+          "url": "https://xiaomi.jobs.f.mioffice.cn/index/position/7414398259517784173/detail",
+          "dirs": []
+        }
+      ]
     },
     {
       "co": "阿里巴巴",
@@ -236,7 +454,24 @@ window.QZ = {
       "quickNote": "T-Star 8.23 截，星计划至 12.31",
       "note": "T-Star 8.23截；阿里星至12.31",
       "domain": "alibaba.com",
-      "searchUrl": "https://talent.alibaba.com"
+      "searchUrl": "https://talent.alibaba.com",
+      "deepLink": "https://talent.taotian.com/campus/position-detail?positionId=199900140034&positionType=campus",
+      "bestJob": {
+        "title": "AI Agent 应用开发工程师",
+        "url": "https://talent.taotian.com/campus/position-detail?positionId=199900140034&positionType=campus",
+        "dirs": [
+          "agent"
+        ]
+      },
+      "matchedJobs": [
+        {
+          "title": "AI Agent 应用开发工程师",
+          "url": "https://talent.taotian.com/campus/position-detail?positionId=199900140034&positionType=campus",
+          "dirs": [
+            "agent"
+          ]
+        }
+      ]
     },
     {
       "co": "腾讯",
@@ -259,7 +494,53 @@ window.QZ = {
       "quickNote": "测评至 9 月",
       "note": "青云7.15起；测评至9月",
       "domain": "tencent.com",
-      "deepLink": "https://careers.tencent.com/jobdesc.html?postId=1927639956445069312"
+      "deepLink": "http://careers.tencent.com/jobdesc.html?postId=1927639956445069312",
+      "bestJob": {
+        "title": "微信读书/输入法/秒剪-AI 应用客户端开发工程师",
+        "url": "http://careers.tencent.com/jobdesc.html?postId=1927639956445069312",
+        "dirs": [
+          "ios",
+          "agent"
+        ]
+      },
+      "matchedJobs": [
+        {
+          "title": "元宝-iOS开发工程师",
+          "url": "http://careers.tencent.com/jobdesc.html?postId=1980548381679968256",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "腾讯会议-iOS 研发工程师",
+          "url": "http://careers.tencent.com/jobdesc.html?postId=1980938696614109184",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "《王者荣耀》王者营地-iOS开发工程师",
+          "url": "http://careers.tencent.com/jobdesc.html?postId=2046538637730021376",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "微信读书/输入法/秒剪-AI 应用客户端开发工程师",
+          "url": "http://careers.tencent.com/jobdesc.html?postId=1927639956445069312",
+          "dirs": [
+            "ios",
+            "agent"
+          ]
+        },
+        {
+          "title": "微信视频号-短视频客户端开发工程师",
+          "url": "http://careers.tencent.com/jobdesc.html?postId=1940343174115491840",
+          "dirs": [
+            "ios"
+          ]
+        }
+      ]
     },
     {
       "co": "携程",
@@ -282,7 +563,44 @@ window.QZ = {
       "quickNote": "招满即止",
       "note": "27届留用实习3月起；正式批8-9月",
       "domain": "trip.com",
-      "searchUrl": "https://careers.ctrip.com/m/#/campus"
+      "searchUrl": "https://careers.ctrip.com/m/#/campus",
+      "deepLink": "https://careers.ctrip.com/index.html#/experienced/jobList?fromId=MJ035494",
+      "bestJob": {
+        "title": "高级/资深iOS开发工程师(MJ035494)",
+        "url": "https://careers.ctrip.com/index.html#/experienced/jobList?fromId=MJ035494",
+        "dirs": [
+          "ios"
+        ]
+      },
+      "matchedJobs": [
+        {
+          "title": "高级/资深iOS开发工程师(MJ035494)",
+          "url": "https://careers.ctrip.com/index.html#/experienced/jobList?fromId=MJ035494",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "Senior Administrative Specialist(MJ036075)",
+          "url": "https://careers.ctrip.com/index.html#/experienced/jobList?fromId=MJ036075",
+          "dirs": []
+        },
+        {
+          "title": "高级UI设计师(MJ035991)",
+          "url": "https://careers.ctrip.com/index.html#/experienced/jobList?fromId=MJ035991",
+          "dirs": []
+        },
+        {
+          "title": "Marketing Measurement Data Scientist(MJ035702)",
+          "url": "https://careers.ctrip.com/index.html#/experienced/jobList?fromId=MJ035702",
+          "dirs": []
+        },
+        {
+          "title": "高级算法工程师(MJ035477)",
+          "url": "https://careers.ctrip.com/index.html#/experienced/jobList?fromId=MJ035477",
+          "dirs": []
+        }
+      ]
     },
     {
       "co": "哔哩哔哩",
@@ -305,7 +623,52 @@ window.QZ = {
       "quickNote": "网申至 11 月",
       "note": "B-UP顶尖技术项目；正式批8月初",
       "domain": "bilibili.com",
-      "searchUrl": "https://jobs.bilibili.com/campus"
+      "searchUrl": "https://jobs.bilibili.com/campus",
+      "deepLink": "https://jobs.bilibili.com/campus/positions/29374?isTrusted=true",
+      "bestJob": {
+        "title": "iOS开发工程师【2026届】",
+        "url": "https://jobs.bilibili.com/campus/positions/29374?isTrusted=true",
+        "dirs": [
+          "ios"
+        ]
+      },
+      "matchedJobs": [
+        {
+          "title": "iOS开发工程师【2026届】",
+          "url": "https://jobs.bilibili.com/campus/positions/29374?isTrusted=true",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "AI 产品经理（Agent 创作方向）",
+          "url": "https://jobs.bilibili.com/social/positions/29392?isTrusted=true",
+          "dirs": [
+            "agent"
+          ]
+        },
+        {
+          "title": "AI Agent 研发工程师（视频创作方向）",
+          "url": "https://jobs.bilibili.com/social/positions/29434?isTrusted=true",
+          "dirs": [
+            "agent"
+          ]
+        },
+        {
+          "title": "updream资深全栈Agent工程师",
+          "url": "https://jobs.bilibili.com/social/positions/28985?isTrusted=true",
+          "dirs": [
+            "agent"
+          ]
+        },
+        {
+          "title": "AI Agent产品经理",
+          "url": "https://jobs.bilibili.com/social/positions/28526?isTrusted=true",
+          "dirs": [
+            "agent"
+          ]
+        }
+      ]
     },
     {
       "co": "快手",
@@ -328,7 +691,52 @@ window.QZ = {
       "quickNote": "实习 3.12 起",
       "note": "快Star 7.14起",
       "domain": "kuaishou.com",
-      "searchUrl": "https://campus.kuaishou.cn"
+      "searchUrl": "https://campus.kuaishou.cn",
+      "deepLink": "https://campus.kuaishou.cn/recruit/campus/e/#/campus/job-info/9918?recruitSubProjectCodes=20261749721165",
+      "bestJob": {
+        "title": "iOS开发工程师",
+        "url": "https://campus.kuaishou.cn/recruit/campus/e/#/campus/job-info/9918?recruitSubProjectCodes=20261749721165",
+        "dirs": [
+          "ios"
+        ]
+      },
+      "matchedJobs": [
+        {
+          "title": "iOS开发工程师",
+          "url": "https://campus.kuaishou.cn/recruit/campus/e/#/campus/job-info/9918?recruitSubProjectCodes=20261749721165",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "【快Star】大模型Agent算法工程师-短视频推荐方向",
+          "url": "https://campus.kuaishou.cn/recruit/campus/e/#/campus/job-info/13005?recruitSubProjectCodes=20271779425607",
+          "dirs": [
+            "agent"
+          ]
+        },
+        {
+          "title": "【快Star】Agent智能创作算法研究员-【可灵AI】",
+          "url": "https://campus.kuaishou.cn/recruit/campus/e/#/campus/job-info/12766?recruitSubProjectCodes=20271779425607",
+          "dirs": [
+            "agent"
+          ]
+        },
+        {
+          "title": "【快Star】AI Agent算法专家-智能创作-【可灵AI专项】",
+          "url": "https://campus.kuaishou.cn/recruit/campus/e/#/campus/job-info/13008?recruitSubProjectCodes=20271779425607",
+          "dirs": [
+            "agent"
+          ]
+        },
+        {
+          "title": "【快Star】安全工程师-安全攻防Agentic AI方向",
+          "url": "https://campus.kuaishou.cn/recruit/campus/e/#/campus/job-info/12999?recruitSubProjectCodes=20271779425607",
+          "dirs": [
+            "agent"
+          ]
+        }
+      ]
     },
     {
       "co": "网易互娱",
@@ -351,7 +759,48 @@ window.QZ = {
       "quickNote": "雷火正式批 10.15 截",
       "note": "7.21开；雷火正式批10.15截",
       "domain": "163.com",
-      "searchUrl": "https://campus.game.163.com"
+      "searchUrl": "https://campus.game.163.com",
+      "deepLink": "https://hr.163.com/job-detail.html?id=77651&lang=zh",
+      "bestJob": {
+        "title": "【平台】iOS开发工程师",
+        "url": "https://hr.163.com/job-detail.html?id=77651&lang=zh",
+        "dirs": [
+          "ios"
+        ]
+      },
+      "matchedJobs": [
+        {
+          "title": "【平台】iOS开发工程师",
+          "url": "https://hr.163.com/job-detail.html?id=77651&lang=zh",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "【平台】iOS逆向开发工程师",
+          "url": "https://hr.163.com/job-detail.html?id=77425&lang=zh",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "高级/资深iOS开发工程师（跨端）",
+          "url": "https://hr.163.com/job-detail.html?id=55099&lang=zh",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "【平台】安卓逆向开发工程师",
+          "url": "https://hr.163.com/job-detail.html?id=76228&lang=zh",
+          "dirs": []
+        },
+        {
+          "title": "游戏引擎开发工程师 （逆水寒IP）",
+          "url": "https://hr.163.com/job-detail.html?id=19149&lang=zh",
+          "dirs": []
+        }
+      ]
     },
     {
       "co": "滴滴",
@@ -374,7 +823,52 @@ window.QZ = {
       "quickNote": "—",
       "note": "提前批7.17",
       "domain": "didiglobal.com",
-      "searchUrl": "https://campus.didiglobal.com"
+      "searchUrl": "https://campus.didiglobal.com",
+      "deepLink": "https://talent.didiglobal.com/social/p/65342",
+      "bestJob": {
+        "title": "iOS资深研发工程师",
+        "url": "https://talent.didiglobal.com/social/p/65342",
+        "dirs": [
+          "ios"
+        ]
+      },
+      "matchedJobs": [
+        {
+          "title": "iOS资深研发工程师",
+          "url": "https://talent.didiglobal.com/social/p/65342",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "高级iOS开发工程师",
+          "url": "https://talent.didiglobal.com/social/p/63236",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "iOS高级开发工程师",
+          "url": "https://talent.didiglobal.com/social/p/64647",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "iOS高级工程师/架构师 风控方向（北京/杭州）",
+          "url": "https://talent.didiglobal.com/social/p/64842",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "iOS高级工程师 公共架构业务风控方向（北京/杭州）",
+          "url": "https://talent.didiglobal.com/social/p/59992",
+          "dirs": [
+            "ios"
+          ]
+        }
+      ]
     },
     {
       "co": "小红书",
@@ -397,7 +891,50 @@ window.QZ = {
       "quickNote": "iOS 25–50K×16",
       "note": "iOS 25-50K×16；转正8-10月",
       "domain": "xiaohongshu.com",
-      "searchUrl": "https://campus.xiaohongshu.com"
+      "searchUrl": "https://campus.xiaohongshu.com",
+      "deepLink": "https://job.xiaohongshu.com/campus/position?positionId=19545",
+      "bestJob": {
+        "title": "IOS开发实习生",
+        "url": "https://job.xiaohongshu.com/campus/position?positionId=19545",
+        "dirs": [
+          "ios"
+        ]
+      },
+      "matchedJobs": [
+        {
+          "title": "IOS开发实习生",
+          "url": "https://job.xiaohongshu.com/campus/position?positionId=19545",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "rednote AI Native实习生（Web / Android / iOS方向）",
+          "url": "https://job.xiaohongshu.com/campus/position?positionId=21151",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "【有转正机会】AI客户端开发实习生（前端/Android/iOS/鸿蒙/全栈）",
+          "url": "https://job.xiaohongshu.com/campus/position?positionId=21289",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "【27/28届】AI Native全栈开发实习生（转正机会）- iOS/Andr/后端/前端",
+          "url": "https://job.xiaohongshu.com/campus/position?positionId=20402",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "【27届实习】Product Engineer-产品工程师（AI与全栈方向）-多媒体技术",
+          "url": "https://job.xiaohongshu.com/campus/position?positionId=20828",
+          "dirs": []
+        }
+      ]
     },
     {
       "co": "蚂蚁集团",
@@ -420,7 +957,48 @@ window.QZ = {
       "quickNote": "—",
       "note": "金融科技提前批7.21",
       "domain": "antgroup.com",
-      "searchUrl": "https://www.antgroup.com"
+      "searchUrl": "https://www.antgroup.com",
+      "deepLink": "https://talent.antgroup.com/off-campus-position?positionId=1947810&lang=zh",
+      "bestJob": {
+        "title": "Ant International-Mobile iOS/Android Engineer-Malaysia",
+        "url": "https://talent.antgroup.com/off-campus-position?positionId=1947810&lang=zh",
+        "dirs": [
+          "ios"
+        ]
+      },
+      "matchedJobs": [
+        {
+          "title": "Ant International-Mobile iOS/Android Engineer-Malaysia",
+          "url": "https://talent.antgroup.com/off-campus-position?positionId=1947810&lang=zh",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "财富源伞科技-iOS开发-深圳",
+          "url": "https://talent.antgroup.com/off-campus-position?positionId=26011608416168&lang=zh",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "蚂蚁国际-iOS客户端研发-Alipay+",
+          "url": "https://talent.antgroup.com/off-campus-position?positionId=260625010621594&lang=zh",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "蚂蚁集团-移动安全技术专家-杭州",
+          "url": "https://talent.antgroup.com/off-campus-position?positionId=260622010577701&lang=zh",
+          "dirs": []
+        },
+        {
+          "title": "蚂蚁集团-安全对抗工程师/专家-杭州/北京",
+          "url": "https://talent.antgroup.com/off-campus-position?positionId=25090106534697&lang=zh",
+          "dirs": []
+        }
+      ]
     },
     {
       "co": "SHEIN希音",
@@ -489,7 +1067,46 @@ window.QZ = {
       "quickNote": "招满即止(长期通道)",
       "note": "实习生3.15起；顶尖AI专项5.19；招满即止",
       "domain": "huawei.com",
-      "searchUrl": "https://career.huawei.com"
+      "searchUrl": "https://career.huawei.com",
+      "deepLink": "https://career.huawei.com/cn/social-recruitment-job-list?jobId=101048",
+      "bestJob": {
+        "title": "语言大模型高级研究员",
+        "url": "https://career.huawei.com/cn/social-recruitment-job-list?jobId=101048",
+        "dirs": [
+          "agent"
+        ]
+      },
+      "matchedJobs": [
+        {
+          "title": "语言大模型高级研究员",
+          "url": "https://career.huawei.com/cn/social-recruitment-job-list?jobId=101048",
+          "dirs": [
+            "agent"
+          ]
+        },
+        {
+          "title": "AI Agent系统与应用可靠性专家",
+          "url": "https://career.huawei.com/cn/social-recruitment-job-list?jobId=101028",
+          "dirs": [
+            "agent"
+          ]
+        },
+        {
+          "title": "AI攻防技术专家",
+          "url": "https://career.huawei.com/cn/social-recruitment-job-list?jobId=101022",
+          "dirs": []
+        },
+        {
+          "title": "AI算子性能优化专家",
+          "url": "https://career.huawei.com/cn/social-recruitment-job-list?jobId=100704",
+          "dirs": []
+        },
+        {
+          "title": "AI软件平台与系统教练",
+          "url": "https://career.huawei.com/cn/social-recruitment-job-list?jobId=100998",
+          "dirs": []
+        }
+      ]
     },
     {
       "co": "大疆",
@@ -558,7 +1175,44 @@ window.QZ = {
       "quickNote": "—",
       "note": "官网校招；HC偏算法",
       "domain": "deepseek.com",
-      "searchUrl": "https://app.mokahr.com"
+      "searchUrl": "https://app.mokahr.com",
+      "deepLink": "https://app.mokahr.com/social-recruitment/high-flyer/140576#/job/0a317cbb-df30-4770-b0d6-c51bf4e2133b",
+      "bestJob": {
+        "title": "前端 / 客户端开发工程师",
+        "url": "https://app.mokahr.com/social-recruitment/high-flyer/140576#/job/0a317cbb-df30-4770-b0d6-c51bf4e2133b",
+        "dirs": [
+          "ios"
+        ]
+      },
+      "matchedJobs": [
+        {
+          "title": "IT 基础设施团队",
+          "url": "https://app.mokahr.com/social-recruitment/high-flyer/140576#/job/27f0675d-5ffd-48d9-a36c-f340a443dc8b",
+          "dirs": []
+        },
+        {
+          "title": "前端 / 客户端开发工程师",
+          "url": "https://app.mokahr.com/social-recruitment/high-flyer/140576#/job/0a317cbb-df30-4770-b0d6-c51bf4e2133b",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "多模态理解（数据/算法）研究员",
+          "url": "https://app.mokahr.com/social-recruitment/high-flyer/140576#/job/7dcd6fde-84f1-4deb-890c-f1f275df0efc",
+          "dirs": []
+        },
+        {
+          "title": "后训练（数据/算法）研究员",
+          "url": "https://app.mokahr.com/social-recruitment/high-flyer/140576#/job/5d75f4cd-f626-4f73-80c1-e53b2073de76",
+          "dirs": []
+        },
+        {
+          "title": "预训练（数据/算法）研究员",
+          "url": "https://app.mokahr.com/social-recruitment/high-flyer/140576#/job/25dcb4d9-d250-43ce-8f56-159ddba47c10",
+          "dirs": []
+        }
+      ]
     },
     {
       "co": "百度",
@@ -581,7 +1235,52 @@ window.QZ = {
       "quickNote": "窗口至 2027.6",
       "note": "窗口极长；AI岗占比90%+",
       "domain": "baidu.com",
-      "searchUrl": "https://talent.baidu.com"
+      "searchUrl": "https://talent.baidu.com",
+      "deepLink": "https://talent.baidu.com/jobs/detail/SOCIAL/47ac7906-3396-45ab-b87b-3f653e27d921?dev=0",
+      "bestJob": {
+        "title": "iOS Software Engineer（J96017）",
+        "url": "https://talent.baidu.com/jobs/detail/SOCIAL/47ac7906-3396-45ab-b87b-3f653e27d921?dev=0",
+        "dirs": [
+          "ios"
+        ]
+      },
+      "matchedJobs": [
+        {
+          "title": "iOS Software Engineer（J96017）",
+          "url": "https://talent.baidu.com/jobs/detail/SOCIAL/47ac7906-3396-45ab-b87b-3f653e27d921?dev=0",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "iOS Software Engineer（J96017）",
+          "url": "https://talent.baidu.com/jobs/detail/SOCIAL/0509c693-b0a5-4b01-8806-a0204e9a63c5?dev=0",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "iOS Software Engineer（J96017）",
+          "url": "https://talent.baidu.com/jobs/detail/SOCIAL/d9e87dce-f12b-4557-bbe4-36fc0c69b71c?dev=0",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "iOS 研发工程师（J96998）",
+          "url": "https://talent.baidu.com/jobs/detail/SOCIAL/2aada287-d29c-4d02-993f-a46c9501cc3f?dev=0",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "IOS研发工程师(J18095)",
+          "url": "https://talent.baidu.com/jobs/detail/SOCIAL/3be5ac2c-04b6-4003-99ed-10f80e2e4ee7?dev=0",
+          "dirs": [
+            "ios"
+          ]
+        }
+      ]
     }
   ]
 };

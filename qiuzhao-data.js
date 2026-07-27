@@ -15,21 +15,45 @@ window.QZ = {
         "label": "iOS 客户端",
         "icon": ""
       },
-      "agent": {
-        "label": "Agent 全栈",
-        "icon": "🧠"
-      },
-      "backend": {
-        "label": "后端开发",
-        "icon": "⚙️"
+      "android": {
+        "label": "Android 客户端",
+        "icon": "🤖"
       },
       "frontend": {
         "label": "前端开发",
         "icon": "🎨"
       },
+      "backend": {
+        "label": "后端开发",
+        "icon": "⚙️"
+      },
+      "agent": {
+        "label": "Agent 全栈",
+        "icon": "🧠"
+      },
       "algo": {
         "label": "算法/大模型",
         "icon": "📊"
+      },
+      "data": {
+        "label": "数据工程",
+        "icon": "📈"
+      },
+      "devops": {
+        "label": "运维/DevOps",
+        "icon": "🔧"
+      },
+      "test": {
+        "label": "测试开发",
+        "icon": "🧪"
+      },
+      "security": {
+        "label": "安全工程师",
+        "icon": "🔒"
+      },
+      "game": {
+        "label": "游戏开发",
+        "icon": "🎮"
       },
       "product": {
         "label": "产品经理",
@@ -46,17 +70,22 @@ window.QZ = {
         "移动端",
         "Cocoa"
       ],
-      "agent": [
-        "Agent",
-        "智能体",
-        "大模型",
-        "LLM",
-        "RAG",
-        "MCP",
-        "AIGC",
-        "LangChain",
-        "AI 应用",
-        "全栈"
+      "android": [
+        "Android",
+        "Kotlin",
+        "Java客户端",
+        "Android开发",
+        "Jetpack"
+      ],
+      "frontend": [
+        "前端",
+        "React",
+        "Vue",
+        "TypeScript",
+        "大前端",
+        "Web前端",
+        "HTML",
+        "CSS"
       ],
       "backend": [
         "后端",
@@ -66,15 +95,20 @@ window.QZ = {
         "分布式",
         "微服务",
         "服务端",
-        "C++"
+        "C++",
+        "Spring"
       ],
-      "frontend": [
-        "前端",
-        "React",
-        "Vue",
-        "TypeScript",
-        "大前端",
-        "Web 前端"
+      "agent": [
+        "Agent",
+        "智能体",
+        "大模型",
+        "LLM",
+        "RAG",
+        "MCP",
+        "AIGC",
+        "LangChain",
+        "AI应用",
+        "全栈"
       ],
       "algo": [
         "算法",
@@ -83,7 +117,54 @@ window.QZ = {
         "NLP",
         "CV",
         "推荐",
-        "多模态"
+        "多模态",
+        "模型训练"
+      ],
+      "data": [
+        "数据",
+        "数据工程",
+        "数据仓库",
+        "ETL",
+        "Spark",
+        "Flink",
+        "大数据",
+        "数仓"
+      ],
+      "devops": [
+        "运维",
+        "DevOps",
+        "SRE",
+        "Kubernetes",
+        "Docker",
+        "CI/CD",
+        "基础设施",
+        "云原生"
+      ],
+      "test": [
+        "测试",
+        "QA",
+        "自动化测试",
+        "测试开发",
+        "质量保障",
+        "性能测试"
+      ],
+      "security": [
+        "安全",
+        "渗透",
+        "漏洞",
+        "安全工程师",
+        "风控",
+        "红蓝对抗"
+      ],
+      "game": [
+        "游戏",
+        "Unity",
+        "Unreal",
+        "Cocos",
+        "游戏客户端",
+        "引擎",
+        "图形学",
+        "渲染"
       ],
       "product": [
         "产品",

@@ -43,10 +43,10 @@
 
   .side-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
   .lab{font-size:11px;font-weight:800;color:var(--faint);letter-spacing:.5px;margin:0 4px 8px;text-transform:uppercase}
-  .dirlist{display:flex;flex-direction:column;gap:6px}
-  .diritem{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:9px;border:1.5px solid var(--line);cursor:pointer;font-size:12.5px;font-weight:600;color:var(--sub);transition:all .15s}
+  .dirlist{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .diritem{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:8px;border:1.5px solid var(--line);cursor:pointer;font-size:11.5px;font-weight:600;color:var(--sub);transition:all .15s}
   .diritem.on{border-color:var(--brand);color:var(--brand);background:var(--t-brand)}
-  .diritem .dot{width:8px;height:8px;border-radius:50%;background:var(--line)}
+  .diritem .dot{width:7px;height:7px;border-radius:50%;background:var(--line);flex:none}
   .diritem.on .dot{background:var(--brand)}
   .themebtn{margin-top:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--sub);font-weight:700;font-size:12.5px;cursor:pointer}
   .themebtn:hover{border-color:var(--brand);color:var(--brand)}

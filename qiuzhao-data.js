@@ -176,6 +176,10 @@ window.QZ = {
     "changelog": [
       {
         "date": "2026-07-27",
+        "text": "晚间刷新：新抓 172 个 iOS/Agent/客户端岗位（较上次 +45）；修正美团北斗网申截止 7.31→8.3（官方 6.4–8.3）；米哈游技术提前批今日截止确认，未获直面者 8 月初可参加超提前批笔试；阿里/美团/京东/快手/B站/米哈游岗位列表更新。"
+      },
+      {
+        "date": "2026-07-27",
         "text": "岗位级直链升级：17/18 家公司通过 jobhunt-cli 获取到 127 个 iOS/Agent 岗位+直接投递链接，页面点击直达岗位 JD。"
       },
       {
@@ -200,19 +204,19 @@ window.QZ = {
       "url": "https://jobs.mihoyo.com/m",
       "site": "jobs.mihoyo.com",
       "channelHtml": "<a href=\"https://jobs.mihoyo.com/m\">jobs.mihoyo.com</a>",
-      "keyNodes": "<b>技术提前批 7.6–7.27（本周截止，最紧急）</b>，免笔试直通面试特权；正式批预计 8 月初启动（八大类岗位全面开放）。",
+      "keyNodes": "<b>技术提前批 7.6–7.27（今日截止，最紧急）</b>，免笔试直通面试特权；未获直面资格可参加 8 月初超提前批笔试，正式批预计 8 月初启动（八大类岗位全面开放）。",
       "relevant": "<b>客户端开发（Unity/C++/iOS/Android）</b>是核心岗；服务端/引擎/图形学/渲染/AI 算法/大模型应用。普遍 16 薪+，六险一金+补充公积金；限投 1 岗，建议优先投客户端/iOS。",
       "openNote": "技术提前批 7.6",
-      "quickNote": "<b style=\"color:#e11d48\">7.27 截</b>（免笔试直通）",
-      "note": "技术提前批7.27截！免笔试直通",
+      "quickNote": "<b style=\"color:#e11d48\">7.27 截（今日）</b> 免笔试直通",
+      "note": "技术提前批7.27截！未获直面8月初还有超提前批笔试",
       "domain": "www.mihoyo.com",
       "searchUrl": "https://jobs.mihoyo.com/m?keywords=iOS",
-      "deepLink": "https://jobs.mihoyo.com/#/position/8925",
+      "deepLink": "https://jobs.mihoyo.com/#/position/8938",
       "bestJob": {
-        "title": "【提前批-基础研究】游戏AI研发工程师（Agent方向）",
-        "url": "https://jobs.mihoyo.com/#/position/8925",
+        "title": "【提前批-游戏研发】游戏客户端开发",
+        "url": "https://jobs.mihoyo.com/#/position/8938",
         "dirs": [
-          "agent"
+          "ios"
         ]
       },
       "matchedJobs": [
@@ -227,22 +231,22 @@ window.QZ = {
           "dirs": []
         },
         {
+          "title": "【提前批-游戏研发】游戏客户端开发",
+          "url": "https://jobs.mihoyo.com/#/position/8938",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "【提前批-游戏研发】游戏客户端工具开发",
+          "url": "https://jobs.mihoyo.com/#/position/8939",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
           "title": "【提前批-基础研究】游戏AI研发工程师（Agent方向）",
           "url": "https://jobs.mihoyo.com/#/position/8925",
-          "dirs": [
-            "agent"
-          ]
-        },
-        {
-          "title": "【提前批-基础研究】Agent 算法研究员",
-          "url": "https://jobs.mihoyo.com/#/position/8919",
-          "dirs": [
-            "agent"
-          ]
-        },
-        {
-          "title": "【提前批-基础研究】AIGC算法研发工程师（AIGC Agent / 多模态 / 视觉 / 3D / 动作 / AI工具方向）",
-          "url": "https://jobs.mihoyo.com/#/position/8924",
           "dirs": [
             "agent"
           ]
@@ -288,6 +292,20 @@ window.QZ = {
           ]
         },
         {
+          "title": "直播客户端",
+          "url": "https://zhaopin.jd.com/web/job/job_info_list/3",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "客户端技术部负责人",
+          "url": "https://zhaopin.jd.com/web/job/job_info_list/3",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
           "title": "大模型应用算法/开发专家（agent方向）",
           "url": "https://zhaopin.jd.com/web/job/job_info_list/3",
           "dirs": [
@@ -296,20 +314,6 @@ window.QZ = {
         },
         {
           "title": "智能客服（Agent）产品运营",
-          "url": "https://zhaopin.jd.com/web/job/job_info_list/3",
-          "dirs": [
-            "agent"
-          ]
-        },
-        {
-          "title": "Agent开发岗",
-          "url": "https://zhaopin.jd.com/web/job/job_info_list/3",
-          "dirs": [
-            "agent"
-          ]
-        },
-        {
-          "title": "Agent架构开发",
           "url": "https://zhaopin.jd.com/web/job/job_info_list/3",
           "dirs": [
             "agent"
@@ -326,52 +330,38 @@ window.QZ = {
       "urgent": true,
       "batch": "提前批",
       "role": "客户端开发 / 北斗·LongCat",
-      "deadline": "2026-07-31",
-      "badge": "技术专项 7 月底",
+      "deadline": "2026-08-03",
+      "badge": "北斗计划 8.3 截",
       "badgeClass": "dl-urgent",
       "url": "https://zhaopin.meituan.com",
       "site": "zhaopin.meituan.com",
       "channelHtml": "<a href=\"https://zhaopin.meituan.com\">zhaopin.meituan.com</a>（北斗计划 /web/beidouprogram）",
-      "keyNodes": "<b>北斗计划 6.3 启动</b>（网申 6.3–7.3，技术岗专项 7 月底正式开启）；LongCat 大模型人才校招全球启动。北斗/LongCat 顶尖人才多免笔试直通。",
+      "keyNodes": "<b>北斗计划 6.4 启动，网申 6.4–8.3</b>（官方校招页确认）；LongCat 大模型人才校招全球启动。北斗/LongCat 顶尖人才多免笔试直通，与常规校招互不冲突可同时投递。",
       "relevant": "大模型/自动驾驶/无人机/具身智能/智能决策；客户端开发、AI 应用研发均在列，AI 岗占比约 75%+，base 北京/上海/深圳/成都/香港。",
       "openNote": "北斗 6.3 / LongCat 已开",
-      "quickNote": "<b style=\"color:#e11d48\">技术专项 7 月底</b>",
-      "note": "北斗6.3-7.3；技术专项7月底",
+      "quickNote": "<b style=\"color:#e11d48\">北斗 8.3 截</b>",
+      "note": "北斗网申6.4-8.3，可投3志愿",
       "domain": "meituan.com",
       "searchUrl": "https://zhaopin.meituan.com",
-      "deepLink": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4531268543&jobType=1",
+      "deepLink": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4531271375&jobType=1",
       "bestJob": {
-        "title": "【北斗】Agent构建算法研究员",
-        "url": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4531268543&jobType=1",
+        "title": "【北斗】广告大模型训练推理工程师",
+        "url": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4531271375&jobType=1",
         "dirs": [
           "agent"
         ]
       },
       "matchedJobs": [
         {
-          "title": "【北斗】Agent构建算法研究员",
-          "url": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4531268543&jobType=1",
+          "title": "【北斗】广告大模型训练推理工程师",
+          "url": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4531271375&jobType=1",
           "dirs": [
             "agent"
           ]
         },
         {
-          "title": "【北斗】AI Agent工程师（大模型方向）",
-          "url": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4533842729&jobType=1",
-          "dirs": [
-            "agent"
-          ]
-        },
-        {
-          "title": "【北斗】数字人直播-Agent算法研究员",
-          "url": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4531751053&jobType=1",
-          "dirs": [
-            "agent"
-          ]
-        },
-        {
-          "title": "【北斗】复杂Agent应用技术研究员",
-          "url": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4533738738&jobType=1",
+          "title": "【北斗】大模型算法工程师—生成式搜推广告算法",
+          "url": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4531099128&jobType=1",
           "dirs": [
             "agent"
           ]
@@ -379,6 +369,18 @@ window.QZ = {
         {
           "title": "【北斗】大模型算法研究员（Agent/RL/推理）",
           "url": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4531292015&jobType=1",
+          "dirs": [
+            "agent"
+          ]
+        },
+        {
+          "title": "【北斗】机器人电子电气架构师",
+          "url": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4535133451&jobType=1",
+          "dirs": []
+        },
+        {
+          "title": "【北斗】AI Agent工程师（大模型方向）",
+          "url": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4533842729&jobType=1",
           "dirs": [
             "agent"
           ]
@@ -536,15 +538,22 @@ window.QZ = {
       "note": "T-Star 8.23截；阿里星至12.31",
       "domain": "alibaba.com",
       "searchUrl": "https://talent.alibaba.com",
-      "deepLink": "https://talent.taotian.com/campus/position-detail?positionId=199900140034&positionType=campus",
+      "deepLink": "https://talent.taotian.com/campus/position-detail?positionId=199900140017&positionType=campus",
       "bestJob": {
-        "title": "AI Agent 应用开发工程师",
-        "url": "https://talent.taotian.com/campus/position-detail?positionId=199900140034&positionType=campus",
+        "title": "客户端开发工程师",
+        "url": "https://talent.taotian.com/campus/position-detail?positionId=199900140017&positionType=campus",
         "dirs": [
-          "agent"
+          "ios"
         ]
       },
       "matchedJobs": [
+        {
+          "title": "客户端开发工程师",
+          "url": "https://talent.taotian.com/campus/position-detail?positionId=199900140017&positionType=campus",
+          "dirs": [
+            "ios"
+          ]
+        },
         {
           "title": "AI Agent 应用开发工程师",
           "url": "https://talent.taotian.com/campus/position-detail?positionId=199900140034&positionType=campus",
@@ -722,31 +731,31 @@ window.QZ = {
           ]
         },
         {
-          "title": "AI 产品经理（Agent 创作方向）",
-          "url": "https://jobs.bilibili.com/social/positions/29392?isTrusted=true",
+          "title": "游戏UE客户端工程师（性能优化方向）",
+          "url": "https://jobs.bilibili.com/social/positions/28897?isTrusted=true",
           "dirs": [
-            "agent"
+            "ios"
           ]
         },
         {
-          "title": "AI Agent 研发工程师（视频创作方向）",
-          "url": "https://jobs.bilibili.com/social/positions/29434?isTrusted=true",
+          "title": "游戏Unity客户端开发",
+          "url": "https://jobs.bilibili.com/social/positions/28771?isTrusted=true",
           "dirs": [
-            "agent"
+            "ios"
           ]
         },
         {
-          "title": "updream资深全栈Agent工程师",
-          "url": "https://jobs.bilibili.com/social/positions/28985?isTrusted=true",
+          "title": "高级/资深客户端开发工程师（玩法向）",
+          "url": "https://jobs.bilibili.com/social/positions/28439?isTrusted=true",
           "dirs": [
-            "agent"
+            "ios"
           ]
         },
         {
-          "title": "AI Agent产品经理",
-          "url": "https://jobs.bilibili.com/social/positions/28526?isTrusted=true",
+          "title": "高级/资深游戏客户端开发（UE）",
+          "url": "https://jobs.bilibili.com/social/positions/27791?isTrusted=true",
           "dirs": [
-            "agent"
+            "ios"
           ]
         }
       ]
@@ -790,6 +799,13 @@ window.QZ = {
           ]
         },
         {
+          "title": "客户端开发工程师",
+          "url": "https://campus.kuaishou.cn/recruit/campus/e/#/campus/job-info/9904?recruitSubProjectCodes=20261749721165",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
           "title": "【快Star】大模型Agent算法工程师-短视频推荐方向",
           "url": "https://campus.kuaishou.cn/recruit/campus/e/#/campus/job-info/13005?recruitSubProjectCodes=20271779425607",
           "dirs": [
@@ -806,13 +822,6 @@ window.QZ = {
         {
           "title": "【快Star】AI Agent算法专家-智能创作-【可灵AI专项】",
           "url": "https://campus.kuaishou.cn/recruit/campus/e/#/campus/job-info/13008?recruitSubProjectCodes=20271779425607",
-          "dirs": [
-            "agent"
-          ]
-        },
-        {
-          "title": "【快Star】安全工程师-安全攻防Agentic AI方向",
-          "url": "https://campus.kuaishou.cn/recruit/campus/e/#/campus/job-info/12999?recruitSubProjectCodes=20271779425607",
           "dirs": [
             "agent"
           ]

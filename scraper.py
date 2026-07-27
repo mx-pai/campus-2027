@@ -1,30 +1,20 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-2027 届秋招 · 爬虫抓取器（生产可用）
-=================================================
-数据源 = 同目录 qiuzhao-data.js（window.QZ），通过 node 转成 JSON 读取，
-因此抓取目标（公司/官网）与抓取关键词（activeDirs + dirKw）永远和页面/监控一致。
+2027 届秋招 · 岗位级爬虫（v2）
+================================
+核心升级：不再只抓首页文本，而是抓到**具体岗位的直接投递链接**。
 
-抓取能力：
-  1) requests 直抓（服务端渲染页快路径）
-  2) Playwright 无头渲染（JS 单页 SPA），并【拦截接口 JSON】提取职位列表信号
-  3) 日期抽取（截止/网申/开启/笔试/面试） + 方向关键词命中（按追踪方向）
-  4) 内容变化检测（与上次快照比对，changed=true 表示该公司页面有更新，需重点核对）
+三种策略（按公司配置）：
+  1) direct_api  — 直接 GET 职位搜索 API（最快，腾讯已验证）
+  2) pw_api      — Playwright 打开职位列表页，拦截 XHR 拿职位 JSON（字节已验证）
+  3) pw_dom      — Playwright 渲染后从 DOM 提取职位卡片链接（兜底）
 
-输出：
-  fetch-results.json   结构化结果（供监控自动化 reconcile 进 qiuzhao-data.js）
-  fetch-summary.md     人类可读摘要
-  .scrape_cache/       每家公司的文本快照（用于变化检测）
-
-用法：
-  python scraper.py              # 抓取全部公司
-  python scraper.py --only 米哈游,携程   # 只抓指定公司（调试用）
-  python scraper.py --no-render  # 只用 requests（最快，用于 SSR 源 smoke test）
+输出 fetch-results.json：每家公司含 matchedJobs[{title, url, city}]
+最佳匹配的 deepLink 会回写到 qiuzhao-data.js 的 url 字段。
 """
-import os, re, sys, json, hashlib, argparse, datetime, subprocess
+import os, re, sys, json, argparse, datetime, subprocess, hashlib
 from concurrent.futures import ThreadPoolExecutor
-
 import requests
 from bs4 import BeautifulSoup
 
@@ -35,124 +25,275 @@ OUT_MD = os.path.join(HERE, 'fetch-summary.md')
 CACHE = os.path.join(HERE, '.scrape_cache')
 os.makedirs(CACHE, exist_ok=True)
 
-HEADERS = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36',
-           'Accept-Language': 'zh-CN,zh;q=0.9'}
-REQ_TIMEOUT = 15
-RENDER_WAIT = 2600
-RENDER_THRESHOLD = 300   # requests 拿到的可见文本少于此值 -> 判定为 SPA，走无头渲染
+H = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36',
+     'Accept': 'application/json,text/plain,*/*', 'Accept-Language': 'zh-CN,zh;q=0.9'}
 
-# ---------- 读取数据源（node 把 window.QZ 转 JSON） ----------
+# ---------- 读取数据源 ----------
 def load_qz():
-    node_candidates = [
-        '/Users/bytedance/.workbuddy/binaries/node/versions/22.22.2/bin/node',
-        'node',
-    ]
+    node = '/Users/bytedance/.workbuddy/binaries/node/versions/22.22.2/bin/node'
     script = "global.window={};require(%s);console.log(JSON.stringify(window.QZ))" % json.dumps(DATA_JS)
-    last = None
-    for node in node_candidates:
-        try:
-            out = subprocess.run([node, '-e', script], capture_output=True, text=True, timeout=20)
-            if out.returncode == 0 and out.stdout.strip():
-                return json.loads(out.stdout)
-            last = out.stderr
-        except Exception as e:
-            last = e
-    raise RuntimeError('无法通过 node 读取 qiuzhao-data.js: %s' % last)
+    try:
+        out = subprocess.run([node, '-e', script], capture_output=True, text=True, timeout=20)
+        if out.returncode == 0 and out.stdout.strip():
+            return json.loads(out.stdout)
+    except: pass
+    return {'meta':{}, 'companies':[]}
 
-# ---------- 文本抽取 ----------
-def visible_text(html):
-    return BeautifulSoup(html, 'lxml').get_text(' ', strip=True)
+# ---------- 关键词 ----------
+IOS_KW = ['iOS', 'Swift', 'Objective-C', 'SwiftUI', '客户端', '移动端']
+AGENT_KW = ['Agent', '智能体', '大模型', 'LLM', 'RAG', 'MCP', 'AIGC', 'AI应用', 'AI 应用', '全栈']
 
-def rich_text(html):
-    """可见文本 + <title> + meta description/keywords/og:*（SPA 常把校招关键词放在 meta）"""
-    soup = BeautifulSoup(html, 'lxml')
-    parts = []
-    if soup.title and soup.title.string:
-        parts.append(soup.title.string)
-    for m in soup.find_all('meta'):
-        name = (m.get('name') or '').lower()
-        prop = (m.get('property') or '').lower()
-        if name in ('description', 'keywords') or prop.startswith('og:'):
-            c = m.get('content')
-            if c:
-                parts.append(c)
-    parts.append(soup.get_text(' ', strip=True))
-    return ' '.join(parts)
+def kw_match(title, keywords):
+    t = title.lower()
+    return any(k.lower() in t for k in keywords)
 
-DATE_RE = re.compile(r'(20\d{2}\s*[年\-/\.]\s*\d{1,2}\s*[月\-/\.]\s*\d{1,2}\s*日?|\d{1,2}\s*月\s*\d{1,2}\s*日|\d{4}-\d{1,2}-\d{1,2})')
-DEADLINE_LINE_RE = re.compile(r'[^。\n]{0,40}(截止|截至|网申|报名|开启|启动|笔试|面试|测评|offer|发放|招满即止)[^。\n]{0,40}')
-
-def extract_dates(text, limit=12):
-    seen, out = set(), []
-    for m in DATE_RE.finditer(text):
-        d = re.sub(r'\s+', '', m.group(1))
-        if d not in seen:
-            seen.add(d); out.append(d)
-        if len(out) >= limit: break
-    return out
-
-def extract_deadline_lines(text, limit=8):
-    lines, seen = [], set()
-    for m in DEADLINE_LINE_RE.finditer(text):
-        s = re.sub(r'\s+', ' ', m.group(0)).strip()
-        if 6 <= len(s) <= 90 and s not in seen:
-            seen.add(s); lines.append(s)
-        if len(lines) >= limit: break
-    return lines
-
-def kw_hits(text, kw_map):
-    low = text.lower()
-    hits = {}
-    for d, kws in kw_map.items():
-        c = sum(low.count(k.lower()) for k in kws)
-        if c: hits[d] = c
+def match_dirs(title, active_dirs):
+    hits = []
+    if 'ios' in active_dirs and kw_match(title, IOS_KW):
+        hits.append('ios')
+    if 'agent' in active_dirs and kw_match(title, AGENT_KW):
+        hits.append('agent')
     return hits
 
-# ---------- 抓取：requests ----------
-def fetch_requests(url):
-    r = requests.get(url, headers=HEADERS, timeout=REQ_TIMEOUT, allow_redirects=True)
-    r.encoding = r.apparent_encoding or r.encoding
-    return r.status_code, r.text
+# ============================================================
+# 公司级抓取配置
+# ============================================================
+SOURCES = {
+    '字节跳动': {
+        'type': 'pw_api',
+        'url': 'https://jobs.bytedance.com/campus/position?keywords={kw}',
+        'api_pattern': 'search/job/posts',
+        'extract': lambda data: [{
+            'title': p.get('title', ''),
+            'url': f"https://jobs.bytedance.com/campus/position/{p.get('id','')}/detail",
+            'city': p.get('city', ''),
+        } for p in data.get('data', {}).get('job_post_list', [])],
+    },
+    '腾讯': {
+        'type': 'direct_api',
+        'url': 'https://careers.tencent.com/tencentcareer/api/post/Query?keyword={kw}&pageIndex=1&pageSize=20',
+        'extract': lambda data: [{
+            'title': p.get('RecruitPostName', ''),
+            'url': f"https://careers.tencent.com/jobdesc.html?postId={p.get('PostId', '')}",
+            'city': p.get('LocationName', ''),
+        } for p in data.get('Data', {}).get('Posts', [])],
+    },
+    # 以下公司用 Playwright 渲染 + DOM 提取
+    '美团': {
+        'type': 'pw_dom',
+        'url': 'https://zhaopin.meituan.com/web/position/list?appType=1&keyword={kw}',
+        'selectors': {
+            'cards': '[class*="position-item"], [class*="job-item"], .job-card, .position-card, a[href*="position/detail"]',
+            'title': 'h3, .title, .job-title, .position-name',
+            'link': 'a[href*="detail"], a[href*="position"]',
+        },
+    },
+    '阿里巴巴': {
+        'type': 'pw_dom',
+        'url': 'https://talent.alibaba.com/off-campus/position-list?lang=zh&keyword={kw}',
+        'selectors': {
+            'cards': '[class*="position"], [class*="job-item"], .position-card, a[href*="position"]',
+            'title': '.title, .job-title, .position-name, h3',
+            'link': 'a[href*="position"], a[href*="detail"]',
+        },
+    },
+    '携程': {
+        'type': 'pw_dom',
+        'url': 'https://careers.ctrip.com/m/#/campus/position/list?keyWord={kw}',
+        'selectors': {
+            'cards': '[class*="position"], [class*="job"], .job-item, a[href*="position"]',
+            'title': '.title, .job-title, .name, h3',
+            'link': 'a[href*="position"], a[href*="detail"]',
+        },
+    },
+    '小红书': {
+        'type': 'pw_dom',
+        'url': 'https://campus.xiaohongshu.com/jobs?keyword={kw}',
+        'selectors': {
+            'cards': '[class*="job"], [class*="position"], .job-card, a[href*="job"]',
+            'title': '.title, .job-title, .name, h3',
+            'link': 'a[href*="job"], a[href*="detail"]',
+        },
+    },
+    '拼多多': {
+        'type': 'pw_dom',
+        'url': 'https://careers.pddglobalhr.com/jobs?keyword={kw}',
+        'selectors': {
+            'cards': '[class*="job"], [class*="position"], a[href*="job"]',
+            'title': '.title, .job-title, .name, h3',
+            'link': 'a[href*="job"], a[href*="detail"]',
+        },
+    },
+    '快手': {
+        'type': 'pw_dom',
+        'url': 'https://campus.kuaishou.cn/position/list?keyword={kw}',
+        'selectors': {
+            'cards': '[class*="position"], [class*="job"], a[href*="position"]',
+            'title': '.title, .job-title, .name, h3',
+            'link': 'a[href*="position"], a[href*="detail"]',
+        },
+    },
+    '网易互娱': {
+        'type': 'pw_dom',
+        'url': 'https://campus.game.163.com/position/list?keyword={kw}',
+        'selectors': {
+            'cards': '[class*="position"], [class*="job"], a[href*="position"]',
+            'title': '.title, .job-title, .name, h3',
+            'link': 'a[href*="position"], a[href*="detail"]',
+        },
+    },
+    '米哈游': {
+        'type': 'pw_dom',
+        'url': 'https://jobs.mihoyo.com/m/?#/campus/position?keywords={kw}',
+        'selectors': {
+            'cards': '[class*="position"], [class*="job"], a[href*="position"]',
+            'title': '.title, .job-title, .name, h3',
+            'link': 'a[href*="position"], a[href*="detail"]',
+        },
+    },
+    '哔哩哔哩': {
+        'type': 'pw_dom',
+        'url': 'https://jobs.bilibili.com/campus/position?keywords={kw}',
+        'selectors': {
+            'cards': '[class*="position"], [class*="job"], a[href*="position"]',
+            'title': '.title, .job-title, .name, h3',
+            'link': 'a[href*="position"], a[href*="detail"]',
+        },
+    },
+    '华为': {
+        'type': 'pw_dom',
+        'url': 'https://career.huawei.com/reccampportal/portal5/campus-recruitment.html?keyword={kw}',
+        'selectors': {
+            'cards': '[class*="position"], [class*="job"], a[href*="position"]',
+            'title': '.title, .job-title, .name, h3',
+            'link': 'a[href*="position"], a[href*="detail"]',
+        },
+    },
+}
 
-# ---------- 抓取：Playwright 渲染 + 接口 JSON 拦截 ----------
-def fetch_render(url):
+# ---------- 抓取：direct_api ----------
+def fetch_direct_api(cfg, kw):
+    url = cfg['url'].format(kw=requests.utils.quote(kw))
+    try:
+        r = requests.get(url, headers=H, timeout=15)
+        if r.status_code == 200 and 'json' in r.headers.get('content-type', ''):
+            return cfg['extract'](r.json())
+    except Exception as e:
+        print(f"    direct_api err: {e}")
+    return []
+
+# ---------- 抓取：pw_api（Playwright 拦截 API JSON） ----------
+def fetch_pw_api(cfg, kw):
     from playwright.sync_api import sync_playwright
-    api_chunks = []
+    url = cfg['url'].format(kw=requests.utils.quote(kw))
+    pattern = cfg.get('api_pattern', '')
+    jobs = []
     with sync_playwright() as pw:
         b = pw.chromium.launch(headless=True)
-        pg = b.new_page(user_agent=HEADERS['User-Agent'])
-        def on_response(resp):
-            try:
-                ct = (resp.headers.get('content-type') or '')
-                if 'json' in ct and resp.status == 200:
-                    body = resp.text()
-                    if body and len(body) < 800000:
-                        api_chunks.append(body)
-            except Exception:
-                pass
-        pg.on('response', on_response)
+        pg = b.new_page()
+        captured = []
+        def on_resp(resp):
+            if pattern in resp.url:
+                try:
+                    captured.append(resp.json())
+                except: pass
+        pg.on('response', on_resp)
         try:
             pg.goto(url, wait_until='domcontentloaded', timeout=25000)
-        except Exception:
-            pass
-        pg.wait_for_timeout(RENDER_WAIT)
-        # 轻滚动触发懒加载
-        for _ in range(2):
-            try:
-                pg.mouse.wheel(0, 1800); pg.wait_for_timeout(700)
-            except Exception:
-                break
-        html = pg.content()
+        except: pass
+        pg.wait_for_timeout(8000)
         b.close()
-    api_text = ' '.join(api_chunks)
-    return html, api_text
+    for data in captured:
+        try:
+            jobs.extend(cfg['extract'](data))
+        except: pass
+    return jobs
+
+# ---------- 抓取：pw_dom（Playwright 渲染后从 DOM 提取） ----------
+def fetch_pw_dom(cfg, kw):
+    from playwright.sync_api import sync_playwright
+    url = cfg['url'].format(kw=requests.utils.quote(kw))
+    sel = cfg.get('selectors', {})
+    jobs = []
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(headless=True)
+        pg = b.new_page()
+        # 也拦截 API 作为补充
+        api_jobs = []
+        def on_resp(resp):
+            try:
+                ct = resp.headers.get('content-type', '')
+                if 'json' in ct and resp.status == 200:
+                    body = resp.text()
+                    if any(k in body[:2000] for k in ['title', 'RecruitPostName', 'jobName', 'positionName']):
+                        api_jobs.append(body)
+            except: pass
+        pg.on('response', on_resp)
+        try:
+            pg.goto(url, wait_until='domcontentloaded', timeout=25000)
+        except: pass
+        pg.wait_for_timeout(6000)
+        # 滚动触发懒加载
+        for _ in range(3):
+            try:
+                pg.mouse.wheel(0, 1200)
+                pg.wait_for_timeout(1500)
+            except: break
+        # 从 DOM 提取职位卡片
+        cards = pg.query_selector_all(sel.get('cards', 'a[href]'))
+        for card in cards[:30]:
+            try:
+                title_el = card.query_selector(sel.get('title', ''))
+                title = title_el.inner_text().strip() if title_el else card.inner_text().strip()
+                link = card.get_attribute('href') or ''
+                if not link:
+                    a = card.query_selector('a')
+                    link = a.get_attribute('href') if a else ''
+                if title and link:
+                    if link.startswith('/'):
+                        from urllib.parse import urlparse
+                        base = urlparse(url)
+                        link = f"{base.scheme}://{base.netloc}{link}"
+                    jobs.append({'title': title[:100], 'url': link, 'city': ''})
+            except: pass
+        b.close()
+    # 如果 API 拦截到了，优先用 API 数据
+    if api_jobs:
+        for body in api_jobs[:3]:
+            try:
+                data = json.loads(body)
+                if isinstance(data, dict):
+                    # 尝试多种 JSON 结构
+                    for key_path in [['data', 'job_post_list'], ['Data', 'Posts'], ['data', 'list'], ['data', 'jobs']]:
+                        try:
+                            lst = data
+                            for k in key_path:
+                                lst = lst[k]
+                            for item in lst[:20]:
+                                title = item.get('title') or item.get('RecruitPostName') or item.get('jobName') or item.get('positionName') or ''
+                                id_val = item.get('id') or item.get('PostId') or item.get('jobId') or ''
+                                if title:
+                                    if 'bytedance' in url:
+                                        link = f"https://jobs.bytedance.com/campus/position/{id_val}/detail"
+                                    elif 'tencent' in url:
+                                        link = f"https://careers.tencent.com/jobdesc.html?postId={id_val}"
+                                    else:
+                                        link = item.get('url', '') or url
+                                    jobs.append({'title': title, 'url': link, 'city': item.get('city') or item.get('LocationName', '')})
+                        except: pass
+            except: pass
+    # 去重
+    seen = set()
+    deduped = []
+    for j in jobs:
+        if j['url'] not in seen:
+            seen.add(j['url'])
+            deduped.append(j)
+    return deduped
 
 # ---------- 变化检测 ----------
-def snapshot_path(co):
-    return os.path.join(CACHE, hashlib.md5(co.encode('utf-8')).hexdigest() + '.txt')
-
 def detect_change(co, text):
-    p = snapshot_path(co)
+    p = os.path.join(CACHE, hashlib.md5(co.encode('utf-8')).hexdigest() + '.txt')
     h = hashlib.md5(text.encode('utf-8')).hexdigest()
     old = None
     if os.path.exists(p):
@@ -160,107 +301,128 @@ def detect_change(co, text):
             old = f.read().split('\n', 1)[0]
     with open(p, 'w', encoding='utf-8') as f:
         f.write(h + '\n' + text[:4000])
-    return (old is not None and old != h)
+    return old is not None and old != h
 
 # ---------- 单公司抓取 ----------
-def scrape_company(c, kw_map, use_render=True):
-    co, url = c.get('co'), c.get('url')
-    res = {'co': co, 'url': url, 'ok': False, 'method': None, 'status': None,
-           'textLen': 0, 'changed': False, 'dates': [], 'deadlineLines': [],
-           'kwHits': {}, 'apiHits': 0, 'excerpt': '', 'error': None}
-    if not url:
-        res['error'] = 'no url'; return res
-    text = ''
-    # 1) requests 快路径
-    try:
-        st, html = fetch_requests(url)
-        res['status'] = st
-        text = rich_text(html)
-        res['method'] = 'requests'
-    except Exception as e:
-        res['error'] = 'requests: %s' % type(e).__name__
-    # 2) SPA -> 无头渲染 + API 拦截
-    if use_render and len(text) < RENDER_THRESHOLD:
-        try:
-            html, api_text = fetch_render(url)
-            t2 = rich_text(html)
-            if len(t2) > len(text):
-                text = t2
-            res['method'] = 'playwright'
-            if api_text:
-                res['apiHits'] = len(api_text)
-                text = text + ' ' + visible_text(api_text)
-        except Exception as e:
-            res['error'] = (res['error'] or '') + ' render: %s' % type(e).__name__
-    if not text:
+def scrape_company(c, active_dirs):
+    co = c.get('co')
+    src = SOURCES.get(co)
+    res = {'co': co, 'url': c.get('url'), 'ok': False, 'matchedJobs': [],
+           'bestJob': None, 'deepLink': None, 'changed': False, 'error': None, 'method': None}
+
+    if not src:
+        res['error'] = 'no source config'
         return res
-    res['ok'] = True
-    res['textLen'] = len(text)
-    res['dates'] = extract_dates(text)
-    res['deadlineLines'] = extract_deadline_lines(text)
-    res['kwHits'] = kw_hits(text, kw_map)
-    res['changed'] = detect_change(co, text)
-    res['excerpt'] = text[:220]
+
+    # 对每个方向搜索
+    all_jobs = []
+    search_kws = []
+    if 'ios' in active_dirs:
+        search_kws.append('iOS')
+    if 'agent' in active_dirs:
+        search_kws.append('Agent')
+
+    for kw in search_kws:
+        try:
+            if src['type'] == 'direct_api':
+                jobs = fetch_direct_api(src, kw)
+                res['method'] = 'direct_api'
+            elif src['type'] == 'pw_api':
+                jobs = fetch_pw_api(src, kw)
+                res['method'] = 'pw_api'
+            elif src['type'] == 'pw_dom':
+                jobs = fetch_pw_dom(src, kw)
+                res['method'] = 'pw_dom'
+            else:
+                jobs = []
+            all_jobs.extend(jobs)
+        except Exception as e:
+            res['error'] = f"{src['type']}: {type(e).__name__}: {e}"
+
+    # 关键词匹配 + 去重
+    seen_urls = set()
+    matched = []
+    for j in all_jobs:
+        url = j.get('url', '')
+        if url in seen_urls:
+            continue
+        seen_urls.add(url)
+        dirs = match_dirs(j.get('title', ''), active_dirs)
+        if dirs:
+            j['dirs'] = dirs
+            matched.append(j)
+
+    res['ok'] = bool(all_jobs)
+    res['matchedJobs'] = matched[:10]
+    # 选最佳匹配（优先同时命中 ios+agent，否则第一个）
+    if matched:
+        best = max(matched, key=lambda j: len(j.get('dirs', [])))
+        res['bestJob'] = {'title': best['title'], 'url': best['url']}
+        res['deepLink'] = best['url']
+    res['changed'] = detect_change(co, json.dumps(matched[:5], ensure_ascii=False))
     return res
 
 # ---------- 主流程 ----------
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--only', default='')
-    ap.add_argument('--no-render', action='store_true')
-    ap.add_argument('--workers', type=int, default=4)
+    ap.add_argument('--workers', type=int, default=3)
     args = ap.parse_args()
 
     qz = load_qz()
     meta = qz.get('meta', {})
     companies = qz.get('companies', [])
     active = meta.get('activeDirs', ['ios', 'agent'])
-    dirkw = meta.get('dirKw', {})
-    kw_map = {d: dirkw.get(d, []) for d in active if d in dirkw}
-    flat_kw = sorted({k for v in kw_map.values() for k in v})
 
     if args.only:
         want = set(args.only.split(','))
         companies = [c for c in companies if c.get('co') in want]
 
-    use_render = not args.no_render
-    print('追踪方向: %s | 关键词 %d 个 | 公司 %d 家 | 渲染=%s' % (active, len(flat_kw), len(companies), use_render))
+    print(f'追踪方向: {active} | 公司 {len(companies)} 家')
+    print('-' * 70)
 
     results = []
     with ThreadPoolExecutor(max_workers=args.workers) as ex:
-        futs = {ex.submit(scrape_company, c, kw_map, use_render): c for c in companies}
+        futs = {ex.submit(scrape_company, c, active): c for c in companies}
         for fut in futs:
             r = fut.result()
             results.append(r)
             mark = 'OK ' if r['ok'] else 'ERR'
-            chg = ' *CHANGED*' if r['changed'] else ''
-            print('[%s] %-8s %-9s len=%-6d dates=%d kw=%s%s' % (
-                mark, r['co'], r['method'], r['textLen'], len(r['dates']), r['kwHits'], chg))
+            n = len(r['matchedJobs'])
+            best = r['bestJob']['title'][:30] if r['bestJob'] else '—'
+            dl = r['deepLink'][:60] + '...' if r['deepLink'] else '—'
+            print(f'[{mark}] {r["co"]:<8} method={r["method"] or "—":<10} matched={n:<3} best={best} | link={dl}')
 
     # 保持数据源中的公司顺序
     order = {c.get('co'): i for i, c in enumerate(qz.get('companies', []))}
     results.sort(key=lambda r: order.get(r['co'], 999))
 
     fetched_at = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
-    payload = {'fetched_at': fetched_at, 'activeDirs': active, 'kw': flat_kw, 'results': results}
+    payload = {'fetched_at': fetched_at, 'activeDirs': active, 'results': results}
     with open(OUT_JSON, 'w', encoding='utf-8') as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
 
-    changed = [r for r in results if r['changed']]
     ok = [r for r in results if r['ok']]
+    with_jobs = [r for r in results if r['matchedJobs']]
+    changed = [r for r in results if r['changed']]
     with open(OUT_MD, 'w', encoding='utf-8') as f:
-        f.write('# 秋招抓取摘要 · %s\n\n' % fetched_at)
-        f.write('- 追踪方向：%s\n- 成功 %d/%d 家，内容有变化 %d 家\n\n' % ('+'.join(active), len(ok), len(results), len(changed)))
+        f.write(f'# 秋招岗位级抓取摘要 · {fetched_at}\n\n')
+        f.write(f'- 追踪方向：{"+".join(active)}\n- 成功抓取 {len(ok)}/{len(results)} 家\n')
+        f.write(f'- 有匹配岗位 {len(with_jobs)} 家\n- 内容有变化 {len(changed)} 家\n\n')
         for r in results:
-            f.write('## %s（%s）\n' % (r['co'], r['url']))
-            f.write('- 状态：%s | 方式：%s | 文本 %d 字%s\n' % ('成功' if r['ok'] else '失败', r['method'], r['textLen'], ' | **有变化**' if r['changed'] else ''))
-            if r['dates']: f.write('- 抽取日期：%s\n' % '、'.join(r['dates'][:8]))
-            if r['deadlineLines']: f.write('- 关键行：%s\n' % ' / '.join(r['deadlineLines'][:4]))
-            if r['kwHits']: f.write('- 方向命中：%s\n' % r['kwHits'])
-            if r['error']: f.write('- 错误：%s\n' % r['error'])
+            f.write(f'## {r["co"]}（{r["method"] or "—"}）\n')
+            if r['matchedJobs']:
+                f.write(f'- 匹配岗位 {len(r["matchedJobs"])} 个\n')
+                for j in r['matchedJobs'][:5]:
+                    f.write(f'  - [{",".join(j.get("dirs",[]))}] {j["title"]} → {j["url"]}\n')
+            elif r['error']:
+                f.write(f'- 错误：{r["error"][:100]}\n')
+            else:
+                f.write('- 未匹配到 iOS/Agent 岗位\n')
             f.write('\n')
-    print('\n写出: %s, %s' % (OUT_JSON, OUT_MD))
-    print('成功 %d/%d，变化 %d 家: %s' % (len(ok), len(results), len(changed), [r['co'] for r in changed]))
+
+    print(f'\n写出: {OUT_JSON}, {OUT_MD}')
+    print(f'成功 {len(ok)}/{len(results)}，有匹配岗位 {len(with_jobs)} 家，变化 {len(changed)} 家')
 
 if __name__ == '__main__':
     main()

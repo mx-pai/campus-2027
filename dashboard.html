@@ -71,8 +71,10 @@
   tbody tr.urgent{background:#fff6f7}
   tbody tr.urgent:hover{background:#ffeff1}
   tbody tr.urgent td:first-child{box-shadow:inset 3px 0 0 var(--hot)}
-  .co{font-weight:800;color:var(--ink);white-space:nowrap}
+  .co{font-weight:800;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:8px}
   .co .en{display:block;font-size:11px;color:var(--faint);font-weight:600}
+  .co img{width:18px;height:18px;border-radius:4px;object-fit:contain;flex:none}
+  .co .fb{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;font-size:10px;font-weight:800;color:var(--brand);background:var(--t-brand);flex:none}
   .pill{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;white-space:nowrap}
   .p-ios{background:var(--t-brand);color:var(--brand)}
   .p-agent{background:var(--t-accent);color:var(--accent)}
@@ -179,7 +181,7 @@
   // base rows from shared data source
   const BASE = CO.map(c=>({
     co:c.co, en:c.en, dir:dirMap[c.dir]||c.dir, batch:c.batch, role:c.role,
-    deadline:c.deadline, url:c.url, note:c.note
+    deadline:c.deadline, url:(c.deepLink||c.searchUrl||c.url), domain:c.domain, note:c.note
   }));
 
   // user edits overlay (status + note), keyed by company name
@@ -223,7 +225,7 @@
     tb.innerHTML=list.map(r=>{
       const L=leftMeta(r.deadline);
       return '<tr data-co="'+r.co+'"'+(L.urgent&&r.status!=='已拿offer'?' class="urgent"':'')+'>'
-        +'<td class="co">'+r.co+'<span class="en">'+(r.en||'')+'</span></td>'
+        +'<td class="co">'+(r.domain?'<img src="https://www.google.com/s2/favicons?domain='+r.domain+'&sz=32" onerror="this.outerHTML=\'<span class=fb>'+r.co[0]+'</span>\'">':'<span class="fb">'+r.co[0]+'</span>')+'<div>'+r.co+'<span class="en">'+(r.en||'')+'</span></div></td>'
         +'<td>'+dirPill(r.dir)+'</td>'
         +'<td class="batch">'+r.batch+'</td>'
         +'<td class="role">'+r.role+'</td>'

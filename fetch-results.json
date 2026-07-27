@@ -1,526 +1,409 @@
 {
-  "fetched_at": "2026-07-27 13:03",
+  "fetched_at": "2026-07-27 16:20",
   "activeDirs": [
     "ios",
     "agent"
-  ],
-  "kw": [
-    "AI 应用",
-    "AIGC",
-    "Agent",
-    "Cocoa",
-    "LLM",
-    "LangChain",
-    "MCP",
-    "Objective-C",
-    "RAG",
-    "Swift",
-    "SwiftUI",
-    "iOS",
-    "全栈",
-    "大模型",
-    "客户端",
-    "智能体",
-    "移动端"
   ],
   "results": [
     {
       "co": "米哈游",
       "url": "https://jobs.mihoyo.com/m",
       "ok": true,
-      "method": "playwright",
-      "status": 200,
-      "textLen": 2125,
+      "matchedJobs": [],
+      "bestJob": null,
+      "deepLink": null,
       "changed": true,
-      "dates": [],
-      "deadlineLines": [],
-      "kwHits": {},
-      "apiHits": 980,
-      "excerpt": "miHoYo社会招聘 - miHoYo招聘官网 米哈游社会招聘,米哈游校园招聘,米哈游社招,米哈游校招,米哈游社招官网,米哈游校招官网,米哈游招聘,米哈游招聘官网,米哈游招聘官方网站,加入米哈游 米哈游致力于为用户提供美好的、超出预期的产品与内容，并希望打造出全球十亿人愿意生活在其中的虚拟世界 miHoYo社会招聘 - miHoYo招聘官网 社招首页 社招职位 切换到校招 登录 立即投递 共185个职位 共168个职位 共74个职位 共",
-      "error": null
+      "error": null,
+      "method": "pw_dom"
     },
     {
       "co": "京东",
       "url": "https://campus.jd.com",
-      "ok": true,
-      "method": "playwright",
-      "status": 200,
-      "textLen": 8702,
+      "ok": false,
+      "matchedJobs": [],
+      "bestJob": null,
+      "deepLink": null,
       "changed": false,
-      "dates": [
-        "7月22日",
-        "7月24日",
-        "7月1日",
-        "11月30日",
-        "3月9日",
-        "4月30日",
-        "2017年4月25日"
-      ],
-      "deadlineLines": [
-        "Non-Fullscreen 更快到达你想要的未来 2027校园招聘火热进行中 网申投递 专场报名 北京 09：35：12 唤醒你的是阳光，还是对未来的憧憬 01",
-        "简历接收时间：全年开放 立即加入 了解更多 网申/内推 全年开放 测评/笔试/AI面试 简历筛选通过后发送 远程面试 全年开放 Offer发放 审批通过后随",
-        "时发放 新星计划 新星计划是以培养“具备京东精神、深刻理解公司文化价值观，深耕核心业务",
-        "简历接收时间：敬请期待 立即加入 了解更多 实习留用 7月22日起陆续启动 详情请咨询部门HRBP 终面直通卡兑现 7月24日启动 网申/内推 敬请期待",
-        "测评/笔试/AI面试 简历筛选通过后发送 面试 敬请期待 Offer发放 审批通过后随时发出 管理培训生 京东集团自2007年起创建公司战略级人才项目-",
-        "简历接收时间：7月1日-11月30日 立即加入 了解更多 实习留用 7月1日启动 终面直通卡兑现 7月1日启动 网申/内推 7月1日-11月30日 测评/笔试/",
-        "AI面试 简历筛选通过后发送 面试 7月-12月 Offer发放 审批通过后随时发出 顶尖青年技术天才计划 面向全球高校本硕博在校生、应届生及毕",
-        "简历接收时间：全年开放 立即加入校招 立即加入实习生 了解更多 网申/内推 全年开放 在线测评 全年开放(TGT实习生无需测评) 面试 全年开放 O"
-      ],
-      "kwHits": {
-        "agent": 13
-      },
-      "apiHits": 5180,
-      "excerpt": "京东校招 京东校招 首页 招聘职位 招聘动态 人才项目 关于京东 登录 Play Video Pause Current Time 0:03 / Duration Time 0:05 Loaded: 0% Progress: 66.74% Non-Fullscreen Play Video Play Current Time 0:00 / Duration Time -:- Progress: NaN% Non-Fullscreen P",
-      "error": null
+      "error": "no source config",
+      "method": null
     },
     {
       "co": "美团",
       "url": "https://zhaopin.meituan.com",
-      "ok": true,
-      "method": "playwright",
-      "status": 200,
-      "textLen": 2080,
-      "changed": false,
-      "dates": [
-        "2026/06/18",
-        "2026/02/27",
-        "2025/05/21"
-      ],
-      "deadlineLines": [
-        "2026年春季校园招聘行程介绍 2026/02/27 美团2026届北斗计划正式启动 2025/05/21 一起成长，一起更好 Grow Together, Bet"
-      ],
-      "kwHits": {},
-      "apiHits": 1105,
-      "excerpt": "首页 | 美团招聘 首页 | 美团招聘 首页 LongCat人才招聘 北斗计划 社会招聘 校园招聘 美团赛事 了解美团 Global Careers 登录 一起成长，一起更好 Grow Together, Better Together LongCat人才招聘 美团LongCat基座团队面向全球AI人才的招聘项目，加入我们，一起构建从数字世界到物理世界的全球标杆AGI。 北斗计划 面向全球顶尖校园科技人才的招聘项目，诚邀各技术领域的优秀",
-      "error": null
+      "ok": false,
+      "matchedJobs": [],
+      "bestJob": null,
+      "deepLink": null,
+      "changed": true,
+      "error": null,
+      "method": "pw_dom"
     },
     {
       "co": "字节跳动",
       "url": "https://jobs.bytedance.com/campus",
       "ok": true,
-      "method": "requests",
-      "status": 200,
-      "textLen": 1289,
-      "changed": false,
-      "dates": [],
-      "deadlineLines": [
-        "校招、校园招聘、字节跳动、字节跳动校招、字节校招、招聘、秋招、春招、实习生招聘、笔试、面试、校园 字节跳动校园招聘官网｜字节跳动校招 校园招聘 输入城市或职位进行搜"
+      "matchedJobs": [
+        {
+          "title": "iOS开发实习生（AI娱乐方向）-猫箱",
+          "url": "https://jobs.bytedance.com/campus/position/7592132082135943477/detail",
+          "city": "",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "iOS开发实习生（AI娱乐方向）-猫箱",
+          "url": "https://jobs.bytedance.com/campus/position/7592132159466998021/detail",
+          "city": "",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "iOS开发实习生-飞书办公套件",
+          "url": "https://jobs.bytedance.com/campus/position/7596946072027678981/detail",
+          "city": "",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "iOS开发实习生-今日头条",
+          "url": "https://jobs.bytedance.com/campus/position/7275635680650119479/detail",
+          "city": "",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "Android/iOS客户端研发实习生-国际支付",
+          "url": "https://jobs.bytedance.com/campus/position/7605197745738467637/detail",
+          "city": "",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "iOS开发实习生-飞书",
+          "url": "https://jobs.bytedance.com/campus/position/7411394793408039205/detail",
+          "city": "",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "iOS/Android开发实习生-TikTok泛架构",
+          "url": "https://jobs.bytedance.com/campus/position/7592938095386118453/detail",
+          "city": "",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "iOS开发实习生-飞书办公套件",
+          "url": "https://jobs.bytedance.com/campus/position/7597776875306715445/detail",
+          "city": "",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "iOS客户端研发实习生-国际支付",
+          "url": "https://jobs.bytedance.com/campus/position/7624101017018337589/detail",
+          "city": "",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "iOS开发实习生-飞书办公套件",
+          "url": "https://jobs.bytedance.com/campus/position/7596944273908762933/detail",
+          "city": "",
+          "dirs": [
+            "ios"
+          ]
+        }
       ],
-      "kwHits": {},
-      "apiHits": 0,
-      "excerpt": "字节跳动校园招聘官网｜字节跳动校招 字节跳动在全球推出了多款有影响力的产品，包括今日头条、抖音、西瓜视频、飞书等。业务覆盖150个国家和地区，旗下产品全球月活跃用户数超19亿。加入我们，和优秀的人，做有挑战的事！ 校招、校园招聘、字节跳动、字节跳动校招、字节校招、招聘、秋招、春招、实习生招聘、笔试、面试、校园 字节跳动校园招聘官网｜字节跳动校招 校园招聘 输入城市或职位进行搜索 招聘项目 请添加一段描述性文字请添加一段描述性文字请添加一",
-      "error": null
+      "bestJob": {
+        "title": "iOS开发实习生（AI娱乐方向）-猫箱",
+        "url": "https://jobs.bytedance.com/campus/position/7592132082135943477/detail"
+      },
+      "deepLink": "https://jobs.bytedance.com/campus/position/7592132082135943477/detail",
+      "changed": false,
+      "error": null,
+      "method": "pw_api"
     },
     {
       "co": "小米",
       "url": "https://www.mi.com",
-      "ok": true,
-      "method": "playwright",
-      "status": 200,
-      "textLen": 29260,
+      "ok": false,
+      "matchedJobs": [],
+      "bestJob": null,
+      "deepLink": null,
       "changed": false,
-      "dates": [],
-      "deadlineLines": [],
-      "kwHits": {
-        "agent": 1
-      },
-      "apiHits": 28083,
-      "excerpt": "Xiaomi官方网站 | 以人为中心，构建“人车家全生态” 让全球每个人都能享受科技带来的美好生活 Xiaomi SU7、Xiaomi 15系列，搭载小米澎湃OS，共筑「人车家全生态」 Xiaomi 让全球每个人都能享受科技带来的美好生活 Xiaomi SU7、Xiaomi 15系列，搭载小米澎湃OS，共筑「人车家全生态」 Xiaomi官方网站 | 以人为中心，构建“人车家全生态” 小米官网 小米商城 小米澎湃OS 小米汽车 小米影像 ",
-      "error": null
+      "error": "no source config",
+      "method": null
     },
     {
       "co": "阿里巴巴",
       "url": "https://talent.alibaba.com",
-      "ok": true,
-      "method": "playwright",
-      "status": 200,
-      "textLen": 447349,
-      "changed": false,
-      "dates": [
-        "5月10日",
-        "2016年10月31日",
-        "2016年6月15日",
-        "2008年4月10日",
-        "2012年1月11日",
-        "2017年10月11日",
-        "2023年9月15日",
-        "2023年9月30日",
-        "2023年10月1日",
-        "2023年10月15日",
-        "2023年11月1日",
-        "2023年11月15日"
-      ],
-      "deadlineLines": [
-        ",\"app.campusRecruiter\":\"On-campus\",\"app.offer\":\"Offer\",\"app.accept\":\"Accept\",\"app.cho",
-        "ce. However, this does not guarantee an offer for the preferred Department. The final",
-        "pus\",\"app.expiredIntentionNotice\":\"This offer letter has expired. Please contact our",
-        "n\"},\"zh_CN\":{\"app.WrittenTestOriented\":\"笔试方向：\",\"app.checkProgress\":\"查看进度\",\"app.inP",
-        "\",\"app.interviewLocation\":\"参加面试城市或地区\",\"app.university\":\"学校全称\",\"aiInterv",
-        "iew\":\"AI面试\",\"app.parsing\":\"解析中\",\"app.batch\":\"批次\",\"",
-        "向\",\"app.delete\":\"删除\",\"app.jobLocation\":\"面试地点\",\"app.otherMaterial\":\"作品集等素材\",\"app.sa",
-        "\",\"app.department.campusDeptTips\":\"以实际流转面试部门为准\",\"app.willing.bg.desc.86970\":\"网商银行作"
-      ],
-      "kwHits": {
-        "ios": 4,
-        "agent": 58
-      },
-      "apiHits": 445468,
-      "excerpt": "阿里巴巴集团招聘官网 //g.alicdn.com/platform/alixiaoyouhui/2.1.6/img/icon.ico?v=20150801 阿里巴巴集团招聘官网 首页 个人中心 更多招聘 登录 招聘网站仅作为招聘岗位显示和简历投递入口，不代表阿里巴巴集团业务组织架构。 阿里巴巴控股集团 围绕大消费、AI+云两大战略重心，阿里巴巴集团旗下有三大业务集团及若干业务公司。其中，阿里巴巴控股集团旗下包含多个支持集团发展的技术及",
-      "error": null
+      "ok": false,
+      "matchedJobs": [],
+      "bestJob": null,
+      "deepLink": null,
+      "changed": true,
+      "error": null,
+      "method": "pw_dom"
     },
     {
       "co": "腾讯",
       "url": "https://join.qq.com",
       "ok": true,
-      "method": "playwright",
-      "status": 200,
-      "textLen": 27760,
+      "matchedJobs": [
+        {
+          "title": "元宝-iOS开发工程师",
+          "url": "https://careers.tencent.com/jobdesc.html?postId=1980548381679968256",
+          "city": "北京",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "腾讯会议-iOS 研发工程师",
+          "url": "https://careers.tencent.com/jobdesc.html?postId=1980938696614109184",
+          "city": "西安",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "《王者荣耀》王者营地-iOS开发工程师",
+          "url": "https://careers.tencent.com/jobdesc.html?postId=2046538637730021376",
+          "city": "成都",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "微信读书/输入法/秒剪-AI 应用客户端开发工程师",
+          "url": "https://careers.tencent.com/jobdesc.html?postId=1927639956445069312",
+          "city": "广州",
+          "dirs": [
+            "ios",
+            "agent"
+          ]
+        },
+        {
+          "title": "微信视频号-短视频客户端开发工程师",
+          "url": "https://careers.tencent.com/jobdesc.html?postId=1940343174115491840",
+          "city": "广州",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "微信电商-客户端开发工程师",
+          "url": "https://careers.tencent.com/jobdesc.html?postId=2005542856462323712",
+          "city": "广州",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "微信公众号-客户端开发工程师",
+          "url": "https://careers.tencent.com/jobdesc.html?postId=1980268719548551168",
+          "city": "广州",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "混元-大模型应用开发工程师（北京/深圳）",
+          "url": "https://careers.tencent.com/jobdesc.html?postId=2053738190963126272",
+          "city": "深圳",
+          "dirs": [
+            "agent"
+          ]
+        },
+        {
+          "title": "《三角洲行动》-客户端开发工程师（系统）-新星引力计划",
+          "url": "https://careers.tencent.com/jobdesc.html?postId=2013144251273207808",
+          "city": "深圳",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "微信-客户端开发工程师-AI方向",
+          "url": "https://careers.tencent.com/jobdesc.html?postId=2069315805996302336",
+          "city": "广州",
+          "dirs": [
+            "ios"
+          ]
+        }
+      ],
+      "bestJob": {
+        "title": "微信读书/输入法/秒剪-AI 应用客户端开发工程师",
+        "url": "https://careers.tencent.com/jobdesc.html?postId=1927639956445069312"
+      },
+      "deepLink": "https://careers.tencent.com/jobdesc.html?postId=1927639956445069312",
       "changed": false,
-      "dates": [
-        "2025年1月1日",
-        "2026年12月31日",
-        "2026年9月1日",
-        "2027年12月31日",
-        "2026-06-18",
-        "2025年9月1日",
-        "2026年8月31日",
-        "2026-03-19",
-        "2026-03-05",
-        "2025-08-05",
-        "2025-08-06",
-        "2025-06-12"
-      ],
-      "deadlineLines": [
-        "efore\":[{\"id\":284,\"title\":\"腾讯2026青云实习生招聘启动公告\\u0026FAQ\",\"city\":-1,\"noticeTag\":\"青云计划",
-        "nk\":null},{\"id\":283,\"title\":\"腾讯2026实习生招聘启动公告\\u0026FAQ\",\"city\":-1,\"noticeTag\":\"实习生\"",
-        "ink\":null},{\"id\":282,\"title\":\"腾讯2026校园招聘启动公告\\u0026FAQ\",\"city\":-1,\"noticeTag\":\"校招\",",
-        "nk\":null},{\"id\":278,\"title\":\"腾讯2025实习生招聘启动公告\\u0026FAQ\",\"city\":-1,\"noticeTag\":\"实习生\"",
-        ":null},{\"id\":280,\"title\":\"腾讯游戏\\\"天工计划\\\"专项启动，寻找全球顶尖原画人才\",\"city\":-1,\"noticeTag\":\"实习生\"",
-        "\":279,\"title\":\"IEG游戏发行“寻找未来发行制作人”实习生招聘专项启动\",\"city\":-1,\"noticeTag\":\"实习生\",\"buttonTit",
-        "ink\":null},{\"id\":273,\"title\":\"腾讯2025校园招聘启动公告\\u0026FAQ\",\"city\":-1,\"noticeTag\":\"校招\",",
-        "oCoverLink\":null},{\"id\":272,\"title\":\"【火热报名中】腾讯2024实习生招聘线下面试城市专场\",\"city\":-1,\"notice"
-      ],
-      "kwHits": {},
-      "apiHits": 26852,
-      "excerpt": "首页 | 腾讯校招 首页 | 腾讯校招 腾讯校园招聘 3 首页 青云招聘 青云奖学金 青云计划 岗位投递 招聘动态 了解腾讯 求职攻略 登录 腾讯2026实习生招聘 立即投递 招聘项目 应届生招聘 2026应届生招聘 毕业时间：2025年1月1日-2026年12月31日 立即投递 实习生招聘 2026实习生招聘 毕业时间：2026年9月1日-2027年12月31日 立即投递 人才专项 青云计划-应届生\n青云计划-实习生\nPre留学生实习",
-      "error": null
+      "error": null,
+      "method": "direct_api"
     },
     {
       "co": "携程",
       "url": "https://careers.ctrip.com/m/#/campus",
-      "ok": true,
-      "method": "playwright",
-      "status": 200,
-      "textLen": 10493,
+      "ok": false,
+      "matchedJobs": [],
+      "bestJob": null,
+      "deepLink": null,
       "changed": true,
-      "dates": [
-        "2025年9月1日",
-        "2026年8月31日",
-        "2026年9月1日",
-        "2027年8月31日",
-        "3月2日",
-        "2023-02-01",
-        "2026-03-05"
-      ],
-      "deadlineLines": [
-        "计类、综合类、人才项目 去投递 招聘流程 应届校招生 留用实习生 Step 1 网申 3月2日起 招满即止 Step 2 在线测评 网申后3天内 邮件邀请 Step",
-        "3 AI面试 测评通过后3天内 邮件邀请 Step 4 专业笔试 研发&设计类岗位 设有专业笔试 Step 5 面试 3月中旬起 滚动安排 St",
-        "ep 6 Offer 3月下旬起 陆续发放 Step 1 网申 3月2日起 招满即止 Step 2 在线测评 网申后3天内 邮件邀请 Step 3 AI面试 测评通",
-        "过后3天内 邮件邀请 Step 4 专业笔试 研发&设计类岗位 设有专业笔试 Step 5 面试 3月中旬起 滚动安排 Step 6 Offer 3月下旬起",
-        "陆续发放 部分岗位/人才项目招聘流程请以实际情况为准 校招资讯 携程集团2026年春季校",
-        "园招聘全球启动 校招信息 26届应届校招生+27届留用实习生 大住宿全球培训生AGT 人才项目",
-        "带你探索世界每一个角落 Tiger Program 人才项目 加入我们，开启你的国际旅程！ 旅行官星辰计划 人才项目 旅游事业群“拍了拍”你：旅行官星辰计划",
-        "开启，等你来投！ Eagle Program 人才项目 Your Boarding"
-      ],
-      "kwHits": {
-        "agent": 4
-      },
-      "apiHits": 10405,
-      "excerpt": "携程集团招聘官网 携程招聘官网 携程集团招聘官网 You need to enable JavaScript to run this app. ic_me Created with Sketch. 首页 社会招聘 校园招聘 客服招聘 工作地点 在携程 Blog English Global Recruitment 您好， 新朋友 我的简历 申请记录 退出登录 校招类型 应届校招生 面向对象: 2026届应届校招生 毕业时间: 2025年",
-      "error": null
+      "error": null,
+      "method": "pw_dom"
     },
     {
       "co": "哔哩哔哩",
       "url": "https://jobs.bilibili.com/campus",
-      "ok": true,
-      "method": "playwright",
-      "status": 200,
-      "textLen": 7999,
-      "changed": false,
-      "dates": [
-        "2025年12月26日",
-        "2025年12月11日",
-        "2025年5月4日",
-        "2024年12月16日",
-        "2026.6.22",
-        "2026.2.26",
-        "2024/08/01",
-        "2024/08/02"
-      ],
-      "deadlineLines": [
-        "B-STAR 社会招聘 bilibili星球 登录 B-UP顶尖技术人才项目正式启动！ 哔哩哔哩26春招&27暑期实习正式启动！ 准校招生进来！你所好奇的B站，这篇",
-        "号、那些密语…只有Bの人知道！ 2025年12月11日 17:20 当我们重新“面试”，入职N年后的校招生... 「阿B青年」会如何作答？ 2025年5月4日 11",
-        "13616/3nXjAJAVtp.png\\\",\\\"title\\\":\\\"当我们重新面试，入职N年的B站校招生...?\\\",\\\"video\\\":\\\"https://ww",
-        "amics_new\":\"[{\\\"title\\\":\\\"B-UP顶尖技术人才项目正式启动！\\\",\\\"banner\\\":\\\"https://boss.hdslb.com/",
-        "T65_kg\\\"},{\\\"title\\\":\\\"哔哩哔哩26春招&27暑期实习正式启动！\\\",\\\"banner\\\":\\\"https://i0.hdslb.com/bf",
-        "olor_scheme=light\\\"},{\\\"title\\\":\\\"当我们重新“面试”，入职N年后的校招生...\\\",\\\"subTitle\\\":\\\"「阿B青年」会如"
-      ],
-      "kwHits": {},
-      "apiHits": 7436,
-      "excerpt": "哔哩哔哩-招聘 哔哩哔哩,哔哩哔哩校招,哔哩哔哩校园招聘,B站校招,B站招聘,bilibili招聘,bilibili校招,bilibili校园招聘 哔哩哔哩招聘官方网站，你感兴趣的岗位都在哔哩哔哩！ 哔哩哔哩-招聘 校园招聘 应届生招聘 实习生招聘 B-UP B-STAR 社会招聘 bilibili星球 登录 B-UP顶尖技术人才项目正式启动！ 哔哩哔哩26春招&27暑期实习正式启动！ 准校招生进来！你所好奇的B站，这篇给你答案！ 新人",
-      "error": null
+      "ok": false,
+      "matchedJobs": [],
+      "bestJob": null,
+      "deepLink": null,
+      "changed": true,
+      "error": null,
+      "method": "pw_dom"
     },
     {
       "co": "快手",
       "url": "https://campus.kuaishou.cn",
-      "ok": true,
-      "method": "playwright",
-      "status": 200,
-      "textLen": 366,
-      "changed": false,
-      "dates": [],
-      "deadlineLines": [],
-      "kwHits": {},
-      "apiHits": 0,
-      "excerpt": "快手校招 - 首页 快手校园、快手校招、快手校园招聘、校招、快手校招培训、快Star-X、快手薪酬福利、快手工作环境 快手招聘官方平台，邀请来自国内外各界精英，了解快手、关注快手、加入快手，快手招聘无界限，让有才华、有创造性的我们共聚一堂，做点更有趣的事! 快手校招 - 首页 You need to enable JavaScript to run this app. 快手校园、快手校招、快手校园招聘、校招、快手校招培训、快Star-X",
-      "error": null
+      "ok": false,
+      "matchedJobs": [],
+      "bestJob": null,
+      "deepLink": null,
+      "changed": true,
+      "error": null,
+      "method": "pw_dom"
     },
     {
       "co": "网易互娱",
       "url": "https://campus.game.163.com",
-      "ok": true,
-      "method": "playwright",
-      "status": 200,
-      "textLen": 23599,
-      "changed": false,
-      "dates": [],
-      "deadlineLines": [
-        "的国风画风、丰富的策略玩法、轻松融洽的社区氛围，持续吸引了亿万玩家进入三界江湖，开启情义之旅",
-        "a72\",\"description\":\"注意啦！你已进入盲盒世界，萌蛋来袭，派对开启！《蛋仔派对》是一款潮玩题材的休闲竞技手游，在这里你将化身Q萌蛋仔，加入热闹非凡",
-        "玩家将扮演一名成年的职业赛车手，并签下了一份名为\\\"巅峰极速\\\"的车手合约,自此开启了一段传奇的车手生涯",
-        "的美术表现、丰富多彩的江湖故事，以高自由度、真武侠为主打，辅以多种创新的玩法系统开启了MMO2.0时代",
-        "020 Google Play年度最具创新力游戏\\\"奖项！ 在《光·遇》中，你将开启一段暖心纯粹的社交冒险体验",
-        "我的加速成长，始于一场与众不同的面试",
-        "\\n当多数面试还在不断追问过往，网易却同步引导我思考、深挖，不设标准答案"
-      ],
-      "kwHits": {
-        "ios": 2
-      },
-      "apiHits": 23125,
-      "excerpt": "网易互娱校招官网 网易互娱校招官网 首页 应届生 精英实习生 招聘动态 培训发展 关于互娱 登 录 网易游戏互娱校园招聘 立即投递 梦幻西游 大话西游 蛋仔派对 第五人格 燕云十六声 漫威争锋 阴阳师 天下 率土之滨 荒野行动 巅峰极速 七日世界 明日之后 一梦江湖 决战！平安京 哈利波特：魔法觉醒 星际猎人 暗黑破坏神：不朽 萤火突击 遗忘之海 光·遇 大话西游 一款游戏，一生朋友！《大话西游》是网易出品的中国风情义网游系列，经典回合",
-      "error": null
+      "ok": false,
+      "matchedJobs": [],
+      "bestJob": null,
+      "deepLink": null,
+      "changed": true,
+      "error": null,
+      "method": "pw_dom"
     },
     {
       "co": "滴滴",
       "url": "https://campus.didiglobal.com",
-      "ok": true,
-      "method": "playwright",
-      "status": 200,
-      "textLen": 2326,
+      "ok": false,
+      "matchedJobs": [],
+      "bestJob": null,
+      "deepLink": null,
       "changed": false,
-      "dates": [
-        "2016-08-15"
-      ],
-      "deadlineLines": [
-        "首页 校园招聘 未来精英 滴滴生活 日常实习 登录 27届滴滴秋储实习生招聘正式启动 业务范畴 Slide 1 of 6 员工故事 因为温暖，才有力量逐梦前行 校招"
-      ],
-      "kwHits": {},
-      "apiHits": 1897,
-      "excerpt": "滴滴 - 校园招聘 滴滴校园招聘,滴滴校招,滴滴招聘,滴滴招聘官网,滴滴招聘官方网站 2026年滴滴校园招聘正在进行，点击申请职位 滴滴 - 校园招聘 校园招聘 首页 校园招聘 未来精英 滴滴生活 日常实习 登录 27届滴滴秋储实习生招聘正式启动 业务范畴 Slide 1 of 6 员工故事 因为温暖，才有力量逐梦前行 校招生群像 了解更多 用技术驱动更美好的出行 小宇  西安电子科技大学 了解更多 守护信息安全就是在做正确的事 ﻿ 帮",
-      "error": null
+      "error": "no source config",
+      "method": null
     },
     {
       "co": "小红书",
       "url": "https://campus.xiaohongshu.com",
-      "ok": true,
-      "method": "playwright",
-      "status": 200,
-      "textLen": 137321,
-      "changed": false,
-      "dates": [
-        "2019-01-22",
-        "2018-12-30",
-        "2018-11-26"
-      ],
-      "deadlineLines": [
-        "校招动态 查看全部 小红书2025校园招聘全球启动！ 小红书「REDstar顶尖人才计划」全球启动！ 红薯地体验函｜听说这群小红书",
-        "\"},{\"question\":\"Q：每个岗位都需要笔试吗？\",\"answer\":\"A：部分技术岗位会安排统一笔试，请注意查收邮箱通知；",
-        "非技术岗位会安排统一测评，请注意查收邮箱通知",
-        "\"},{\"question\":\"Q：面试专场需要到线下参与吗？\",\"answer\":\"A：每个岗位/项目会有不同要求",
-        "线下面试专场会邀请同学们来到红薯地体验小红书职场，同时我们还会设计有趣好玩的打卡环节和线",
-        "下集市，不止面试，更是一次探索之旅",
-        "\"},{\"question\":\"Q：流程状态显示面试中，多久会收到面试邀约？\",\"answer\":\"A：如果流程更新至面试中状态，需要留意简历中预留的",
-        "邮箱及手机短信，会有HR同学进行面试邀约"
-      ],
-      "kwHits": {
-        "ios": 2,
-        "agent": 9
-      },
-      "apiHits": 136251,
-      "excerpt": "小红书校园招聘 小红书校园招聘 首页 REDstar 顶尖校招 Ace 顶尖实习生 职位 校招须知 社会招聘 了解小红书 登录 立即投递 招聘项目 REDstar 顶尖人才计划 「毕业三年内均可投递」毕业时间在2022年9月-2026年8月的全球本硕博毕业生。 立即投递 2026 校园招聘 面向毕业时间在2025年9月-2026年8月的全球本硕博毕业生。 立即投递 Ace 顶尖实习生计划 Ace「顶尖实习生」计划是小红书面向全球顶尖高校",
-      "error": null
+      "ok": false,
+      "matchedJobs": [],
+      "bestJob": null,
+      "deepLink": null,
+      "changed": true,
+      "error": null,
+      "method": "pw_dom"
     },
     {
       "co": "蚂蚁集团",
       "url": "https://www.antgroup.com",
-      "ok": true,
-      "method": "playwright",
-      "status": 200,
-      "textLen": 641937,
+      "ok": false,
+      "matchedJobs": [],
+      "bestJob": null,
+      "deepLink": null,
       "changed": false,
-      "dates": [
-        "7月31日",
-        "2024年9月30日",
-        "8月1日",
-        "2023年5月1日",
-        "2019年1月14日",
-        "6月25日",
-        "11月22日",
-        "7月12日",
-        "5月18日",
-        "7月13日",
-        "7月18日",
-        "7月20日"
-      ],
-      "deadlineLines": [
-        "2005.08 支付宝启动7X24小时客服热线",
-        "2008.09 支付宝宣布，截至今年8月底，公司注册用户数已突破1亿，日交易量达到4.5亿元人民币，日交易笔数达",
-        "2009.06 支付宝推出手机客户端（App），开启了移动支付时代",
-        "2016.01 支付宝首次开启“集五福”活动",
-        "2017.01 与联合国环境规划署共同启动全球首个绿色数字金融联盟",
-        "2020.03 随着广西通过支付宝发放亿元消费券，支付宝“春暖花开”消费券项目正式拉开帷幕，成为疫情中地方政府拉动消费",
-        "020.06 北京奥星贝斯科技有限公司成立，蚂蚁自研数据库产品OceanBase开启新征程",
-        "2021.05 “蓝马甲”助老公益行动正式启动，专注于数字助老及防骗教育"
-      ],
-      "kwHits": {
-        "ios": 5,
-        "agent": 617
-      },
-      "apiHits": 819729,
-      "excerpt": "蚂蚁集团 webpage 蚂蚁集团 蚂蚁集团,蚂蚁 我们通过科技创新，助力合作伙伴，为消费者和小微企业提供普惠便捷的数字生活及数字金融服务；持续开放产品与技术，助力企业的数字化升级与协作；在全球广泛合作，服务当地商家和消费者实现“全球收”、“全球付”和“全球汇”。 我们通过科技创新，助力合作伙伴，为消费者和小微企业提供普惠便捷的数字生活及数字金融服务；持续开放产品与技术，助力企业的数字化升级与协作；在全球广泛合作，服务当地商家和消费者实",
-      "error": null
+      "error": "no source config",
+      "method": null
     },
     {
       "co": "SHEIN希音",
       "url": "https://careers.shein.cn",
-      "ok": true,
-      "method": "playwright",
-      "status": 200,
-      "textLen": 5505,
+      "ok": false,
+      "matchedJobs": [],
+      "bestJob": null,
+      "deepLink": null,
       "changed": false,
-      "dates": [],
-      "deadlineLines": [
-        "，让你持续深耕专业领域，付出与努力得到回报；同时SHEIN支持员工进行内部活水，面试成功后即可调岗，探索更多适合自己的职业发展方向"
-      ],
-      "kwHits": {},
-      "apiHits": 2961,
-      "excerpt": "SHEIN招聘 SHEIN是全球领先的时尚和生活方式在线零售商，为全球消费者提供丰富且具性价比的时尚产品。加入SHEIN，成为世界的可能性。 SHEIN、希音、工作、找工作、岗位 SHEIN招聘 招聘 社会招聘 校园招聘 SHEIN生活 工作地点 关于SHEIN 人才社区  English 简体中文    了解更多  人 人 尽 享 时 尚 之 美 Making the beauty of fashion accessible",
-      "error": null
+      "error": "no source config",
+      "method": null
     },
     {
       "co": "拼多多",
       "url": "https://careers.pddglobalhr.com",
       "ok": true,
-      "method": "requests",
-      "status": 200,
-      "textLen": 815,
-      "changed": false,
-      "dates": [],
-      "deadlineLines": [],
-      "kwHits": {
-        "agent": 1
-      },
-      "apiHits": 0,
-      "excerpt": "拼多多集团-PDD校园招聘官网 拼多多 PDD 拼多多集团 拼多多商城 pinduoduo 拼 拼团 团购 团购app 购物 零食 划算 好货 创立于2015年4月，2018年7月在美国纳斯达克上市（NASDAQ：PDD）。作为新电商创新者，拼多多集团-PDD致力于以创新的消费者体验，融合“多实惠”和“多乐趣”，为广大用户创造持久的价值。 拼多多集团-PDD校园招聘官网 校园招聘 首页 应届生招聘 实习生招聘 校招公告 关于我们 登录/",
-      "error": null
+      "matchedJobs": [],
+      "bestJob": null,
+      "deepLink": null,
+      "changed": true,
+      "error": null,
+      "method": "pw_dom"
     },
     {
       "co": "华为",
       "url": "https://career.huawei.com",
       "ok": true,
-      "method": "playwright",
-      "status": 200,
-      "textLen": 2639,
-      "changed": false,
-      "dates": [
-        "2026-05-19",
-        "2026-05-11",
-        "2026-03-15",
-        "2025-12-26"
-      ],
-      "deadlineLines": [
-        "2026-03-15 华为2027届实习生招聘正式启动 我们一起，见证成长的无限可能 2025-12-26 每一份努力都值得被看见：加"
-      ],
-      "kwHits": {
-        "agent": 2
-      },
-      "apiHits": 511,
-      "excerpt": "华为招聘官网首页 https:https://career.huawei.com/cn 华为招聘官网首页 华为招聘官网首页 挑战课题专项招聘 校园招聘 社会招聘 博士后 走进华为 成长与生活 登录 积极、开放、多元 敢为人先， 奔赴理想未来 每份工作都有价值与意义 每份工作都有价值与意义 华为致力于把数字世界带入每个人、每个家庭、每个组织，构建万物互联的智能世界，公司业务遍及170多个国家和地区，服务全球30多亿人口 每个领域都有发展与",
-      "error": null
+      "matchedJobs": [],
+      "bestJob": null,
+      "deepLink": null,
+      "changed": true,
+      "error": null,
+      "method": "pw_dom"
     },
     {
       "co": "大疆",
       "url": "https://careers.dji.com",
-      "ok": true,
-      "method": "requests",
-      "status": 200,
-      "textLen": 2841,
+      "ok": false,
+      "matchedJobs": [],
+      "bestJob": null,
+      "deepLink": null,
       "changed": false,
-      "dates": [],
-      "deadlineLines": [],
-      "kwHits": {},
-      "apiHits": 0,
-      "excerpt": "首页 - DJI 大疆招聘 大疆官方招聘平台。社会招聘、校园招聘、实习机会，大疆最新招聘信息尽在这里。加入我们，一起把想象，变成世界现象。 大疆招聘,社会招聘,校园招聘,关于大疆,大疆招聘官网,大疆招聘,大疆社招,DJI社招,DJI校招,大疆校招,大疆实习,大疆研发招聘,大疆研发社招,大疆无人机招聘,大疆无人机社招,关于大疆,人在大疆,大疆福利,DJI招聘,DJI官网,DJI社招,大疆,DJI大疆官网,大疆创新官网,天空之城,大疆招聘公",
-      "error": null
+      "error": "no source config",
+      "method": null
     },
     {
       "co": "科大讯飞",
       "url": "https://campus.iflytek.com",
-      "ok": true,
-      "method": "playwright",
-      "status": 200,
-      "textLen": 2593,
+      "ok": false,
+      "matchedJobs": [],
+      "bestJob": null,
+      "deepLink": null,
       "changed": false,
-      "dates": [],
-      "deadlineLines": [],
-      "kwHits": {
-        "agent": 4
-      },
-      "apiHits": 862,
-      "excerpt": "官网 | 科大讯飞招聘 科大讯飞招聘 科大讯飞校园招聘 科大讯飞社招 科大讯飞岗位 科大讯飞成立于1999年，是亚太地区知名的智能语音和人工智能上市企业。秉承“解放生产力、释放想象力，用人工智能建设美好世界”的使命愿景，基于自主可控的人工智能核心技术，科大讯飞持续打造“更懂你的AI”，构建了以“讯飞星火大模型”为核心的多元化AI应用生态，赋能教育、医疗、金融、汽车、城市、运营商、工业、智慧营销等领域。 官网 | 科大讯飞招聘 首页 校园",
-      "error": null
+      "error": "no source config",
+      "method": null
     },
     {
       "co": "DeepSeek",
       "url": "https://app.mokahr.com",
-      "ok": true,
-      "method": "playwright",
-      "status": 200,
-      "textLen": 1646,
+      "ok": false,
+      "matchedJobs": [],
+      "bestJob": null,
+      "deepLink": null,
       "changed": false,
-      "dates": [
-        "2016-08-15"
-      ],
-      "deadlineLines": [],
-      "kwHits": {},
-      "apiHits": 1316,
-      "excerpt": "Moka: Login 请不要禁用JavaScript Moka: Login Language - English Headhunter agree to 《Moka Privacy Policy》 Welcome to Moka Sign in agree to 《Moka Privacy Policy》 Forgot password Or sign in with SSO © 2026 Beijing Sirius Techno",
-      "error": null
+      "error": "no source config",
+      "method": null
     },
     {
       "co": "百度",
       "url": "https://talent.baidu.com",
-      "ok": true,
-      "method": "playwright",
-      "status": 200,
-      "textLen": 199,
+      "ok": false,
+      "matchedJobs": [],
+      "bestJob": null,
+      "deepLink": null,
       "changed": false,
-      "dates": [],
-      "deadlineLines": [],
-      "kwHits": {},
-      "apiHits": 0,
-      "excerpt": "百度校园招聘 百度校园招聘，百度校招，校招，校园招聘，大学生，2024，提前批，校招提前批，内推，校招内推，百度内推 百度官方招聘平台-诚挚邀请来自社会，校园，实习生，海外的各界精英了解百度，加入百度。百度，招最好的人，给最大的空间，看最后的结果，让优秀人才脱颖而出。 百度校园招聘 首页 职位 招聘动态 了解百度 登录 社会招聘 百度一下 使用百度前必读 | 招聘帮助 | 百度校园 | 关于百度",
-      "error": null
+      "error": "no source config",
+      "method": null
     }
   ]
 }

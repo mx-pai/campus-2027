@@ -155,6 +155,9 @@
   .co-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .co-name{font-size:18px;font-weight:800;letter-spacing:.2px}
   .co-name .en{font-size:12px;color:var(--faint);font-weight:600;margin-left:6px;letter-spacing:.4px}
+  .co-logo-wrap{width:36px;height:36px;border-radius:9px;flex:none;overflow:hidden;display:grid;place-items:center;background:var(--t-brand)}
+  .co-logo{width:24px;height:24px;border-radius:5px;object-fit:contain}
+  .co-logo-fb{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--brand);background:var(--t-brand)}
   .co-tags{display:flex;gap:6px;flex-wrap:wrap}
   .co-dl{margin-left:auto;font-size:12px;font-weight:700;padding:5px 12px;border-radius:9px;white-space:nowrap}
   .pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px}
@@ -494,6 +497,9 @@
     .map(l=>'<div><b>'+l.date+'</b>'+l.text+'</div>').join('');
 
   // company cards
+  const logo = c => c.domain ? '<img class="co-logo" src="https://www.google.com/s2/favicons?domain='+c.domain+'&sz=64" alt="'+c.co+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'"><span class="co-logo-fb" style="display:none">'+c.co[0]+'</span>' : '<span class="co-logo-fb">'+(c.co[0]||'?')+'</span>';
+  const applyUrl = c => c.deepLink || c.searchUrl || c.url || '#';
+  const applyLabel = c => c.deepLink ? '直接投递 ↗' : '搜索岗位 ↗';
   const row = (label, content)=>'<div class="row"><label>'+label+'</label><div class="c">'+content+'</div></div>';
   function card(c,i){
     const tags=[];
@@ -503,8 +509,9 @@
     if(c.channelHtml) rows+=row('投递渠道', c.channelHtml);
     if(c.keyNodes) rows+=row('关键节点', '<p>'+c.keyNodes+'</p>');
     if(c.relevant) rows+=row('与你相关', '<p>'+c.relevant+'</p>');
+    rows += row('岗位链接', '<a href="'+applyUrl(c)+'" target="_blank" style="font-weight:700;color:var(--brand)">'+applyLabel(c)+'</a>');
     return '<article class="co" id="co-'+i+'" data-hot="'+(c.hot?1:'')+'" data-ai="'+(c.ai?1:'')+'" data-urgent="'+(c.urgent?1:'')+'" data-dir="'+c.dir+'">'
-      +'<div class="co-head"><div class="co-name">'+c.co+'<span class="en">'+c.en+'</span></div>'
+      +'<div class="co-head"><span class="co-logo-wrap">'+logo(c)+'</span><div class="co-name">'+c.co+'<span class="en">'+c.en+'</span></div>'
       +'<div class="co-tags">'+tags.join('')+'</div>'
       +'<span class="co-dl '+c.badgeClass+'">'+c.badge+'</span></div>'
       +'<div class="co-rows">'+rows+'</div></article>';

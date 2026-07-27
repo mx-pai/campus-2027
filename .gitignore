@@ -1,0 +1,6 @@
+.workbuddy/
+.scrape_cache/
+dist/
+__pycache__/
+*.pyc
+.DS_Store

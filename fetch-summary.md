@@ -1,4 +1,4 @@
-# 秋招岗位级抓取摘要 · 2026-07-28 10:15
+# 秋招岗位级抓取摘要 · 2026-07-28 22:39
 
 - 成功 17/18 家
 - 总岗位数 176
@@ -13,11 +13,11 @@
 
 ## 腾讯（tencent）
 - 匹配岗位 5 个
-  - [ios] 元宝-iOS开发工程师 → http://careers.tencent.com/jobdesc.html?postId=1980548381679968256
   - [ios] 腾讯会议-iOS 研发工程师 → http://careers.tencent.com/jobdesc.html?postId=1980938696614109184
   - [ios] 《王者荣耀》王者营地-iOS开发工程师 → http://careers.tencent.com/jobdesc.html?postId=2046538637730021376
   - [ios,agent] 微信读书/输入法/秒剪-AI 应用客户端开发工程师 → http://careers.tencent.com/jobdesc.html?postId=1927639956445069312
   - [ios] 微信视频号-短视频客户端开发工程师 → http://careers.tencent.com/jobdesc.html?postId=1940343174115491840
+  - [ios] 微信电商-客户端开发工程师 → http://careers.tencent.com/jobdesc.html?postId=2005542856462323712
 
 ## 阿里巴巴（taotian）
 - 匹配岗位 2 个

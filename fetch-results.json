@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-07-28 10:15",
+  "fetched_at": "2026-07-28 22:39",
   "results": [
     {
       "co": "字节跳动",
@@ -61,13 +61,6 @@
       "totalJobs": 15,
       "matchedJobs": [
         {
-          "title": "元宝-iOS开发工程师",
-          "url": "http://careers.tencent.com/jobdesc.html?postId=1980548381679968256",
-          "dirs": [
-            "ios"
-          ]
-        },
-        {
           "title": "腾讯会议-iOS 研发工程师",
           "url": "http://careers.tencent.com/jobdesc.html?postId=1980938696614109184",
           "dirs": [
@@ -92,6 +85,13 @@
         {
           "title": "微信视频号-短视频客户端开发工程师",
           "url": "http://careers.tencent.com/jobdesc.html?postId=1940343174115491840",
+          "dirs": [
+            "ios"
+          ]
+        },
+        {
+          "title": "微信电商-客户端开发工程师",
+          "url": "http://careers.tencent.com/jobdesc.html?postId=2005542856462323712",
           "dirs": [
             "ios"
           ]

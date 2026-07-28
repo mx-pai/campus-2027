@@ -1,7 +1,7 @@
-# 秋招岗位级抓取摘要 · 2026-07-27 22:06
+# 秋招岗位级抓取摘要 · 2026-07-28 10:15
 
 - 成功 17/18 家
-- 总岗位数 172
+- 总岗位数 176
 
 ## 字节跳动（bytedance）
 - 匹配岗位 5 个
@@ -30,7 +30,7 @@
   - [agent] 【北斗】大模型算法工程师—生成式搜推广告算法 → https://zhaopin.meituan.com/web/position/detail?jobUnionId=4531099128&jobType=1
   - [agent] 【北斗】大模型算法研究员（Agent/RL/推理） → https://zhaopin.meituan.com/web/position/detail?jobUnionId=4531292015&jobType=1
   - [—] 【北斗】机器人电子电气架构师 → https://zhaopin.meituan.com/web/position/detail?jobUnionId=4535133451&jobType=1
-  - [agent] 【北斗】AI Agent工程师（大模型方向） → https://zhaopin.meituan.com/web/position/detail?jobUnionId=4533842729&jobType=1
+  - [agent] 【北斗】Agent构建算法研究员 → https://zhaopin.meituan.com/web/position/detail?jobUnionId=4531268543&jobType=1
 
 ## 百度（baidu）
 - 匹配岗位 5 个

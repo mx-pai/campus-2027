@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-07-27 22:06",
+  "fetched_at": "2026-07-28 10:15",
   "results": [
     {
       "co": "字节跳动",
@@ -170,8 +170,8 @@
           "dirs": []
         },
         {
-          "title": "【北斗】AI Agent工程师（大模型方向）",
-          "url": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4533842729&jobType=1",
+          "title": "【北斗】Agent构建算法研究员",
+          "url": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4531268543&jobType=1",
           "dirs": [
             "agent"
           ]
@@ -732,7 +732,7 @@
       "co": "小米",
       "site": "xiaomi",
       "ok": true,
-      "totalJobs": 10,
+      "totalJobs": 14,
       "matchedJobs": [
         {
           "title": "高级客户端研发工程师-MiMo",

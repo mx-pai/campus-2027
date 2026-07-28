@@ -4,7 +4,7 @@
  * ============================================================ */
 window.QZ = {
   "meta": {
-    "lastUpdated": "2026-07-27",
+    "lastUpdated": "2026-07-28",
     "season": "2027届（2026招聘季）",
     "activeDirs": [
       "ios",
@@ -175,6 +175,10 @@ window.QZ = {
     },
     "changelog": [
       {
+        "date": "2026-07-28",
+        "text": "早间刷新：新抓 176 个岗位（较上次 +4）；米哈游技术提前批 7.27 已截止——未获直面者 8 月初可参加超提前批笔试，正式批预计 8 月初启动（八大类岗位，每人限投 1 次）；美团北斗岗位更新为「【北斗】Agent构建算法研究员」；其余公司 deepLink/岗位无实质变动。"
+      },
+      {
         "date": "2026-07-27",
         "text": "晚间刷新：新抓 172 个 iOS/Agent/客户端岗位（较上次 +45）；修正美团北斗网申截止 7.31→8.3（官方 6.4–8.3）；米哈游技术提前批今日截止确认，未获直面者 8 月初可参加超提前批笔试；阿里/美团/京东/快手/B站/米哈游岗位列表更新。"
       },
@@ -195,20 +199,20 @@ window.QZ = {
       "dir": "ios",
       "hot": true,
       "ai": false,
-      "urgent": true,
-      "batch": "提前批",
+      "urgent": false,
+      "batch": "提前批已截",
       "role": "客户端开发(Unity/C++/iOS)",
-      "deadline": "2026-07-27",
-      "badge": "技术提前批 7.27 截",
-      "badgeClass": "dl-urgent",
+      "deadline": "",
+      "badge": "正式批预计 8 月初开",
+      "badgeClass": "dl-ok",
       "url": "https://jobs.mihoyo.com/m",
       "site": "jobs.mihoyo.com",
       "channelHtml": "<a href=\"https://jobs.mihoyo.com/m\">jobs.mihoyo.com</a>",
-      "keyNodes": "<b>技术提前批 7.6–7.27（今日截止，最紧急）</b>，免笔试直通面试特权；未获直面资格可参加 8 月初超提前批笔试，正式批预计 8 月初启动（八大类岗位全面开放）。",
+      "keyNodes": "<b>技术提前批 7.6–7.27 已截止</b>；未获直面资格者可参加 8 月初秋招超提前批笔试（比正式批早约两周）；<b>正式批预计 8 月初启动</b>，八大类岗位全面开放。注意：提前批与正式批同属 2027 秋招，每人限投 1 次 1 岗，已投提前批者不能再投正式批。",
       "relevant": "<b>客户端开发（Unity/C++/iOS/Android）</b>是核心岗；服务端/引擎/图形学/渲染/AI 算法/大模型应用。普遍 16 薪+，六险一金+补充公积金；限投 1 岗，建议优先投客户端/iOS。",
-      "openNote": "技术提前批 7.6",
-      "quickNote": "<b style=\"color:#e11d48\">7.27 截（今日）</b> 免笔试直通",
-      "note": "技术提前批7.27截！未获直面8月初还有超提前批笔试",
+      "openNote": "正式批预计 8 月初",
+      "quickNote": "提前批已截；正式批 8 月初开",
+      "note": "提前批7.27已截；正式批预计8月初开，每人限投1次",
       "domain": "www.mihoyo.com",
       "searchUrl": "https://jobs.mihoyo.com/m?keywords=iOS",
       "deepLink": "https://jobs.mihoyo.com/#/position/8938",
@@ -379,8 +383,8 @@ window.QZ = {
           "dirs": []
         },
         {
-          "title": "【北斗】AI Agent工程师（大模型方向）",
-          "url": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4533842729&jobType=1",
+          "title": "【北斗】Agent构建算法研究员",
+          "url": "https://zhaopin.meituan.com/web/position/detail?jobUnionId=4531268543&jobType=1",
           "dirs": [
             "agent"
           ]

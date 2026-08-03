@@ -36,7 +36,7 @@
   @media(max-width:900px){aside{transform:translateX(-100%);transition:transform .2s}aside.open{transform:translateX(0)}main{margin-left:0;padding:16px}}
 
   /* sidebar */
-  .logo{display:flex;align-items:center;gap:10px;padding:0 6px 18px}
+  .logo{display:flex;align-items:center;gap:10px;padding:10px 6px 18px}
   .logo .mk{width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--s);display:grid;place-items:center;font-weight:700;font-size:13px}
   .logo .t{font-size:14px;font-weight:700;letter-spacing:-.01em}
   .logo .t span{display:block;font-size:11px;color:var(--faint);font-weight:500}
@@ -96,8 +96,9 @@
   .sec-h .count{font-family:var(--mono);color:var(--faint);font-weight:400}
 
   /* filter bar */
-  .filters{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
-  .fbtn{padding:5px 11px;border-radius:6px;border:1px solid var(--bd);background:var(--s);color:var(--sub);font-size:12px;font-weight:500;cursor:pointer;transition:all .12s}
+  .filters{display:flex;gap:6px;margin-bottom:14px;flex-wrap:nowrap;align-items:center;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+  .filters::-webkit-scrollbar{height:4px}
+  .fbtn{flex:none;white-space:nowrap;padding:5px 11px;border-radius:6px;border:1px solid var(--bd);background:var(--s);color:var(--sub);font-size:12px;font-weight:500;cursor:pointer;transition:all .12s}
   .fbtn:hover{border-color:var(--acc);color:var(--acc)}
   .fbtn.on{background:var(--ink);border-color:var(--ink);color:var(--s)}
   [data-theme="dark"] .fbtn.on{background:var(--s);color:var(--ink);border-color:var(--s)}
@@ -364,9 +365,6 @@
   function getRows(){
     return CO.map((c,i)=>({c,i,x:dl(c.deadline)})).filter(o=>{
       const c=o.c, dirs=getDirs(c);
-      // 方向选择器过滤：公司的 dirs 必须和 active 有交集（both 始终通过）
-      const dirOk = dirs.includes('both') || dirs.some(d=>active.includes(d));
-      if(!dirOk) return false;
       // 过滤栏按钮
       if(curF.startsWith('dir:')){
         const d=curF.slice(4);
@@ -376,8 +374,12 @@
       else if(curF==='urgent'&&!(o.x>=0&&o.x<=7)) return false;
       else if(curF==='hasDeep'&&!c.deepLink) return false;
       else if(curF==='hasRef'&&!c.referralCode) return false;
+      // "全部" 按钮（curF='all'）：只受侧边栏方向选择器约束
       // 搜索
       if(q&&!(c.co+(c.role||'')+(c.bestJob?c.bestJob.title:'')).toLowerCase().includes(q))return false;
+      // 侧边栏方向选择器：仅在 activeDirs 设置时生效（默认就是 ['ios','agent']）
+      const dirOk = dirs.includes('both') || dirs.some(d=>active.includes(d));
+      if(!dirOk) return false;
       return true;
     }).sort((a,b)=>{
       let va,vb;

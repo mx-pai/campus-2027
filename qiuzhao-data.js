@@ -1,6 +1,5 @@
 /* ============================================================
  * 2027 届秋招 · 唯一数据源（Single Source of Truth）
- * 报告页与投递驾驶舱都从这里读取，监控自动化只改这个文件。
  * ============================================================ */
 window.QZ = {
   "meta": {
@@ -176,6 +175,10 @@ window.QZ = {
     "changelog": [
       {
         "date": "2026-08-03",
+        "text": "方向标签重做：120 家公司按岗位文本重新打多方向标签（dirs数组），方向过滤现在真正生效。统计：ios:24，android:6，backend:14，agent:27，algo:51，game:22，product:60，frontend:9，data:20，test:7，security:8，devops:3，both:13"
+      },
+      {
+        "date": "2026-08-03",
         "text": "从腾讯文档「远哥27秋招内推合集」导入：更新 19 家已有公司内推码，新增 99 家公司（含内推码/岗位/城市）。"
       },
       {
@@ -265,7 +268,15 @@ window.QZ = {
         }
       ],
       "referralCode": "UY7K",
-      "location": "北京、上海"
+      "location": "北京、上海",
+      "dirs": [
+        "ios",
+        "android",
+        "backend",
+        "agent",
+        "algo",
+        "game"
+      ]
     },
     {
       "co": "京东",
@@ -335,7 +346,10 @@ window.QZ = {
         }
       ],
       "referralCode": "XIAWE3",
-      "location": "北京"
+      "location": "北京",
+      "dirs": [
+        "ios"
+      ]
     },
     {
       "co": "美团",
@@ -403,7 +417,12 @@ window.QZ = {
         }
       ],
       "referralCode": "FWPZMZ9",
-      "location": "北京/上海/深圳/成都/广州/香港/迪拜等全球几十个城市"
+      "location": "北京/上海/深圳/成都/广州/香港/迪拜等全球几十个城市",
+      "dirs": [
+        "ios",
+        "agent",
+        "algo"
+      ]
     },
     {
       "co": "字节跳动",
@@ -474,7 +493,12 @@ window.QZ = {
         }
       ],
       "referralCode": "BGCSS5N",
-      "location": "北京、上海、杭州、深圳、新加坡、伦敦等"
+      "location": "北京、上海、杭州、深圳、新加坡、伦敦等",
+      "dirs": [
+        "ios",
+        "agent",
+        "product"
+      ]
     },
     {
       "co": "小米",
@@ -536,7 +560,12 @@ window.QZ = {
         }
       ],
       "referralCode": "88FQ6SE(选择大使推荐)",
-      "location": "北京、上海、武汉、南京等"
+      "location": "北京、上海、武汉、南京等",
+      "dirs": [
+        "ios",
+        "frontend",
+        "agent"
+      ]
     },
     {
       "co": "阿里巴巴",
@@ -585,7 +614,11 @@ window.QZ = {
         }
       ],
       "referralCode": "2T4L7MKS",
-      "location": "杭州、北京"
+      "location": "杭州、北京",
+      "dirs": [
+        "ios",
+        "agent"
+      ]
     },
     {
       "co": "腾讯",
@@ -656,7 +689,12 @@ window.QZ = {
         }
       ],
       "referralCode": "H2HW8NJ5YL",
-      "location": "北上广深等全球base可选"
+      "location": "北上广深等全球base可选",
+      "dirs": [
+        "ios",
+        "backend",
+        "agent"
+      ]
     },
     {
       "co": "携程",
@@ -718,7 +756,12 @@ window.QZ = {
         }
       ],
       "referralCode": "NTAbJBW",
-      "location": "北京，上海，广州，南通，成都，青岛"
+      "location": "北京，上海，广州，南通，成都，青岛",
+      "dirs": [
+        "ios",
+        "android",
+        "agent"
+      ]
     },
     {
       "co": "哔哩哔哩",
@@ -788,7 +831,15 @@ window.QZ = {
         }
       ],
       "referralCode": "N2C8M3",
-      "location": "不限投递次数，异地同学我们将提供1500元/月房补"
+      "location": "不限投递次数，异地同学我们将提供1500元/月房补",
+      "dirs": [
+        "ios",
+        "android",
+        "backend",
+        "agent",
+        "algo",
+        "game"
+      ]
     },
     {
       "co": "快手",
@@ -858,7 +909,12 @@ window.QZ = {
         }
       ],
       "referralCode": "campusYrAmiVqrV",
-      "location": "北京、上海、深圳、杭州等"
+      "location": "北京、上海、深圳、杭州等",
+      "dirs": [
+        "ios",
+        "algo",
+        "game"
+      ]
     },
     {
       "co": "网易互娱",
@@ -924,7 +980,11 @@ window.QZ = {
         }
       ],
       "referralCode": "点击链接即内推\n | \n",
-      "location": "北京，上海，广州等"
+      "location": "北京，上海，广州等",
+      "dirs": [
+        "ios",
+        "game"
+      ]
     },
     {
       "co": "滴滴",
@@ -994,7 +1054,10 @@ window.QZ = {
         }
       ],
       "referralCode": "DStWmj6S",
-      "location": "杭州，北京等"
+      "location": "杭州，北京等",
+      "dirs": [
+        "ios"
+      ]
     },
     {
       "co": "小红书",
@@ -1061,7 +1124,10 @@ window.QZ = {
           "dirs": []
         }
       ],
-      "referralCode": "JRCHKFZ55F7H"
+      "referralCode": "JRCHKFZ55F7H",
+      "dirs": [
+        "ios"
+      ]
     },
     {
       "co": "蚂蚁集团",
@@ -1127,7 +1193,11 @@ window.QZ = {
         }
       ],
       "referralCode": "点击链接投递即内推\n | \n | \n",
-      "location": "杭州，上海，北京，深圳，成都，重庆，广州\n"
+      "location": "杭州，上海，北京，深圳，成都，重庆，广州\n",
+      "dirs": [
+        "ios",
+        "android"
+      ]
     },
     {
       "co": "SHEIN希音",
@@ -1152,7 +1222,17 @@ window.QZ = {
       "domain": "shein.com",
       "searchUrl": "https://careers.shein.cn",
       "referralCode": "DSa4x8KH",
-      "location": "广州、南京、深圳、上海、肇庆、济南等"
+      "location": "广州、南京、深圳、上海、肇庆、济南等",
+      "dirs": [
+        "ios",
+        "frontend",
+        "backend",
+        "agent",
+        "algo",
+        "data",
+        "test",
+        "security"
+      ]
     },
     {
       "co": "拼多多",
@@ -1177,7 +1257,13 @@ window.QZ = {
       "domain": "pinduoduo.com",
       "searchUrl": "https://careers.pddglobalhr.com",
       "referralCode": "vamz6CAmJb",
-      "location": "上海"
+      "location": "上海",
+      "dirs": [
+        "ios",
+        "android",
+        "backend",
+        "agent"
+      ]
     },
     {
       "co": "华为",
@@ -1239,6 +1325,11 @@ window.QZ = {
           "url": "https://career.huawei.com/cn/social-recruitment-job-list?jobId=100998",
           "dirs": []
         }
+      ],
+      "dirs": [
+        "ios",
+        "android",
+        "agent"
       ]
     },
     {
@@ -1264,7 +1355,14 @@ window.QZ = {
       "domain": "dji.com",
       "searchUrl": "https://careers.dji.com",
       "referralCode": "EZB8SG",
-      "location": "深圳、上海、北京、香港"
+      "location": "深圳、上海、北京、香港",
+      "dirs": [
+        "ios",
+        "frontend",
+        "backend",
+        "agent",
+        "algo"
+      ]
     },
     {
       "co": "科大讯飞",
@@ -1289,7 +1387,11 @@ window.QZ = {
       "domain": "www.iflytek.com",
       "searchUrl": "https://campus.iflytek.com",
       "referralCode": "EV3RTT",
-      "location": "合肥/武汉/西安等"
+      "location": "合肥/武汉/西安等",
+      "dirs": [
+        "agent",
+        "algo"
+      ]
     },
     {
       "co": "DeepSeek",
@@ -1349,6 +1451,12 @@ window.QZ = {
           "url": "https://app.mokahr.com/social-recruitment/high-flyer/140576#/job/25dcb4d9-d250-43ce-8f56-159ddba47c10",
           "dirs": []
         }
+      ],
+      "dirs": [
+        "ios",
+        "frontend",
+        "algo",
+        "product"
       ]
     },
     {
@@ -1419,7 +1527,11 @@ window.QZ = {
         }
       ],
       "referralCode": "IZS1K1",
-      "location": "北京"
+      "location": "北京",
+      "dirs": [
+        "ios",
+        "agent"
+      ]
     },
     {
       "co": "卧安机器人",
@@ -1442,7 +1554,12 @@ window.QZ = {
       "quickNote": "内推码: ESVRTG",
       "note": "内推码: ESVRTG",
       "referralCode": "ESVRTG",
-      "location": "深圳"
+      "location": "深圳",
+      "dirs": [
+        "algo",
+        "test",
+        "product"
+      ]
     },
     {
       "co": "鹰角网络",
@@ -1465,7 +1582,12 @@ window.QZ = {
       "quickNote": "内推码: DS4g1vZm",
       "note": "内推码: DS4g1vZm",
       "referralCode": "DS4g1vZm",
-      "location": "上海"
+      "location": "上海",
+      "dirs": [
+        "algo",
+        "game",
+        "product"
+      ]
     },
     {
       "co": "迅雷",
@@ -1488,7 +1610,11 @@ window.QZ = {
       "quickNote": "内推码: DSdhZSeX",
       "note": "内推码: DSdhZSeX",
       "referralCode": "DSdhZSeX",
-      "location": "深圳，上海，广州"
+      "location": "深圳，上海，广州",
+      "dirs": [
+        "data",
+        "product"
+      ]
     },
     {
       "co": "外企基恩士正式批",
@@ -1511,7 +1637,10 @@ window.QZ = {
       "quickNote": "内推码: EVKJ10 ",
       "note": "内推码: EVKJ10 ",
       "referralCode": "EVKJ10 ",
-      "location": "全国"
+      "location": "全国",
+      "dirs": [
+        "product"
+      ]
     },
     {
       "co": "Dexmal原力灵机",
@@ -1534,7 +1663,12 @@ window.QZ = {
       "quickNote": "内推码: 966SQH7",
       "note": "内推码: 966SQH7",
       "referralCode": "966SQH7",
-      "location": "北京"
+      "location": "北京",
+      "dirs": [
+        "agent",
+        "algo",
+        "product"
+      ]
     },
     {
       "co": "柠檬微趣",
@@ -1557,7 +1691,17 @@ window.QZ = {
       "quickNote": "内推码: NTAgHHs",
       "note": "内推码: NTAgHHs",
       "referralCode": "NTAgHHs",
-      "location": "北京"
+      "location": "北京",
+      "dirs": [
+        "ios",
+        "frontend",
+        "backend",
+        "data",
+        "devops",
+        "test",
+        "game",
+        "product"
+      ]
     },
     {
       "co": "菜鸟集团 |   | 仅可内推菜鸟集团",
@@ -1580,7 +1724,10 @@ window.QZ = {
       "quickNote": "内推码: 2T4M03VB",
       "note": "内推码: 2T4M03VB",
       "referralCode": "2T4M03VB",
-      "location": "杭州，深圳等"
+      "location": "杭州，深圳等",
+      "dirs": [
+        "algo"
+      ]
     },
     {
       "co": "库洛游戏选择校园大使推荐",
@@ -1603,7 +1750,12 @@ window.QZ = {
       "quickNote": "内推码: DU6G8JP(选择校园大使推荐)",
       "note": "内推码: DU6G8JP(选择校园大使推荐)",
       "referralCode": "DU6G8JP(选择校园大使推荐)",
-      "location": "广州"
+      "location": "广州",
+      "dirs": [
+        "algo",
+        "game",
+        "product"
+      ]
     },
     {
       "co": "智元机器人",
@@ -1626,7 +1778,12 @@ window.QZ = {
       "quickNote": "内推码: 4RJGH2F(大使推荐)",
       "note": "内推码: 4RJGH2F(大使推荐)",
       "referralCode": "4RJGH2F(大使推荐)",
-      "location": "上海/北京/深圳"
+      "location": "上海/北京/深圳",
+      "dirs": [
+        "agent",
+        "algo",
+        "test"
+      ]
     },
     {
       "co": "蓝禾-图拉斯",
@@ -1649,7 +1806,10 @@ window.QZ = {
       "quickNote": "内推码: A3PY6C5",
       "note": "内推码: A3PY6C5",
       "referralCode": "A3PY6C5",
-      "location": "深圳"
+      "location": "深圳",
+      "dirs": [
+        "both"
+      ]
     },
     {
       "co": "地平线",
@@ -1672,7 +1832,10 @@ window.QZ = {
       "quickNote": "内推码: ljhxdw(仅可内推暑期实习，不可内推博士生专项)",
       "note": "内推码: ljhxdw(仅可内推暑期实习，不可内推博士生专项)",
       "referralCode": "ljhxdw(仅可内推暑期实习，不可内推博士生专项)",
-      "location": "北京，杭州，南京，上海，深圳"
+      "location": "北京，杭州，南京，上海，深圳",
+      "dirs": [
+        "both"
+      ]
     },
     {
       "co": "万兴科技",
@@ -1695,7 +1858,10 @@ window.QZ = {
       "quickNote": "内推码: 点击链接即可内推",
       "note": "内推码: 点击链接即可内推",
       "referralCode": "点击链接即可内推",
-      "location": "长沙，深圳，杭州"
+      "location": "长沙，深圳，杭州",
+      "dirs": [
+        "product"
+      ]
     },
     {
       "co": "阿里平头哥 |   | 仅可内推阿里平头",
@@ -1718,7 +1884,11 @@ window.QZ = {
       "quickNote": "内推码: 2T4L7MKS",
       "note": "内推码: 2T4L7MKS",
       "referralCode": "2T4L7MKS",
-      "location": "杭州，上海"
+      "location": "杭州，上海",
+      "dirs": [
+        "data",
+        "product"
+      ]
     },
     {
       "co": "牛客双选会",
@@ -1741,7 +1911,10 @@ window.QZ = {
       "quickNote": "内推码: 扫码之后记得填报名表",
       "note": "内推码: 扫码之后记得填报名表",
       "referralCode": "扫码之后记得填报名表",
-      "location": "全国各地"
+      "location": "全国各地",
+      "dirs": [
+        "game"
+      ]
     },
     {
       "co": "灵犀互娱仅可内推灵犀互娱",
@@ -1764,7 +1937,11 @@ window.QZ = {
       "quickNote": "内推码: 11EUCP",
       "note": "内推码: 11EUCP",
       "referralCode": "11EUCP",
-      "location": "广州/上海/北京"
+      "location": "广州/上海/北京",
+      "dirs": [
+        "game",
+        "product"
+      ]
     },
     {
       "co": "思瑞浦电子",
@@ -1787,7 +1964,11 @@ window.QZ = {
       "quickNote": "内推码: NTA6gtq内推人填苏蕾",
       "note": "内推码: NTA6gtq内推人填苏蕾",
       "referralCode": "NTA6gtq内推人填苏蕾",
-      "location": "苏州"
+      "location": "苏州",
+      "dirs": [
+        "frontend",
+        "product"
+      ]
     },
     {
       "co": "蔚来",
@@ -1810,7 +1991,12 @@ window.QZ = {
       "quickNote": "内推码: FJ7FJCH(选择校园大使推荐)",
       "note": "内推码: FJ7FJCH(选择校园大使推荐)",
       "referralCode": "FJ7FJCH(选择校园大使推荐)",
-      "location": "上海，合肥，武汉，南京等"
+      "location": "上海，合肥，武汉，南京等",
+      "dirs": [
+        "agent",
+        "algo",
+        "product"
+      ]
     },
     {
       "co": "众安保险HR·AI未来式计划",
@@ -1833,7 +2019,10 @@ window.QZ = {
       "quickNote": "内推码: DSR9m8ua",
       "note": "内推码: DSR9m8ua",
       "referralCode": "DSR9m8ua",
-      "location": "上海"
+      "location": "上海",
+      "dirs": [
+        "both"
+      ]
     },
     {
       "co": "影石",
@@ -1856,7 +2045,10 @@ window.QZ = {
       "quickNote": "内推码: HMMUJJQ",
       "note": "内推码: HMMUJJQ",
       "referralCode": "HMMUJJQ",
-      "location": "上海、深圳"
+      "location": "上海、深圳",
+      "dirs": [
+        "product"
+      ]
     },
     {
       "co": "新凯来",
@@ -1879,7 +2071,10 @@ window.QZ = {
       "quickNote": "内推码: 发送简历，邮件咨询，联系方式：徐工  | cjzpw666666@163.com",
       "note": "内推码: 发送简历，邮件咨询，联系方式：徐工  | cjzpw666666@163.com",
       "referralCode": "发送简历，邮件咨询，联系方式：徐工  | cjzpw666666@163.com",
-      "location": "深圳"
+      "location": "深圳",
+      "dirs": [
+        "both"
+      ]
     },
     {
       "co": "top游戏外企funplus",
@@ -1902,7 +2097,11 @@ window.QZ = {
       "quickNote": "内推码: DS7JwtNR",
       "note": "内推码: DS7JwtNR",
       "referralCode": "DS7JwtNR",
-      "location": "北京、成都"
+      "location": "北京、成都",
+      "dirs": [
+        "game",
+        "product"
+      ]
     },
     {
       "co": "韶音科技",
@@ -1925,7 +2124,10 @@ window.QZ = {
       "quickNote": "内推码: DS1Qqjn8",
       "note": "内推码: DS1Qqjn8",
       "referralCode": "DS1Qqjn8",
-      "location": "深圳，香港，新加坡等"
+      "location": "深圳，香港，新加坡等",
+      "dirs": [
+        "product"
+      ]
     },
     {
       "co": "海天味业",
@@ -1948,7 +2150,10 @@ window.QZ = {
       "quickNote": "内推码: fyccvi",
       "note": "内推码: fyccvi",
       "referralCode": "fyccvi",
-      "location": "佛山、宿迁"
+      "location": "佛山、宿迁",
+      "dirs": [
+        "algo"
+      ]
     },
     {
       "co": "上海人工智能实验室",
@@ -1971,7 +2176,10 @@ window.QZ = {
       "quickNote": "内推码: 点击链接即可内推",
       "note": "内推码: 点击链接即可内推",
       "referralCode": "点击链接即可内推",
-      "location": "上海"
+      "location": "上海",
+      "dirs": [
+        "algo"
+      ]
     },
     {
       "co": "聚宽投资",
@@ -1994,7 +2202,12 @@ window.QZ = {
       "quickNote": "内推码: DSMCdngQ",
       "note": "内推码: DSMCdngQ",
       "referralCode": "DSMCdngQ",
-      "location": "北京（总部）、上海、广州、深圳"
+      "location": "北京（总部）、上海、广州、深圳",
+      "dirs": [
+        "algo",
+        "data",
+        "product"
+      ]
     },
     {
       "co": "58同城",
@@ -2017,7 +2230,12 @@ window.QZ = {
       "quickNote": "内推码: DStxEzQE",
       "note": "内推码: DStxEzQE",
       "referralCode": "DStxEzQE",
-      "location": "北京"
+      "location": "北京",
+      "dirs": [
+        "agent",
+        "algo",
+        "product"
+      ]
     },
     {
       "co": "得物",
@@ -2040,7 +2258,13 @@ window.QZ = {
       "quickNote": "内推码: ARUNW33(选择校园大使推荐)",
       "note": "内推码: ARUNW33(选择校园大使推荐)",
       "referralCode": "ARUNW33(选择校园大使推荐)",
-      "location": "上海、广州、武汉、廊坊、沈阳等"
+      "location": "上海、广州、武汉、廊坊、沈阳等",
+      "dirs": [
+        "algo",
+        "data",
+        "security",
+        "product"
+      ]
     },
     {
       "co": "360飞扬实习计划",
@@ -2063,7 +2287,12 @@ window.QZ = {
       "quickNote": "内推码: EVBAGS",
       "note": "内推码: EVBAGS",
       "referralCode": "EVBAGS",
-      "location": "九大城市"
+      "location": "九大城市",
+      "dirs": [
+        "agent",
+        "security",
+        "product"
+      ]
     },
     {
       "co": "小鹏",
@@ -2086,7 +2315,10 @@ window.QZ = {
       "quickNote": "内推码: AGZCB1D",
       "note": "内推码: AGZCB1D",
       "referralCode": "AGZCB1D",
-      "location": "广州 | 深圳 | 上海 | 北京 | 武汉 | 肇庆荷兰 | 法国 | 奥地利|德国"
+      "location": "广州 | 深圳 | 上海 | 北京 | 武汉 | 肇庆荷兰 | 法国 | 奥地利|德国",
+      "dirs": [
+        "agent"
+      ]
     },
     {
       "co": "欣旺达",
@@ -2109,7 +2341,10 @@ window.QZ = {
       "quickNote": "内推码: EZHJ28",
       "note": "内推码: EZHJ28",
       "referralCode": "EZHJ28",
-      "location": "深圳、惠州、南京、南昌、茂名、枣庄等多地"
+      "location": "深圳、惠州、南京、南昌、茂名、枣庄等多地",
+      "dirs": [
+        "both"
+      ]
     },
     {
       "co": "OPPO已截止",
@@ -2132,7 +2367,11 @@ window.QZ = {
       "quickNote": "内推码: X1757111",
       "note": "内推码: X1757111",
       "referralCode": "X1757111",
-      "location": "深圳、北京、上海、广州、程度、杭州、重庆、贵阳、合肥、香港、海外"
+      "location": "深圳、北京、上海、广州、程度、杭州、重庆、贵阳、合肥、香港、海外",
+      "dirs": [
+        "algo",
+        "product"
+      ]
     },
     {
       "co": "凡岛",
@@ -2155,7 +2394,11 @@ window.QZ = {
       "quickNote": "内推码: FBTWXNM ",
       "note": "内推码: FBTWXNM ",
       "referralCode": "FBTWXNM ",
-      "location": "广州"
+      "location": "广州",
+      "dirs": [
+        "data",
+        "product"
+      ]
     },
     {
       "co": "中兴",
@@ -2178,7 +2421,10 @@ window.QZ = {
       "quickNote": "内推码: DSKZPcyE",
       "note": "内推码: DSKZPcyE",
       "referralCode": "DSKZPcyE",
-      "location": "西安、深圳、南京、上海、长沙、武汉、成都、北京、天津"
+      "location": "西安、深圳、南京、上海、长沙、武汉、成都、北京、天津",
+      "dirs": [
+        "both"
+      ]
     },
     {
       "co": "vivo",
@@ -2201,7 +2447,10 @@ window.QZ = {
       "quickNote": "内推码: EV1AV0",
       "note": "内推码: EV1AV0",
       "referralCode": "EV1AV0",
-      "location": "东莞、深圳、南京、杭州、上海、北京、西安"
+      "location": "东莞、深圳、南京、杭州、上海、北京、西安",
+      "dirs": [
+        "product"
+      ]
     },
     {
       "co": "数模龙头-艾为电子",
@@ -2224,7 +2473,13 @@ window.QZ = {
       "quickNote": "内推码: 点击链接即内推",
       "note": "内推码: 点击链接即内推",
       "referralCode": "点击链接即内推",
-      "location": "上海、北京、深圳、成都、西安、合肥、大连、苏州/无锡等\n"
+      "location": "上海、北京、深圳、成都、西安、合肥、大连、苏州/无锡等\n",
+      "dirs": [
+        "backend",
+        "algo",
+        "test",
+        "product"
+      ]
     },
     {
       "co": "作业帮产研",
@@ -2247,7 +2502,14 @@ window.QZ = {
       "quickNote": "内推码: DSKz14EA",
       "note": "内推码: DSKz14EA",
       "referralCode": "DSKz14EA",
-      "location": "北京,上海，西安"
+      "location": "北京,上海，西安",
+      "dirs": [
+        "backend",
+        "agent",
+        "algo",
+        "data",
+        "product"
+      ]
     },
     {
       "co": "TPLINK普联",
@@ -2270,7 +2532,10 @@ window.QZ = {
       "quickNote": "内推码: XYDS009（一定不要忘记填写）",
       "note": "内推码: XYDS009（一定不要忘记填写）",
       "referralCode": "XYDS009（一定不要忘记填写）",
-      "location": "深圳、杭州"
+      "location": "深圳、杭州",
+      "dirs": [
+        "both"
+      ]
     },
     {
       "co": "海天集团机会大",
@@ -2293,7 +2558,10 @@ window.QZ = {
       "quickNote": "内推码: fyccvi",
       "note": "内推码: fyccvi",
       "referralCode": "fyccvi",
-      "location": "佛山、宿迁"
+      "location": "佛山、宿迁",
+      "dirs": [
+        "algo"
+      ]
     },
     {
       "co": "九坤投资",
@@ -2316,7 +2584,12 @@ window.QZ = {
       "quickNote": "内推码: 点击链接即可内推",
       "note": "内推码: 点击链接即可内推",
       "referralCode": "点击链接即可内推",
-      "location": "上海"
+      "location": "上海",
+      "dirs": [
+        "frontend",
+        "algo",
+        "data"
+      ]
     },
     {
       "co": "360集团",
@@ -2339,7 +2612,12 @@ window.QZ = {
       "quickNote": "内推码: EVBAGS",
       "note": "内推码: EVBAGS",
       "referralCode": "EVBAGS",
-      "location": "北京、上海、西安、深圳"
+      "location": "北京、上海、西安、深圳",
+      "dirs": [
+        "algo",
+        "security",
+        "product"
+      ]
     },
     {
       "co": "阿里国际 |   | 仅可内推阿里国际",
@@ -2362,7 +2640,10 @@ window.QZ = {
       "quickNote": "内推码: 2T4L7MKS",
       "note": "内推码: 2T4L7MKS",
       "referralCode": "2T4L7MKS",
-      "location": "杭州，北京，广州，深圳"
+      "location": "杭州，北京，广州，深圳",
+      "dirs": [
+        "both"
+      ]
     },
     {
       "co": "旷视科技-Dexmal原力灵机",
@@ -2385,7 +2666,12 @@ window.QZ = {
       "quickNote": "内推码: 966SQH7(大使推荐)",
       "note": "内推码: 966SQH7(大使推荐)",
       "referralCode": "966SQH7(大使推荐)",
-      "location": "北京"
+      "location": "北京",
+      "dirs": [
+        "agent",
+        "algo",
+        "product"
+      ]
     },
     {
       "co": "阿里云仅可内推阿里云",
@@ -2408,7 +2694,13 @@ window.QZ = {
       "quickNote": "内推码: 1RKVMU8",
       "note": "内推码: 1RKVMU8",
       "referralCode": "1RKVMU8",
-      "location": "全球 20+ 城市"
+      "location": "全球 20+ 城市",
+      "dirs": [
+        "algo",
+        "data",
+        "security",
+        "product"
+      ]
     },
     {
       "co": "MetaApp",
@@ -2431,7 +2723,10 @@ window.QZ = {
       "quickNote": "内推码: 7U4KCFK",
       "note": "内推码: 7U4KCFK",
       "referralCode": "7U4KCFK",
-      "location": "北京、成都、厦门\n"
+      "location": "北京、成都、厦门\n",
+      "dirs": [
+        "product"
+      ]
     },
     {
       "co": "安克创新",
@@ -2454,7 +2749,11 @@ window.QZ = {
       "quickNote": "内推码: DJD9N5W",
       "note": "内推码: DJD9N5W",
       "referralCode": "DJD9N5W",
-      "location": "深圳|长沙| 苏州|北京|上海|杭州|成都"
+      "location": "深圳|长沙| 苏州|北京|上海|杭州|成都",
+      "dirs": [
+        "data",
+        "product"
+      ]
     },
     {
       "co": "NVIDIA 英伟达",
@@ -2477,7 +2776,11 @@ window.QZ = {
       "quickNote": "内推码: 需要同学自己官网投递并发简历给内推人\n | 1037108039@qq.com | ，注明【投递职位名称】 并添加简历附件(请用英文命名) ",
       "note": "内推码: 需要同学自己官网投递并发简历给内推人\n | 1037108039@qq.com | ，注明【投递职位名称】 并添加简历附件(请用英文命名) ",
       "referralCode": "需要同学自己官网投递并发简历给内推人\n | 1037108039@qq.com | ，注明【投递职位名称】 并添加简历附件(请用英文命名) ",
-      "location": "上海，北京，深圳"
+      "location": "上海，北京，深圳",
+      "dirs": [
+        "algo",
+        "game"
+      ]
     },
     {
       "co": "同花顺",
@@ -2500,7 +2803,10 @@ window.QZ = {
       "quickNote": "内推码: OB5864",
       "note": "内推码: OB5864",
       "referralCode": "OB5864",
-      "location": "杭州"
+      "location": "杭州",
+      "dirs": [
+        "product"
+      ]
     },
     {
       "co": "海康威视",
@@ -2523,7 +2829,10 @@ window.QZ = {
       "quickNote": "内推码: ALY36M(注意填写内推码)",
       "note": "内推码: ALY36M(注意填写内推码)",
       "referralCode": "ALY36M(注意填写内推码)",
-      "location": "杭州、武汉、西安、成都、上海、重庆、武汉等"
+      "location": "杭州、武汉、西安、成都、上海、重庆、武汉等",
+      "dirs": [
+        "data"
+      ]
     },
     {
       "co": "淘宝闪购-原饿了么已截止",
@@ -2546,7 +2855,15 @@ window.QZ = {
       "quickNote": "内推码: 6GJN623",
       "note": "内推码: 6GJN623",
       "referralCode": "6GJN623",
-      "location": "北京、杭州、上海"
+      "location": "北京、杭州、上海",
+      "dirs": [
+        "ios",
+        "agent",
+        "algo",
+        "data",
+        "security",
+        "product"
+      ]
     },
     {
       "co": "叠纸游戏-NOVA训练营计划",
@@ -2569,7 +2886,10 @@ window.QZ = {
       "quickNote": "内推码: TBVQ96N",
       "note": "内推码: TBVQ96N",
       "referralCode": "TBVQ96N",
-      "location": "上海"
+      "location": "上海",
+      "dirs": [
+        "game"
+      ]
     },
     {
       "co": "趣印科技",
@@ -2592,7 +2912,10 @@ window.QZ = {
       "quickNote": "内推码: EVKMBH\n | \n",
       "note": "内推码: EVKMBH\n | \n",
       "referralCode": "EVKMBH\n | \n",
-      "location": "珠海"
+      "location": "珠海",
+      "dirs": [
+        "both"
+      ]
     },
     {
       "co": "招商银行总行训练营计划",
@@ -2615,7 +2938,11 @@ window.QZ = {
       "quickNote": "内推码: 点击链接即内推",
       "note": "内推码: 点击链接即内推",
       "referralCode": "点击链接即内推",
-      "location": "深圳市、长沙市、成都市、佛山市广州市、杭州市、合肥市、南京市、上海市、苏州市、武汉市、西安市"
+      "location": "深圳市、长沙市、成都市、佛山市广州市、杭州市、合肥市、南京市、上海市、苏州市、武汉市、西安市",
+      "dirs": [
+        "data",
+        "product"
+      ]
     },
     {
       "co": "游卡",
@@ -2638,7 +2965,11 @@ window.QZ = {
       "quickNote": "内推码: DSaPNpNf",
       "note": "内推码: DSaPNpNf",
       "referralCode": "DSaPNpNf",
-      "location": "杭州上海广州成都"
+      "location": "杭州上海广州成都",
+      "dirs": [
+        "game",
+        "product"
+      ]
     },
     {
       "co": "荣耀新增内推",
@@ -2661,7 +2992,10 @@ window.QZ = {
       "quickNote": "内推码: gkaooy",
       "note": "内推码: gkaooy",
       "referralCode": "gkaooy",
-      "location": "北京，深圳，南京，上海，西安"
+      "location": "北京，深圳，南京，上海，西安",
+      "dirs": [
+        "product"
+      ]
     },
     {
       "co": "深蓝互动-",
@@ -2684,7 +3018,13 @@ window.QZ = {
       "quickNote": "内推码: DSWr6vny",
       "note": "内推码: DSWr6vny",
       "referralCode": "DSWr6vny",
-      "location": "广州"
+      "location": "广州",
+      "dirs": [
+        "ios",
+        "backend",
+        "game",
+        "product"
+      ]
     },
     {
       "co": "量化公司乾象投资",
@@ -2707,7 +3047,10 @@ window.QZ = {
       "quickNote": "内推码: 点击链接即可内推",
       "note": "内推码: 点击链接即可内推",
       "referralCode": "点击链接即可内推",
-      "location": "北京/上海"
+      "location": "北京/上海",
+      "dirs": [
+        "both"
+      ]
     },
     {
       "co": "叠纸游戏-训练营计划 |       |",
@@ -2730,7 +3073,10 @@ window.QZ = {
       "quickNote": "内推码: TBVQ96N",
       "note": "内推码: TBVQ96N",
       "referralCode": "TBVQ96N",
-      "location": "上海"
+      "location": "上海",
+      "dirs": [
+        "game"
+      ]
     },
     {
       "co": "其他阿里系 |   | 可内推除上面的所",
@@ -2753,7 +3099,11 @@ window.QZ = {
       "quickNote": "内推码: 1V8DDM",
       "note": "内推码: 1V8DDM",
       "referralCode": "1V8DDM",
-      "location": "北京，上海，杭州"
+      "location": "北京，上海，杭州",
+      "dirs": [
+        "game",
+        "product"
+      ]
     },
     {
       "co": "帆软-AI产品创造营",
@@ -2776,7 +3126,11 @@ window.QZ = {
       "quickNote": "内推码: BLGLY(点击内推链接，进去后点击AI产品创造营链接)",
       "note": "内推码: BLGLY(点击内推链接，进去后点击AI产品创造营链接)",
       "referralCode": "BLGLY(点击内推链接，进去后点击AI产品创造营链接)",
-      "location": "线上"
+      "location": "线上",
+      "dirs": [
+        "data",
+        "product"
+      ]
     },
     {
       "co": "吉比特雷霆游戏",
@@ -2799,7 +3153,11 @@ window.QZ = {
       "quickNote": "内推码: 5NG7C5",
       "note": "内推码: 5NG7C5",
       "referralCode": "5NG7C5",
-      "location": "深圳，厦门"
+      "location": "深圳，厦门",
+      "dirs": [
+        "game",
+        "product"
+      ]
     },
     {
       "co": "荣耀",
@@ -2822,7 +3180,10 @@ window.QZ = {
       "quickNote": "内推码: gkaooy",
       "note": "内推码: gkaooy",
       "referralCode": "gkaooy",
-      "location": "北京，深圳，南京，上海，西安"
+      "location": "北京，深圳，南京，上海，西安",
+      "dirs": [
+        "product"
+      ]
     },
     {
       "co": "海尔",
@@ -2845,7 +3206,10 @@ window.QZ = {
       "quickNote": "内推码: GHJ530",
       "note": "内推码: GHJ530",
       "referralCode": "GHJ530",
-      "location": "全国各地"
+      "location": "全国各地",
+      "dirs": [
+        "both"
+      ]
     },
     {
       "co": "三七互娱",
@@ -2868,7 +3232,10 @@ window.QZ = {
       "quickNote": "内推码: DScukyWN",
       "note": "内推码: DScukyWN",
       "referralCode": "DScukyWN",
-      "location": "广州"
+      "location": "广州",
+      "dirs": [
+        "game"
+      ]
     },
     {
       "co": "九号公司",
@@ -2891,7 +3258,10 @@ window.QZ = {
       "quickNote": "内推码: DSk1k1pF",
       "note": "内推码: DSk1k1pF",
       "referralCode": "DSk1k1pF",
-      "location": "常州 北京 深圳 珠海"
+      "location": "常州 北京 深圳 珠海",
+      "dirs": [
+        "product"
+      ]
     },
     {
       "co": "卓驭",
@@ -2914,7 +3284,11 @@ window.QZ = {
       "quickNote": "内推码: EVKETT",
       "note": "内推码: EVKETT",
       "referralCode": "EVKETT",
-      "location": "北京、上海、深圳"
+      "location": "北京、上海、深圳",
+      "dirs": [
+        "agent",
+        "algo"
+      ]
     },
     {
       "co": "思特威",
@@ -2937,7 +3311,12 @@ window.QZ = {
       "quickNote": "内推码: DSCHkkQw",
       "note": "内推码: DSCHkkQw",
       "referralCode": "DSCHkkQw",
-      "location": "上海"
+      "location": "上海",
+      "dirs": [
+        "frontend",
+        "algo",
+        "product"
+      ]
     },
     {
       "co": "波克城市",
@@ -2960,7 +3339,12 @@ window.QZ = {
       "quickNote": "内推码: VHZ5M8C",
       "note": "内推码: VHZ5M8C",
       "referralCode": "VHZ5M8C",
-      "location": "上海"
+      "location": "上海",
+      "dirs": [
+        "data",
+        "game",
+        "product"
+      ]
     },
     {
       "co": "东方财富证券",
@@ -2983,7 +3367,11 @@ window.QZ = {
       "quickNote": "内推码: DSnxczft(内推人填李颜，关系填校园大使)",
       "note": "内推码: DSnxczft(内推人填李颜，关系填校园大使)",
       "referralCode": "DSnxczft(内推人填李颜，关系填校园大使)",
-      "location": "工作地点覆盖 上海 | 北京 | 深圳 等多个城市"
+      "location": "工作地点覆盖 上海 | 北京 | 深圳 等多个城市",
+      "dirs": [
+        "algo",
+        "product"
+      ]
     },
     {
       "co": "好未来-产研",
@@ -3006,7 +3394,12 @@ window.QZ = {
       "quickNote": "内推码: DSSrN8Ne",
       "note": "内推码: DSSrN8Ne",
       "referralCode": "DSSrN8Ne",
-      "location": "北京"
+      "location": "北京",
+      "dirs": [
+        "backend",
+        "algo",
+        "test"
+      ]
     },
     {
       "co": "千里智驾27可转正算法实习生",
@@ -3029,7 +3422,10 @@ window.QZ = {
       "quickNote": "内推码: DSFRBJN2",
       "note": "内推码: DSFRBJN2",
       "referralCode": "DSFRBJN2",
-      "location": "北京、上海、重庆"
+      "location": "北京、上海、重庆",
+      "dirs": [
+        "algo"
+      ]
     },
     {
       "co": "南方基金",
@@ -3052,7 +3448,12 @@ window.QZ = {
       "quickNote": "内推码: itdiac(注意填写内推码)",
       "note": "内推码: itdiac(注意填写内推码)",
       "referralCode": "itdiac(注意填写内推码)",
-      "location": "上海、深圳、北京"
+      "location": "上海、深圳、北京",
+      "dirs": [
+        "agent",
+        "algo",
+        "product"
+      ]
     },
     {
       "co": "拓竹科技选择校园大使推荐",
@@ -3075,7 +3476,10 @@ window.QZ = {
       "quickNote": "内推码: ERN6CB4(选择校园大使推荐)",
       "note": "内推码: ERN6CB4(选择校园大使推荐)",
       "referralCode": "ERN6CB4(选择校园大使推荐)",
-      "location": "北京 上海，杭州，深圳"
+      "location": "北京 上海，杭州，深圳",
+      "dirs": [
+        "algo"
+      ]
     },
     {
       "co": "蔚来-自动驾驶研发",
@@ -3098,7 +3502,11 @@ window.QZ = {
       "quickNote": "内推码: FJ7FJCH(选择校园大使推荐)",
       "note": "内推码: FJ7FJCH(选择校园大使推荐)",
       "referralCode": "FJ7FJCH(选择校园大使推荐)",
-      "location": "北京，上海"
+      "location": "北京，上海",
+      "dirs": [
+        "agent",
+        "algo"
+      ]
     },
     {
       "co": "海信",
@@ -3121,7 +3529,10 @@ window.QZ = {
       "quickNote": "内推码: EVSP3B",
       "note": "内推码: EVSP3B",
       "referralCode": "EVSP3B",
-      "location": "海信集团总部（山东青岛）\n | 各研发中心(青岛、深圳、武汉、上海、杭州、西安、顺德等) \n | 各生产基地(顺德、江门、黄岛、平度、扬州、成都、湖州、贵阳等"
+      "location": "海信集团总部（山东青岛）\n | 各研发中心(青岛、深圳、武汉、上海、杭州、西安、顺德等) \n | 各生产基地(顺德、江门、黄岛、平度、扬州、成都、湖州、贵阳等",
+      "dirs": [
+        "algo"
+      ]
     },
     {
       "co": "中外合营CVTE",
@@ -3144,7 +3555,10 @@ window.QZ = {
       "quickNote": "内推码: CVTE2026ADHY",
       "note": "内推码: CVTE2026ADHY",
       "referralCode": "CVTE2026ADHY",
-      "location": "合肥，广州，重庆，西安，苏州"
+      "location": "合肥，广州，重庆，西安，苏州",
+      "dirs": [
+        "algo"
+      ]
     },
     {
       "co": "豪威集团",
@@ -3167,7 +3581,10 @@ window.QZ = {
       "quickNote": "内推码: IVBAH8",
       "note": "内推码: IVBAH8",
       "referralCode": "IVBAH8",
-      "location": "武汉、北京、上海"
+      "location": "武汉、北京、上海",
+      "dirs": [
+        "algo"
+      ]
     },
     {
       "co": "途游-游戏创意训练营",
@@ -3190,7 +3607,12 @@ window.QZ = {
       "quickNote": "内推码: DS5MtUec",
       "note": "内推码: DS5MtUec",
       "referralCode": "DS5MtUec",
-      "location": "北京/长沙/广州"
+      "location": "北京/长沙/广州",
+      "dirs": [
+        "algo",
+        "game",
+        "product"
+      ]
     },
     {
       "co": "众安保险",
@@ -3213,7 +3635,14 @@ window.QZ = {
       "quickNote": "内推码: DSR9m8ua",
       "note": "内推码: DSR9m8ua",
       "referralCode": "DSR9m8ua",
-      "location": "上海北京杭州深圳"
+      "location": "上海北京杭州深圳",
+      "dirs": [
+        "frontend",
+        "backend",
+        "algo",
+        "devops",
+        "product"
+      ]
     },
     {
       "co": "卡方科技",
@@ -3236,7 +3665,10 @@ window.QZ = {
       "quickNote": "内推码: MMCZTBQ",
       "note": "内推码: MMCZTBQ",
       "referralCode": "MMCZTBQ",
-      "location": "上海"
+      "location": "上海",
+      "dirs": [
+        "algo"
+      ]
     },
     {
       "co": "锐捷网络",
@@ -3259,7 +3691,11 @@ window.QZ = {
       "quickNote": "内推码: DSuxVmcj",
       "note": "内推码: DSuxVmcj",
       "referralCode": "DSuxVmcj",
-      "location": "福州，北京，南京，成都，武汉"
+      "location": "福州，北京，南京，成都，武汉",
+      "dirs": [
+        "devops",
+        "product"
+      ]
     },
     {
       "co": "联想",
@@ -3282,7 +3718,12 @@ window.QZ = {
       "quickNote": "内推码: 【内推码2026XZLMLY\n | 创建简历时“从哪儿获知招聘信息”选择“联想员工推荐”并且输入推荐人ITcode：2026XZLMLY\n",
       "note": "内推码: 【内推码2026XZLMLY\n | 创建简历时“从哪儿获知招聘信息”选择“联想员工推荐”并且输入推荐人ITcode：2026XZLMLY\n",
       "referralCode": "【内推码2026XZLMLY\n | 创建简历时“从哪儿获知招聘信息”选择“联想员工推荐”并且输入推荐人ITcode：2026XZLMLY\n",
-      "location": "北京、天津、深圳、上海、武汉、成都、合肥、苏州、大连、西安、厦门"
+      "location": "北京、天津、深圳、上海、武汉、成都、合肥、苏州、大连、西安、厦门",
+      "dirs": [
+        "agent",
+        "algo",
+        "product"
+      ]
     },
     {
       "co": "思摩尔国际",
@@ -3305,7 +3746,10 @@ window.QZ = {
       "quickNote": "内推码: DSwkXQvC",
       "note": "内推码: DSwkXQvC",
       "referralCode": "DSwkXQvC",
-      "location": "深圳市"
+      "location": "深圳市",
+      "dirs": [
+        "backend"
+      ]
     },
     {
       "co": "冰川网络",
@@ -3328,7 +3772,11 @@ window.QZ = {
       "quickNote": "内推码: EVVM0A",
       "note": "内推码: EVVM0A",
       "referralCode": "EVVM0A",
-      "location": "深圳"
+      "location": "深圳",
+      "dirs": [
+        "game",
+        "product"
+      ]
     },
     {
       "co": "虹软科技",
@@ -3351,7 +3799,10 @@ window.QZ = {
       "quickNote": "内推码: IV38AT",
       "note": "内推码: IV38AT",
       "referralCode": "IV38AT",
-      "location": "广州市,北京市,上海市,西安市,苏州市,成都市"
+      "location": "广州市,北京市,上海市,西安市,苏州市,成都市",
+      "dirs": [
+        "algo"
+      ]
     },
     {
       "co": "OPPO",
@@ -3374,7 +3825,11 @@ window.QZ = {
       "quickNote": "内推码: X1757111",
       "note": "内推码: X1757111",
       "referralCode": "X1757111",
-      "location": "深圳，东莞，上海，北京，成都，西安，南京，武汉等"
+      "location": "深圳，东莞，上海，北京，成都，西安，南京，武汉等",
+      "dirs": [
+        "algo",
+        "product"
+      ]
     },
     {
       "co": "银泰百货",
@@ -3397,7 +3852,10 @@ window.QZ = {
       "quickNote": "内推码: ESKW9S",
       "note": "内推码: ESKW9S",
       "referralCode": "ESKW9S",
-      "location": "杭州、武汉、合肥、西安等遍布全国"
+      "location": "杭州、武汉、合肥、西安等遍布全国",
+      "dirs": [
+        "algo"
+      ]
     },
     {
       "co": "影石Insta",
@@ -3420,7 +3878,10 @@ window.QZ = {
       "quickNote": "内推码: HMMUJJQ(选择内推)",
       "note": "内推码: HMMUJJQ(选择内推)",
       "referralCode": "HMMUJJQ(选择内推)",
-      "location": "深圳 / 上海 /珠海"
+      "location": "深圳 / 上海 /珠海",
+      "dirs": [
+        "product"
+      ]
     },
     {
       "co": "正浩创新EcoFlow",
@@ -3443,7 +3904,10 @@ window.QZ = {
       "quickNote": "内推码: UNGTUSA",
       "note": "内推码: UNGTUSA",
       "referralCode": "UNGTUSA",
-      "location": "深圳"
+      "location": "深圳",
+      "dirs": [
+        "product"
+      ]
     },
     {
       "co": "微步在线",
@@ -3466,7 +3930,11 @@ window.QZ = {
       "quickNote": "内推码: DSkqt7Cx",
       "note": "内推码: DSkqt7Cx",
       "referralCode": "DSkqt7Cx",
-      "location": "北京、上海、深圳、杭州、成都、武汉、香港等"
+      "location": "北京、上海、深圳、杭州、成都、武汉、香港等",
+      "dirs": [
+        "security",
+        "product"
+      ]
     },
     {
       "co": "美的已截止",
@@ -3489,7 +3957,10 @@ window.QZ = {
       "quickNote": "内推码: M54L87",
       "note": "内推码: M54L87",
       "referralCode": "M54L87",
-      "location": "佛山，上海，合肥，无锡，苏州 ，北京，深圳等城市"
+      "location": "佛山，上海，合肥，无锡，苏州 ，北京，深圳等城市",
+      "dirs": [
+        "both"
+      ]
     },
     {
       "co": "帆软-千帆计划",
@@ -3512,7 +3983,11 @@ window.QZ = {
       "quickNote": "内推码: BLGLY",
       "note": "内推码: BLGLY",
       "referralCode": "BLGLY",
-      "location": "无锡/南京/成都/杭州"
+      "location": "无锡/南京/成都/杭州",
+      "dirs": [
+        "data",
+        "product"
+      ]
     },
     {
       "co": "正浩创新-留学生提前批",
@@ -3535,7 +4010,11 @@ window.QZ = {
       "quickNote": "内推码: UNGTUSA",
       "note": "内推码: UNGTUSA",
       "referralCode": "UNGTUSA",
-      "location": "西安，苏州，深圳"
+      "location": "西安，苏州，深圳",
+      "dirs": [
+        "algo",
+        "security"
+      ]
     },
     {
       "co": "帆软可转正实习",
@@ -3558,7 +4037,10 @@ window.QZ = {
       "quickNote": "内推码: BLGLY【注意手动填写内推码】",
       "note": "内推码: BLGLY【注意手动填写内推码】",
       "referralCode": "BLGLY【注意手动填写内推码】",
-      "location": "北京"
+      "location": "北京",
+      "dirs": [
+        "data"
+      ]
     },
     {
       "co": "帆软",
@@ -3581,7 +4063,11 @@ window.QZ = {
       "quickNote": "内推码: SCUWQY",
       "note": "内推码: SCUWQY",
       "referralCode": "SCUWQY",
-      "location": "无锡/南京/成都/杭州"
+      "location": "无锡/南京/成都/杭州",
+      "dirs": [
+        "data",
+        "product"
+      ]
     },
     {
       "co": "点点互动",
@@ -3604,7 +4090,14 @@ window.QZ = {
       "quickNote": "内推码: ESV4BR ",
       "note": "内推码: ESV4BR ",
       "referralCode": "ESV4BR ",
-      "location": "北京 上海，广州，福州"
+      "location": "北京 上海，广州，福州",
+      "dirs": [
+        "ios",
+        "backend",
+        "data",
+        "game",
+        "product"
+      ]
     },
     {
       "co": "传音控股",
@@ -3627,7 +4120,12 @@ window.QZ = {
       "quickNote": "内推码: EVHRJT",
       "note": "内推码: EVHRJT",
       "referralCode": "EVHRJT",
-      "location": "深圳，重庆，上海"
+      "location": "深圳，重庆，上海",
+      "dirs": [
+        "algo",
+        "test",
+        "product"
+      ]
     },
     {
       "co": "大参林",
@@ -3650,7 +4148,10 @@ window.QZ = {
       "quickNote": "内推码: DSnMM84B",
       "note": "内推码: DSnMM84B",
       "referralCode": "DSnMM84B",
-      "location": "集团总部：广东省广州市\n | 各大区域：广东/广西/江西/河南/河北/福建/ 浙江/江苏/陕西/黑龙江/湖北/四川/海南/山东/ 重庆/辽宁/新疆/山西/安徽/上海等20个省份(自治区及直辖市)均可安排"
+      "location": "集团总部：广东省广州市\n | 各大区域：广东/广西/江西/河南/河北/福建/ 浙江/江苏/陕西/黑龙江/湖北/四川/海南/山东/ 重庆/辽宁/新疆/山西/安徽/上海等20个省份(自治区及直辖市)均可安排",
+      "dirs": [
+        "both"
+      ]
     },
     {
       "co": "寒武纪",
@@ -3673,7 +4174,10 @@ window.QZ = {
       "quickNote": "内推码: NTAeIEY",
       "note": "内推码: NTAeIEY",
       "referralCode": "NTAeIEY",
-      "location": "北京、上海、深圳、合肥、西安、南京"
+      "location": "北京、上海、深圳、合肥、西安、南京",
+      "dirs": [
+        "product"
+      ]
     },
     {
       "co": "凌云光-AI实习生专项",
@@ -3696,7 +4200,10 @@ window.QZ = {
       "quickNote": "内推码: NTApAKJ",
       "note": "内推码: NTApAKJ",
       "referralCode": "NTApAKJ",
-      "location": "北京、苏州、深圳"
+      "location": "北京、苏州、深圳",
+      "dirs": [
+        "algo"
+      ]
     }
   ]
 };

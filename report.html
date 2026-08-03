@@ -300,13 +300,32 @@
 
   // dirs
   let active=(M.activeDirs||['ios','agent']).filter(d=>DIRS[d]);
+  function getDirs(c){ return c.dirs || (c.dir ? [c.dir] : ['both']); }
   function renderDirs(){
     document.getElementById('dirGrid').innerHTML=Object.keys(DIRS).map(k=>
       `<div class="dir-chip${active.includes(k)?' on':''}" data-d="${k}"><span class="d"></span>${DIRS[k].label}</div>`).join('');
     document.querySelectorAll('.dir-chip').forEach(el=>el.onclick=()=>{
       const k=el.dataset.d,i=active.indexOf(k);
       if(i>=0){if(active.length>1)active.splice(i,1)}else active.push(k);
-      renderDirs();renderTbl();
+      renderDirs();renderDirFilters();renderTbl();
+    });
+  }
+
+  // direction filter bar (all 12)
+  function renderDirFilters(){
+    const total=CO.length;
+    document.getElementById('filters').innerHTML=
+      `<button class="fbtn${curF==='all'?' on':''}" data-f="all">全部 ${total}</button>` +
+      Object.keys(DIRS).map(k=>{
+        const n=CO.filter(c=>getDirs(c).includes(k)).length;
+        return `<button class="fbtn${curF==='dir:'+k?' on':''}" data-f="dir:${k}">${DIRS[k].label} ${n}</button>`;
+      }).join('') +
+      `<button class="fbtn${curF==='hot'?' on':''}" data-f="hot">已开岗</button>` +
+      `<button class="fbtn${curF==='hasDeep'?' on':''}" data-f="hasDeep">有直链</button>` +
+      `<button class="fbtn${curF==='hasRef'?' on':''}" data-f="hasRef">有内推码</button>`;
+    document.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{
+      document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');curF=b.dataset.f;renderTbl();
     });
   }
 
@@ -334,13 +353,7 @@
   });
 
   // filters
-  const filters=[{f:'all',l:'全部'},{f:'hot',l:'已开岗'},{f:'ai',l:'AI专项'},{f:'urgent',l:'近截止'},{f:'hasDeep',l:'有直链'},{f:'hasRef',l:'有内推码'}];
   let curF='all';
-  document.getElementById('filters').innerHTML=filters.map(f=>`<button class="fbtn${f.f==='all'?' on':''}" data-f="${f.f}">${f.l}</button>`).join('');
-  document.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{
-    document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('on'));
-    b.classList.add('on');curF=b.dataset.f;renderTbl();
-  });
 
   // table
   let q='',sortK='left',sortAsc=true;
@@ -350,14 +363,21 @@
 
   function getRows(){
     return CO.map((c,i)=>({c,i,x:dl(c.deadline)})).filter(o=>{
-      const c=o.c;
-      if(!(c.dir==='both'||active.includes(c.dir)))return false;
+      const c=o.c, dirs=getDirs(c);
+      // 方向选择器过滤：公司的 dirs 必须和 active 有交集（both 始终通过）
+      const dirOk = dirs.includes('both') || dirs.some(d=>active.includes(d));
+      if(!dirOk) return false;
+      // 过滤栏按钮
+      if(curF.startsWith('dir:')){
+        const d=curF.slice(4);
+        if(!dirs.includes(d)) return false;
+      } else if(curF==='hot'&&!c.hot) return false;
+      else if(curF==='ai'&&!c.ai) return false;
+      else if(curF==='urgent'&&!(o.x>=0&&o.x<=7)) return false;
+      else if(curF==='hasDeep'&&!c.deepLink) return false;
+      else if(curF==='hasRef'&&!c.referralCode) return false;
+      // 搜索
       if(q&&!(c.co+(c.role||'')+(c.bestJob?c.bestJob.title:'')).toLowerCase().includes(q))return false;
-      if(curF==='hot'&&!c.hot)return false;
-      if(curF==='ai'&&!c.ai)return false;
-      if(curF==='urgent'&&!(o.x>=0&&o.x<=7))return false;
-      if(curF==='hasDeep'&&!c.deepLink)return false;
-      if(curF==='hasRef'&&!c.referralCode)return false;
       return true;
     }).sort((a,b)=>{
       let va,vb;
@@ -365,7 +385,7 @@
       else if(sortK==='deadline'){va=a.c.deadline||'';vb=b.c.deadline||'';}
       else if(sortK==='co'){va=a.c.co;vb=b.c.co;}
       else if(sortK==='role'){va=a.c.role||'';vb=b.c.role||'';}
-      else if(sortK==='dir'){va=a.c.dir;vb=b.c.dir;}
+      else if(sortK==='dir'){va=getDirs(a.c).join();vb=getDirs(b.c).join();}
       else{va=0;vb=0;}
       if(va<vb)return sortAsc?-1:1;if(va>vb)return sortAsc?1:-1;return 0;
     });
@@ -386,7 +406,7 @@
         <div class="pos-cell">${c.bestJob?c.bestJob.title:(c.referralCode||'—')}</div>
         <div class="dl-cell ${cls}">${c.deadline}</div>
         <div class="left-cell"><span class="badge ${leftCls}">${leftTxt}</span></div>
-        <div class="dir-cell"><span class="tag ${dirTagCls(c.dir)}">${dirLabel(c.dir)}</span></div>
+        <div class="dir-cell">${getDirs(c).map(d=>`<span class="tag ${dirTagCls(d)}">${dirLabel(d)}</span>`).join(' ')}</div>
         <div class="go-cell"><a href="${applyUrl(c)}" target="_blank">${applyLabel(c)}${deep}</a></div>
       </div>`;
     }).join('');
@@ -433,7 +453,7 @@
   },{passive:true});
   toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 
-  renderDirs();renderTbl();
+  renderDirs();renderDirFilters();renderTbl();
 })();
 </script>
 </body>
